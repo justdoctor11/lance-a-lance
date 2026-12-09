@@ -54,6 +54,21 @@ jobs:
           java-version: 17
       - run: npm ci
       - run: npm run android:prepare
+      # Assinatura fixa: cada APK novo precisa da MESMA chave do anterior para o Android aceitar
+      # instalar por cima (sem desinstalar e sem perder os dados). A chave fica no segredo
+      # ANDROID_KEYSTORE do repositório (o arquivo .keystore em base64).
+      - name: Chave de assinatura do APK
+        env:
+          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE" ]; then
+            mkdir -p ~/.android
+            echo "$ANDROID_KEYSTORE" | base64 -d > ~/.android/debug.keystore
+            keytool -list -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey > /dev/null
+            echo "APK assinado com a chave fixa do Peão Passado"
+          else
+            echo "::warning::Sem o segredo ANDROID_KEYSTORE: este APK sai com uma chave aleatória e não instala por cima do anterior."
+          fi
       - name: Gerar APK
         working-directory: android
         run: |

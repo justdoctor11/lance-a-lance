@@ -347,7 +347,7 @@ function swipeMark(el) {
 
 /* ---------- progresso: o que vai para a nuvem e como juntar dois aparelhos ---------- */
 function prefsSnapshot() {
-  return { solved: store.get('solved', {}), srs: store.get('srs', {}), daily: store.get('daily', {}), tbest: store.get('tbest', 0), rbest: store.get('rbest', 0), rush: store.get('rush', {}), cand: store.get('cand', {}), self: store.get('self', {}), wkHist: store.get('wkHist', {}), rushLog: store.get('rushLog', []), bdg: store.get('bdg', {}), prestige: store.get('prestige', 0), act: store.get('act', {}), arena: store.get('arena', {}), xbest: store.get('xbest', 0), guess: store.get('guess', {}), clockHist: store.get('clockHist', []), rep: store.get('rep', {}), repNew: store.get('repNew', {}), endg: store.get('endg', {}), pinLines: store.get('pinLines', []) };
+  return { solved: store.get('solved', {}), srs: store.get('srs', {}), daily: store.get('daily', {}), tbest: store.get('tbest', 0), rbest: store.get('rbest', 0), rush: store.get('rush', {}), cand: store.get('cand', {}), self: store.get('self', {}), wkHist: store.get('wkHist', {}), rushLog: store.get('rushLog', []), bdg: store.get('bdg', {}), prestige: store.get('prestige', 0), act: store.get('act', {}), arena: store.get('arena', {}), xbest: store.get('xbest', 0), guess: store.get('guess', {}), clockHist: store.get('clockHist', []), rep: store.get('rep', {}), repNew: store.get('repNew', {}), endg: store.get('endg', {}), pinLines: store.get('pinLines', []), libDone: store.get('libDone', {}), libR: store.get('libR', null), libSc: store.get('libSc', {}), aulas: store.get('aulas', {}), capi: store.get('capi', {}), mem: store.get('mem', {}), tempo: store.get('tempo', {}) };
 }
 function mergePrefs(p) {
   if (!p) return;
@@ -372,6 +372,16 @@ function mergePrefs(p) {
   const ln = store.get('repNew', {}), cn = p.repNew || {}; for (const k in cn) ln[k] = Math.max(ln[k] || 0, cn[k]); store.set('repNew', ln);
   const le = store.get('endg', {}), ce = p.endg || {}; for (const k in ce) if (!le[k] || ce[k].p / ce[k].n > le[k].p / le[k].n) le[k] = ce[k]; store.set('endg', le);
   if (Array.isArray(p.pinLines)) { const pl = store.get('pinLines', []); for (const x of p.pinLines) if (!pl.includes(x)) pl.push(x); store.set('pinLines', pl); }
+  // Academia: biblioteca de táticas, aulas e jogos
+  if (p.libDone) {
+    const ld = store.get('libDone', {}), more = Object.keys(p.libDone).length > Object.keys(ld).length;
+    // o rating e o placar por tema seguem o aparelho que resolveu mais
+    if (more && p.libR != null) { store.set('libR', p.libR); if (p.libSc) store.set('libSc', p.libSc); }
+    for (const k in p.libDone) if (ld[k] !== 1) ld[k] = p.libDone[k];
+    store.set('libDone', ld);
+  }
+  if (p.aulas) store.set('aulas', Object.assign({}, p.aulas, store.get('aulas', {})));
+  for (const k of ['capi', 'mem', 'tempo']) { const l = store.get(k, {}), c = p[k] || {}; for (const f in c) if (typeof c[f] === 'number') l[f] = Math.max(l[f] || 0, c[f]); if (Object.keys(c).length) store.set(k, l); }
 }
 
 /* ---------- sincronização entre aparelhos: um Gist secreto no GitHub ---------- */
@@ -419,11 +429,15 @@ function gsFiles() {
     const gs = (MEM.games[key] || []).slice().sort((a, b) => (a.end - b.end) || (a.id < b.id ? -1 : 1)); if (!gs.length) continue;
     Object.assign(files, gsChunks('lal-partidas-' + gsSlug(key) + '-', gs, part => ({ key, g: part })));
   }
+  // Biblioteca: progresso e cursos criados por você (só quando a lista já foi lida, para não apagar a do Gist)
+  files['lal-biblioteca.json'] = JSON.stringify({ p: bprog() });
+  if (BIB.user) Object.assign(files, gsChunks('lal-cursos-', BIB.user, part => ({ c: part })));
   core.parts = Object.keys(files).length;
   return { core, files };
 }
 async function gsMerge(files) {
-  const got = { an: 0, games: 0, prefs: false, acct: null };
+  const got = { an: 0, games: 0, prefs: false, acct: null, bib: 0 };
+  await bibLoadUser();
   let idx = null; try { idx = files[GS_IDX] ? JSON.parse(files[GS_IDX].content || '{}') : null; } catch (e) { idx = null; }
   if (idx && idx.prefs) { mergePrefs(idx.prefs); got.prefs = true; }
   if (idx && idx.crit) { let ch = 0; for (const k in idx.crit) if (!CRIT[k]) { CRIT[k] = idx.crit[k]; ch++; } if (ch) kv.set('crit', CRIT); }
@@ -435,6 +449,10 @@ async function gsMerge(files) {
     if (/^lal-analises-\d+\.json$/.test(name)) {
       let o; try { o = JSON.parse(txt); } catch (e) { continue; }
       for (const gid in o) if (!MEM.an[gid] && !SEED_AN[gid] && Array.isArray(o[gid])) { MEM.an[gid] = o[gid]; got.an++; }
+    } else if (name === 'lal-biblioteca.json') {
+      let o; try { o = JSON.parse(txt); } catch (e) { continue; } if (o && o.p) { bibMergeProg(o.p); got.bib++; }
+    } else if (/^lal-cursos-\d+\.json$/.test(name)) {
+      let o; try { o = JSON.parse(txt); } catch (e) { continue; } if (o && Array.isArray(o.c)) got.bib += bibMergeCourses(o.c);
     } else if (/^lal-partidas-.+-\d+\.json$/.test(name)) {
       let o; try { o = JSON.parse(txt); } catch (e) { continue; } if (!o || !o.key || !Array.isArray(o.g)) continue;
       const local = MEM.games[o.key] || (MEM.games[o.key] = await kv.get(o.key, [])); const ids = new Set(local.map(g => g.id)); let add = 0;
@@ -449,7 +467,7 @@ async function gsPush(id, remote) {
   const { core, files } = gsFiles(), H = store.get('gsH', {}), patch = {}; const coreStr = JSON.stringify(core), ch = strHash(coreStr);
   if (H[GS_IDX] !== ch || !remote.has(GS_IDX)) patch[GS_IDX] = { content: JSON.stringify(Object.assign({ t: Date.now(), dev: NATIVE ? NATIVE.platform : 'web' }, core)) };
   for (const [name, str] of Object.entries(files)) if (H[name] !== strHash(str) || !remote.has(name)) patch[name] = { content: str };
-  for (const name of remote) if (/^lal-(analises|partidas)-/.test(name) && !files[name]) patch[name] = null;
+  for (const name of remote) if (/^lal-(analises|partidas|cursos)-/.test(name) && !files[name]) patch[name] = null;
   const names = Object.keys(patch); if (!names.length) return 0;
   // envia em lotes para não estourar o limite de tamanho de uma requisição
   let batch = {}, size = 0;
@@ -468,6 +486,7 @@ async function gsSync(manual) {
     try { gist = await ghApi('GET', '/gists/' + id); } catch (e) { if (e && e.code === 'notfound') { store.set('gsId', ''); store.set('gsH', {}); id = await gsGistId(); gist = await ghApi('GET', '/gists/' + id); } else throw e; }
     const files = gist.files || {}, got = await gsMerge(files);
     if (got.acct) { await switchAccount(got.acct.me, got.acct.plat); store.set('meT', got.acct.t); }
+    if (got.bib && S.view === 'biblioteca' && S.bib && S.bib.pg !== 'play') bibRender();
     if (got.an || got.games || got.prefs) { loadData(); TRAIN = null; for (const P of PREP.values()) if (!P.evs && S.an[P.g.id]) attachAnalysis(P); for (const v in VKEY) delete VKEY[v]; if ($('#sync').hidden && S.view !== 'arena') showView(S.view); }
     await gsPush(id, new Set(Object.keys(files)));
     store.set('gsLast', Date.now());
@@ -550,7 +569,6 @@ function widgetPush() {
     const res = g ? ({ W: 'vitória', D: 'empate', L: 'derrota' })[rk(g)] + ' vs ' + g.opp : 'Nenhuma partida ainda';
     const data = { day: dayKey(new Date()), streak: String(sk), streakLabel: sk === 1 ? 'dia seguido' : 'dias seguidos', today: dailyCount() + ' de ' + GOAL, goal: String(GOAL), done: String(dailyCount()), rep: due == null ? '—' : String(due), last: 'Última: ' + res, user: S.me };
     capCall('LalWidget', 'update', data).catch(() => { /* aplicativo sem widget (versão antiga) */ });
-    widgetArtMaybe();
   }, 1200);
 }
 function progressChanged() { widgetPush(); remSchedule(); gsSchedule(); badgeSoon(); }

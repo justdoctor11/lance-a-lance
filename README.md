@@ -27,7 +27,7 @@ Como funciona: cada envio ao ramo `main` gera o pacote do app no ramo `updates`.
 
 - Cada aparelho busca as partidas direto no Chess.com (ou no Lichess), sem limite de tamanho.
 - Com o app aberto, ele confere partidas novas a cada 2 minutos e sempre que você volta para ele, e analisa as novas com o Stockfish.
-- Análises e progresso do treino ficam salvos em cada aparelho. Para levar tudo de um aparelho para o outro, use **Ajustes → Sincronizar entre aparelhos** (veja a versão 1.4 abaixo).
+- Análises e progresso do treino ficam salvos em cada aparelho. Para levar tudo de um aparelho para o outro, use **Ajustes → Sincronizar entre aparelhos** (veja a versão 1.4 abaixo). Vão junto o progresso da Academia e da Biblioteca e os cursos que você criou (Lichess, PGN, PDF, repertório).
 - O app já vem com as 2.080 partidas de justdoctor11, 325 análises e o relatório de teoria e armadilhas de 10/11/2026.
 
 ## Treinos (versão 1.2)
@@ -75,6 +75,12 @@ Como funciona: cada envio ao ramo `main` gera o pacote do app no ramo `updates`.
 - **Você e o seu nível**: em quantas partidas você foi melhor que o adversário em precisão, capivaradas, abertura, finais e relógio.
 - **Relatório para o treinador**: resumo em texto para copiar, salvar ou compartilhar, com posições-chave e link de análise.
 - **Análise em fila** e **contas combinadas** (Chess.com + Lichess nas estatísticas e treinos; os gráficos de rating seguem só a conta principal).
+
+## Widget novo e atualizar sem perder dados (aplicativo 1.5.0)
+
+- **Widget**: a chama com a sua sequência de dias, um recado e o Peãozinho, que muda de humor conforme o dia: com saudade ("Volta logo!") quando você ainda não treinou hoje, fazendo força quando falta pouco para a meta, coroado quando a meta está cumprida e dormindo quando não há sequência. Funciona sozinho depois da meia-noite, sem abrir o app. Linhas, exercícios e perguntas da Biblioteca agora contam para a meta diária e para a sequência.
+- **APK com assinatura fixa**: até a versão 1.4.2 cada APK saía com uma chave diferente, e o Android só aceitava instalar depois de desinstalar o anterior (o que apagava os dados do aparelho). A partir da 1.5.0 todos os APKs saem com a mesma chave, guardada no segredo `ANDROID_KEYSTORE` do repositório, e instalam por cima mantendo tudo. A passagem da 1.4.2 para a 1.5.0 ainda pede desinstalar uma vez: sincronize antes (veja abaixo).
+- **Antes de desinstalar ou trocar de aparelho**: em **Ajustes → Sincronizar entre aparelhos**, confira que o último horário de sincronização é de agora. Depois de instalar, cole o mesmo token e espere a primeira sincronização trazer tudo de volta.
 
 ## Biblioteca (nova aba)
 

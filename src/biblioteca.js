@@ -160,12 +160,12 @@ let BPROG = null;
 function bprog() {
   if (BPROG) return BPROG;
   BPROG = store.get('bib', null) || {};
-  BPROG.c = BPROG.c || {}; BPROG.r = BPROG.r || {}; BPROG.day = BPROG.day || {}; BPROG.goal = BPROG.goal || 30; BPROG.hide = BPROG.hide || {};
+  BPROG.c = BPROG.c || {}; BPROG.r = BPROG.r || {}; BPROG.day = BPROG.day || {}; BPROG.goal = BPROG.goal || 30; BPROG.hide = BPROG.hide || {}; BPROG.del = BPROG.del || {};
   return BPROG;
 }
 function bsave() {
   clearTimeout(BIB.saveT);
-  BIB.saveT = setTimeout(() => { store.set('bib', bprog()); bibCloudPushProg(); }, 300);
+  BIB.saveT = setTimeout(() => { store.set('bib', bprog()); bibCloudPushProg(); gsSchedule(); }, 300);
 }
 function bdayAdd(n) { const p = bprog(), k = bday(); p.day[k] = (p.day[k] || 0) + (n || 1); bsave(); try { act('bib', n || 1); } catch (e) { /* sem atividade */ } }
 function bstreak() {
@@ -208,12 +208,24 @@ function bwhen(ms) {
   const dd = Math.round(h / 24); if (dd < 31) return 'em ' + dd + (dd === 1 ? ' dia' : ' dias');
   const m = Math.round(dd / 30); return 'em ' + m + (m === 1 ? ' mês' : ' meses');
 }
-/* cursos do usuário: salvos no aparelho e na conta Claude */
+/* cursos do usuário: salvos no aparelho, na conta Claude (dentro do Claude) e no Gist (apps de PC e celular) */
 function bibSaveUser(course, cloud) {
   if (course) course.t = bnow();
   clearTimeout(BIB.userT);
-  BIB.userT = setTimeout(() => { kv.set('bib:courses', BIB.user || []); }, 250);
+  BIB.userT = setTimeout(() => { kv.set('bib:courses', BIB.user || []); gsSchedule(); }, 250);
   if (course && cloud !== false) bibCloudPushCourse(course);
+}
+// cursos vindos de outro aparelho: entra o que falta, troca o que está mais novo, ignora os excluídos
+function bibMergeCourses(list) {
+  if (!Array.isArray(list) || !BIB.user) return 0;
+  const del = bprog().del; let n = 0;
+  for (const c of list) {
+    if (!c || !c.id || del[c.id]) continue;
+    const loc = BIB.user.find(x => x.id === c.id);
+    if (!loc) { BIB.user.push(c); n++; } else if ((c.t || 0) > (loc.t || 0)) { Object.assign(loc, c); n++; }
+  }
+  if (n) kv.set('bib:courses', BIB.user);
+  return n;
 }
 function bibAddCourse(c) {
   BIB.user = BIB.user || []; const i = BIB.user.findIndex(x => x.id === c.id);
@@ -222,7 +234,7 @@ function bibAddCourse(c) {
 }
 async function bibDeleteCourse(id) {
   BIB.user = (BIB.user || []).filter(c => c.id !== id); bibSaveUser(null);
-  const p = bprog(); for (const k of Object.keys(p.c)) if (k.startsWith(id + '|')) delete p.c[k]; for (const k of Object.keys(p.r)) if (k.startsWith(id + '|')) delete p.r[k]; bsave();
+  const p = bprog(); p.del[id] = bnow(); for (const k of Object.keys(p.c)) if (k.startsWith(id + '|')) delete p.c[k]; for (const k of Object.keys(p.r)) if (k.startsWith(id + '|')) delete p.r[k]; bsave();
   if (Cloud.on) { try { const qs = await Cloud.db.collection(Cloud.base + '/bibp/c').where('cid', '==', id).get(); for (const d of qs.docs) await Cloud.db.doc(Cloud.base + '/bibp/c/' + d.id).delete(); } catch (e) { /* tenta na próxima */ } }
 }
 const BIBH = {};
@@ -252,6 +264,8 @@ function bibMergeProg(o) {
   for (const k in o.r || {}) if (!p.r[k]) p.r[k] = o.r[k];
   for (const k in o.day || {}) p.day[k] = Math.max(p.day[k] || 0, o.day[k]);
   for (const k in o.hide || {}) p.hide[k] = o.hide[k];
+  for (const k in o.del || {}) p.del[k] = Math.max(p.del[k] || 0, o.del[k]);
+  if (BIB.user && Object.keys(p.del).length) { const n = BIB.user.length; BIB.user = BIB.user.filter(c => !p.del[c.id]); if (BIB.user.length !== n) kv.set('bib:courses', BIB.user); }
   if (o.goal && !store.get('bib', null)) p.goal = o.goal;
   if (o.last && (!p.last || (o.last.t || 0) > (p.last.t || 0))) p.last = o.last;
   store.set('bib', p);
@@ -265,7 +279,7 @@ async function bibCloudPull() {
     for (const d of qs.docs) { const b = d.data() || {}; if (!b.cid || typeof b.s !== 'string') continue; (by[b.cid] = by[b.cid] || []).push(b); BIBH[d.id] = strHash(b.s) + ':' + b.n; }
     let got = 0;
     for (const cid in by) {
-      const ps = by[cid].sort((a, b) => a.k - b.k); BIBH[cid] = Math.max(ps.length, ps[0].n); if (ps.length !== ps[0].n) continue;
+      const ps = by[cid].sort((a, b) => a.k - b.k); BIBH[cid] = Math.max(ps.length, ps[0].n); if (ps.length !== ps[0].n || bprog().del[cid]) continue;
       let c; try { c = JSON.parse(ps.map(x => x.s).join('')); } catch (e) { continue; }
       const loc = BIB.user.find(x => x.id === cid);
       if (!loc) { BIB.user.push(c); got++; } else if ((c.t || 0) > (loc.t || 0)) { Object.assign(loc, c); got++; }
@@ -638,6 +652,8 @@ function bpDone(r) {
   } else if (!r.skip || it.k === 'x') bread(c.id, it.id);
   s.res.push({ iid: it.id, cid: c.id, k: it.k, clean: r.clean !== false, title: it.title, tr: BTRAIN(it) });
   if (!BTRAIN(it)) bdayAdd(1);
+  // linha, exercício, pergunta ou desafio concluído conta para a meta diária e a sequência do app
+  if (!r.skip && (BTRAIN(it) || it.k === 'x')) bumpDaily();
   return card;
 }
 const bcardNote = cd => cd ? (cd.l <= 1 ? 'Volta para revisão em 4 horas.' : 'Nível ' + cd.l + ' de ' + BMAXL + ' · próxima revisão ' + bwhen(cd.d) + '.') : '';
