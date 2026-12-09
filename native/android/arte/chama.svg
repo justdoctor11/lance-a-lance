@@ -1,0 +1,4 @@
+<!-- Chama da ofensiva do widget. O res/drawable-nodpi/lal_chama.png sai deste SVG renderizado em 192x192, fundo transparente. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="192" height="192"><defs><linearGradient id="f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF9D2E"/><stop offset="1" stop-color="#F0412B"/></linearGradient></defs>
+<path d="M34 3c2 9-3 14-8 19-5 5-10 11-10 20 0 11 8 19 18 19s16-8 16-18c0-7-3-12-6-15 0 4-2 7-5 8 2-11-1-24-5-33z" fill="url(#f)"/>
+<path d="M33 30c1 5-2 8-4 10-2 3-4 5-4 9 0 5 4 8 8 8s8-3 8-8c0-3-1-5-3-7 0 2-1 3-2 4 0-6-1-12-3-16z" fill="#FFE07A"/></svg>

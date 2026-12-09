@@ -12,7 +12,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 /** Ponte do app (JavaScript) para o widget: guarda os números e redesenha o widget. */
 @CapacitorPlugin(name = "LalWidget")
 public class LalWidgetPlugin extends Plugin {
-    private static final String[] KEYS = { "day", "streak", "streakLabel", "today", "goal", "done", "rep", "last", "user" };
+    private static final String[] KEYS = { "day", "streak", "streakLabel", "today", "goal", "done", "rep", "last", "user", "quotes" };
 
     @PluginMethod
     public void update(PluginCall call) {

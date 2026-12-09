@@ -567,7 +567,7 @@ function widgetPush() {
   WIDT = setTimeout(() => {
     const g = S.games[0], sk = streakDays(), due = repToday();
     const res = g ? ({ W: 'vitória', D: 'empate', L: 'derrota' })[rk(g)] + ' vs ' + g.opp : 'Nenhuma partida ainda';
-    const data = { day: dayKey(new Date()), streak: String(sk), streakLabel: sk === 1 ? 'dia seguido' : 'dias seguidos', today: dailyCount() + ' de ' + GOAL, goal: String(GOAL), done: String(dailyCount()), rep: due == null ? '—' : String(due), last: 'Última: ' + res, user: S.me };
+    const data = { day: dayKey(new Date()), streak: String(sk), streakLabel: sk === 1 ? 'dia seguido' : 'dias seguidos', today: dailyCount() + ' de ' + GOAL, goal: String(GOAL), done: String(dailyCount()), rep: due == null ? '—' : String(due), last: 'Última: ' + res, user: S.me, quotes: JSON.stringify(QUOTES) };
     capCall('LalWidget', 'update', data).catch(() => { /* aplicativo sem widget (versão antiga) */ });
   }, 1200);
 }

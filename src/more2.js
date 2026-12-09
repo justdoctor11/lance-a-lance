@@ -568,7 +568,15 @@ const QUOTES = [
   ['Jogue a abertura como um livro, o meio-jogo como um mágico e o final como uma máquina.', 'Rudolf Spielmann'],
   ['Xadrez é 99% tática.', 'Richard Teichmann'],
   ['Xadrez é tudo: arte, ciência e esporte.', 'Anatoly Karpov'],
-  ['Quem ataca pode se arrepender de um lance ruim, mas é muito pior se arrepender para sempre de uma oportunidade que deixou passar.', 'Garry Kasparov']
+  ['Quem ataca pode se arrepender de um lance ruim, mas é muito pior se arrepender para sempre de uma oportunidade que deixou passar.', 'Garry Kasparov'],
+  ['Todo mestre de xadrez já foi um iniciante.', 'Irving Chernev'],
+  ['Os erros estão todos ali no tabuleiro, esperando para serem cometidos.', 'Savielly Tartakower'],
+  ['A tática nasce de uma posição superior.', 'Bobby Fischer'],
+  ['Xadrez é a arte da análise.', 'Mikhail Botvinnik'],
+  ['O xadrez, como o amor e a música, tem o poder de fazer os homens felizes.', 'Siegbert Tarrasch'],
+  ['Xadrez é tortura mental.', 'Garry Kasparov'],
+  ['Para mim, o xadrez não é um jogo, é uma arte.', 'Alexander Alekhine'],
+  ['Alguns acham que, se o adversário joga uma partida bonita, tudo bem perder. Eu não. É preciso ser implacável.', 'Magnus Carlsen']
 ];
 let QI = null, QT = 0;
 function showQuote(step) {

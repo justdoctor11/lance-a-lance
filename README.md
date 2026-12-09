@@ -78,7 +78,7 @@ Como funciona: cada envio ao ramo `main` gera o pacote do app no ramo `updates`.
 
 ## Widget novo e atualizar sem perder dados (aplicativo 1.5.0)
 
-- **Widget**: a chama com a sua sequência de dias, um recado e o Peãozinho, que muda de humor conforme o dia: com saudade ("Volta logo!") quando você ainda não treinou hoje, fazendo força quando falta pouco para a meta, coroado quando a meta está cumprida e dormindo quando não há sequência. Funciona sozinho depois da meia-noite, sem abrir o app. Linhas, exercícios e perguntas da Biblioteca agora contam para a meta diária e para a sequência.
+- **Widget**: fundo em degradê roxo, a chama acesa com os seus dias de ofensiva e a frase do dia de um enxadrista (Tartakower, Lasker, Tal, Capablanca, Fischer, Kasparov, Carlsen e outros; a mesma do Painel). Troca de frase sozinho à meia-noite, sem abrir o app. Linhas, exercícios e perguntas da Biblioteca contam para a meta diária e para a ofensiva.
 - **APK com assinatura fixa**: até a versão 1.4.2 cada APK saía com uma chave diferente, e o Android só aceitava instalar depois de desinstalar o anterior (o que apagava os dados do aparelho). A partir da 1.5.0 todos os APKs saem com a mesma chave, guardada no segredo `ANDROID_KEYSTORE` do repositório, e instalam por cima mantendo tudo. A passagem da 1.4.2 para a 1.5.0 ainda pede desinstalar uma vez: sincronize antes (veja abaixo).
 - **Antes de desinstalar ou trocar de aparelho**: em **Ajustes → Sincronizar entre aparelhos**, confira que o último horário de sincronização é de agora. Depois de instalar, cole o mesmo token e espere a primeira sincronização trazer tudo de volta.
 
