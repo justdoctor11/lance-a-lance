@@ -62,9 +62,10 @@ jobs:
           ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
         run: |
           if [ -n "$ANDROID_KEYSTORE" ]; then
-            mkdir -p ~/.android
-            echo "$ANDROID_KEYSTORE" | base64 -d > ~/.android/debug.keystore
-            keytool -list -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey > /dev/null
+            echo "$ANDROID_KEYSTORE" | base64 -d > "$RUNNER_TEMP/peao-passado.keystore"
+            keytool -list -keystore "$RUNNER_TEMP/peao-passado.keystore" -storepass android -alias androiddebugkey > /dev/null
+            # o Gradle nem sempre lê ~/.android/debug.keystore no runner; a chave vai explícita
+            echo "LAL_SIGN=-Pandroid.injected.signing.store.file=$RUNNER_TEMP/peao-passado.keystore -Pandroid.injected.signing.store.password=android -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android" >> "$GITHUB_ENV"
             echo "APK assinado com a chave fixa do Peão Passado"
           else
             echo "::warning::Sem o segredo ANDROID_KEYSTORE: este APK sai com uma chave aleatória e não instala por cima do anterior."
@@ -73,10 +74,17 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon $LAL_SIGN
       - run: |
           mkdir -p out
           cp android/app/build/outputs/apk/debug/app-debug.apk "out/Peao-Passado-$(node -p "require('./package.json').version").apk"
+          # confere que a chave usada é mesmo a fixa (quando o segredo existe)
+          if [ -n "$LAL_SIGN" ]; then
+            FIX=$(keytool -list -keystore "$RUNNER_TEMP/peao-passado.keystore" -storepass android -alias androiddebugkey -v | grep -m1 'SHA256:' | awk '{print $2}')
+            GOT=$(keytool -printcert -jarfile out/*.apk | grep -m1 'SHA256:' | awk '{print $2}')
+            echo "chave fixa: $FIX"; echo "APK:        $GOT"
+            [ "$FIX" = "$GOT" ] || { echo "::error::O APK não saiu com a chave fixa"; exit 1; }
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: android
