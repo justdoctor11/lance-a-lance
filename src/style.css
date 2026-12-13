@@ -1144,3 +1144,95 @@ details.lesson ul{margin:0;padding-left:18px;display:flex;flex-direction:column;
 @media (max-width:520px){.bnav a{font-size:0!important;white-space:nowrap;overflow:visible;gap:2px}.bnav a .ic{padding:4px 7px!important}.bnav a[aria-current="page"]{font-size:10px!important;z-index:1}}
 .bib-form .field{display:flex;flex-direction:column;gap:6px}
 .btn.bib-danger{background:var(--blunder);border-color:transparent;color:#fff}
+
+/* ===================== Treino · "Mesa de Análise" =====================
+   Só aparência: o conteúdo e a marcação da aba continuam os mesmos.
+   Um raio só (16), linhas de cabelo em vez de caixas, ouro apenas onde há ação,
+   e um tabuleiro quase invisível nos cantos das peças-chave. */
+#v-treino{--tr-r:16px;--tr-hair:color-mix(in srgb,var(--line) 85%,transparent);--tr-gold:var(--accent);--tr-felt:color-mix(in srgb,var(--surface) 92%,var(--best) 8%);
+  --tr-board:repeating-conic-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 0 25%,transparent 0 50%) 0 0/22px 22px}
+#v-treino .card{border-radius:var(--tr-r);border-color:var(--tr-hair);background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 100%,#fff 2%),var(--surface))}
+#v-treino .h-card{font:750 16.5px/1.25 var(--f-display);letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+#v-treino .h-card::before{content:"";flex:none;width:10px;height:10px;border-radius:2.5px;background:conic-gradient(var(--tr-gold) 0 25%,color-mix(in srgb,var(--tr-gold) 28%,transparent) 0 50%,var(--tr-gold) 0 75%,color-mix(in srgb,var(--tr-gold) 28%,transparent) 0)}
+#v-treino .label{letter-spacing:.12em}
+
+/* cabeçalho e régua de números (uma súmula, não quatro cartões) */
+#v-treino .tr-top{align-items:flex-end;gap:14px}
+#v-treino #h-treino{font-weight:800;letter-spacing:-.035em}
+#v-treino .trstat{gap:0;flex-wrap:nowrap;width:100%;max-width:520px;border:1px solid var(--tr-hair);border-radius:var(--tr-r);background:var(--surface);overflow:hidden}
+#v-treino .trs{flex:1;min-width:0;border:0;border-radius:0;background:transparent;padding:10px 12px;position:relative}
+#v-treino .trs+.trs::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:var(--tr-hair)}
+#v-treino .trs b{font:650 20px/1.15 var(--f-mono);letter-spacing:-.03em;white-space:nowrap}
+#v-treino .trs span{font-size:11.5px;letter-spacing:0}
+#v-treino .trs-ring{flex:1.25;background:color-mix(in srgb,var(--tr-gold) 9%,transparent)}
+#v-treino .trs[data-pz]{background:color-mix(in srgb,var(--tr-gold) 7%,transparent)}
+@media (max-width:420px){#v-treino .trs{padding:9px 8px}#v-treino .trs span{font-size:11px;white-space:nowrap}#v-treino .trs-ring svg{width:26px;height:26px}}
+
+/* abas internas: trilho fino, a aba ativa vira uma ficha dourada */
+#v-treino .trtabs{border-radius:14px;padding:4px;border-color:var(--tr-hair)}
+#v-treino .trtabs button{border-radius:10px;letter-spacing:.01em}
+#v-treino .trtabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent-ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tr-gold) 45%,transparent)}
+
+/* Treino de hoje: a peça central, com tabuleiro-marca-d'água no canto */
+#v-treino .today-card{position:relative;overflow:hidden;padding:20px 20px 18px;border-color:color-mix(in srgb,var(--tr-gold) 38%,var(--tr-hair));
+  background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--tr-gold) 16%,transparent),transparent 55%),var(--surface)}
+#v-treino .today-card::after{content:"";position:absolute;right:-18px;top:-18px;width:154px;height:154px;background:var(--tr-board);transform:rotate(12deg);
+  -webkit-mask:radial-gradient(circle at 70% 30%,#000 10%,transparent 70%);mask:radial-gradient(circle at 70% 30%,#000 10%,transparent 70%);pointer-events:none}
+#v-treino .today-card>*{position:relative;z-index:1}
+#v-treino .today-card .label{color:var(--accent-ink)}
+#v-treino .today-card .h-card{font-size:19px}
+#v-treino .today-card .h-card::before{display:none}
+#v-treino .today-card .btn.primary{background:var(--tr-gold);color:var(--on-accent);min-height:46px;padding:0 22px;border-radius:12px;box-shadow:0 6px 18px color-mix(in srgb,var(--tr-gold) 28%,transparent)}
+@media (max-width:520px){#v-treino .today-card .btn{width:100%}}
+
+/* plano da semana: dias como casas, tarefas como linhas da súmula */
+#v-treino .week{gap:6px}
+#v-treino .wday{aspect-ratio:1;justify-content:center;border-radius:10px;background:var(--surface-2);font-size:11px;letter-spacing:.02em}
+#v-treino .wday.past{opacity:.55}
+#v-treino .wday.on{background:var(--accent-soft);color:var(--accent-ink);box-shadow:inset 0 0 0 1.5px var(--tr-gold);opacity:1}
+#v-treino .wday b.ok{top:auto;bottom:3px;font-size:11px}
+#v-treino .ptask{border:0;border-radius:12px;background:var(--surface-2);padding:12px 12px 12px 14px}
+#v-treino .pchk{border-color:color-mix(in srgb,var(--tr-gold) 55%,var(--line))}
+#v-treino .ptask .btn.small.primary{background:transparent;color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--tr-gold) 55%,transparent);border-radius:999px}
+#v-treino .ptask.ok{background:color-mix(in srgb,var(--best) 10%,var(--surface-2))}
+
+/* prioridades: lances numerados ligados por um fio */
+#v-treino .steps{gap:0}
+#v-treino .step{position:relative;padding-bottom:18px}
+#v-treino .step:last-child{padding-bottom:0}
+#v-treino .step:not(:last-child)::before{content:"";position:absolute;left:14.5px;top:34px;bottom:4px;width:1px;background:linear-gradient(var(--tr-hair),transparent)}
+#v-treino .step .num{border-radius:9px;font:700 13px var(--f-mono);background:var(--surface-2);color:var(--muted);box-shadow:inset 0 0 0 1px var(--tr-hair)}
+#v-treino .step.on .num{background:var(--tr-gold);color:var(--on-accent);box-shadow:none}
+#v-treino .links{gap:6px;margin-top:8px}
+#v-treino .links a{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border-radius:999px;background:var(--surface-2);color:var(--accent-ink);text-decoration:none;font-size:12.5px;font-weight:650;box-shadow:inset 0 0 0 1px var(--tr-hair)}
+#v-treino .links a:active{transform:scale(.97)}
+
+/* entenda seus erros: linhas limpas, sinal num círculo */
+#v-treino details.lesson{padding:13px 0;border-color:var(--tr-hair)}
+#v-treino details.lesson summary{align-items:center;font-weight:650}
+#v-treino details.lesson summary::after{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--surface-2) center/12px no-repeat;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 2v8M2 6h8' stroke='%23999' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+#v-treino details.lesson[open] summary{color:var(--accent-ink)}
+#v-treino details.lesson[open] summary::after{transform:rotate(45deg);background-color:var(--accent-soft)}
+#v-treino details.lesson .body{padding:10px 0 2px 12px;margin-left:2px;border-left:2px solid color-mix(in srgb,var(--tr-gold) 45%,transparent)}
+
+/* modos: cada peça de treino é uma ficha com o seu cantinho de tabuleiro */
+#v-treino #trHub .st-group{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:12.5px;letter-spacing:.12em}
+#v-treino #trHub .st-group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--tr-hair),transparent)}
+#v-treino .hub{gap:10px}
+#v-treino .tile{position:relative;overflow:hidden;gap:4px;padding:14px 14px 13px;border-radius:var(--tr-r);border-color:var(--tr-hair);background:var(--surface)}
+#v-treino .tile::after{content:"";position:absolute;right:-10px;top:-10px;width:66px;height:66px;background:var(--tr-board);background-size:16px 16px;
+  -webkit-mask:radial-gradient(circle at 80% 20%,#000 5%,transparent 68%);mask:radial-gradient(circle at 80% 20%,#000 5%,transparent 68%);pointer-events:none}
+#v-treino .tile .label{color:var(--accent-ink)}
+#v-treino .tile b{font:600 30px/1.05 var(--f-mono);letter-spacing:-.04em;margin-top:2px}
+#v-treino .tile:hover{border-color:color-mix(in srgb,var(--tr-gold) 60%,var(--tr-hair))}
+
+/* exercícios: tabuleiro emoldurado, controles na mesma régua */
+#v-treino .puz{border-radius:var(--tr-r);border-color:var(--tr-hair);box-shadow:none;gap:14px}
+#v-treino .puz .chips{gap:6px}
+#v-treino .puz .chip{min-height:34px;border-color:var(--tr-hair)}
+#v-treino .puz .bwrap{border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--tr-hair),0 14px 34px rgba(0,0,0,.22)}
+#v-treino .puz .q{font-size:16.5px}
+#v-treino .puz .ctrls .btn{border-radius:12px;border-color:var(--tr-hair)}
+#v-treino .puz .ctrls .btn.primary{background:var(--tr-gold);color:var(--on-accent);border-color:transparent}
+#v-treino .puz .seg{border-radius:12px}
