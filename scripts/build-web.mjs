@@ -26,12 +26,17 @@ const base = `*{-webkit-tap-highlight-color:transparent}html{color-scheme:light 
 [hidden]{display:none!important}img{max-width:100%}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}`;
 
+// Inter e Fredoka vão dentro do pacote: assim chegam também a quem já tem a casca antiga instalada.
+const b64 = f => fs.readFileSync(path.join(R, 'vendor/fonts', f)).toString('base64');
+const FACES = `@font-face{font-family:"Inter";src:url(data:font/woff2;base64,${b64('Inter-latin.woff2')}) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(data:font/woff2;base64,${b64('Fredoka-latin-600.woff2')}) format("woff2");font-weight:600;font-display:swap}`;
+
 // O app propriamente dito: é isto que as atualizações substituem.
 const payload = {
   build: BUILD, minShell: MIN_SHELL, latestShell: SHELL, at: new Date().toISOString(),
-  css: rd('src/style.css') + '\n/* Peças cburnett (Colin M.L. Burnett, GPLv2+) */\n' + rd('vendor/pieces-cburnett.css') + '\n/* Peças Merida (GPLv2+), Chessnut (Apache 2.0), Fantasy e Spatial (MIT), Staunty, Maestro, Cardinal e California (CC BY-NC-SA 4.0), Moderno (original) */\n' + rd('vendor/pieces-extra.css') + '\nhtml.native-android .acct{max-width:40vw}',
+  css: rd('src/style.css') + '\n' + FACES + '\n' + rd('src/shell.css') + '\n/* Peças cburnett (Colin M.L. Burnett, GPLv2+) */\n' + rd('vendor/pieces-cburnett.css') + '\n/* Peças Merida (GPLv2+), Chessnut (Apache 2.0), Fantasy e Spatial (MIT), Staunty, Maestro, Cardinal e California (CC BY-NC-SA 4.0), Moderno (original) */\n' + rd('vendor/pieces-extra.css') + '\nhtml.native-android .acct{max-width:40vw}',
   body: rd('src/body.html'),
-  js: rd('src/app.js').replace('/*@CHESS@*/', () => 'var CHESS_SRC = ' + JSON.stringify(rd('vendor/lib/chess.js')) + ';\n// se lib/chess.js não carregou (aconteceu no Windows), monta o Chess a partir da cópia embutida\nif (typeof Chess === "undefined") { try { new Function(CHESS_SRC)(); } catch (e) { /* sem xadrez */ } }').replace('/*@MORE@*/', () => rd('src/more.js')).replace('/*@MORE2@*/', () => rd('src/more2.js')).replace('/*@MORE3@*/', () => rd('src/more3.js')).replace('/*@MORE4@*/', () => rd('src/more4.js')).replace('/*@BADGES@*/', () => rd('src/badges.js')).replace('/*@ACAD@*/', () => rd('src/academia.js')).replace('/*@PLUS@*/', () => rd('src/plus.js')).replace('/*@PUZ@*/', () => 'const PUZ_RAW = ' + JSON.stringify(rd('src/puzzles.txt')) + ';').replace('/*@GP@*/', () => rd('src/gp.js')).replace('/*@BIB@*/', () => rd('src/biblioteca.js').replace('/*@LIVROS@*/', () => 'const BIB_BOOKS_RAW = ' + JSON.stringify(rd('data/livros.json').trim()) + ';')).replace('/*@DEBUG@*/', () => process.env.LAL_DEBUG ? rd('scripts/debug-hook.js') : '')
+  js: rd('src/app.js').replace('/*@CHESS@*/', () => 'var CHESS_SRC = ' + JSON.stringify(rd('vendor/lib/chess.js')) + ';\n// se lib/chess.js não carregou (aconteceu no Windows), monta o Chess a partir da cópia embutida\nif (typeof Chess === "undefined") { try { new Function(CHESS_SRC)(); } catch (e) { /* sem xadrez */ } }').replace('/*@MORE@*/', () => rd('src/more.js')).replace('/*@MORE2@*/', () => rd('src/more2.js')).replace('/*@MORE3@*/', () => rd('src/more3.js')).replace('/*@MORE4@*/', () => rd('src/more4.js')).replace('/*@BADGES@*/', () => rd('src/badges.js')).replace('/*@ACAD@*/', () => rd('src/academia.js')).replace('/*@PLUS@*/', () => rd('src/plus.js')).replace('/*@PUZ@*/', () => 'const PUZ_RAW = ' + JSON.stringify(rd('src/puzzles.txt')) + ';').replace('/*@GP@*/', () => rd('src/gp.js')).replace('/*@ARTE@*/', () => rd('src/arte.js')).replace('/*@SHELL@*/', () => rd('src/shell.js')).replace('/*@TRILHA@*/', () => rd('src/trilha.js')).replace('/*@BIB@*/', () => rd('src/biblioteca.js').replace('/*@LIVROS@*/', () => 'const BIB_BOOKS_RAW = ' + JSON.stringify(rd('data/livros.json').trim()) + ';')).replace('/*@DEBUG@*/', () => process.env.LAL_DEBUG ? rd('scripts/debug-hook.js') : '')
 };
 const safeJson = o => JSON.stringify(o).replace(/</g, '\\u003c');
 
@@ -86,8 +91,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0e1412" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#eef1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191a1f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f4f6" media="(prefers-color-scheme: light)">
 <link rel="icon" href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'><rect%20width='100'%20height='100'%20rx='22'%20fill='%23000'/><g%20transform='translate(50%2050)%20scale(.8)%20translate(-50%20-51.5)'><path%20fill='%23fff'%20d='M50%2017%20a12%2012%200%201%201%200%2024%20a12%2012%200%201%201%200%20-24%20Z%20M39%2043.5%20h22%20a2.5%202.5%200%200%201%200%205%20h-22%20a2.5%202.5%200%200%201%200%20-5%20Z%20M44.5%2050%20h11%20C56%2061%2061%2068%2067%2074%20H33%20C39%2068%2044%2061%2044.5%2050%20Z%20M29%2077%20h42%20a3%203%200%200%201%203%203%20v3%20a3%203%200%200%201%20-3%203%20h-42%20a3%203%200%200%201%20-3%20-3%20v-3%20a3%203%200%200%201%203%20-3%20Z'/></g></svg>">
 <title>Peão Passado</title>
 <style>

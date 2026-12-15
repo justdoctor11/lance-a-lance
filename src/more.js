@@ -149,11 +149,11 @@ function renderArena() {
   if (ARX[A.kind]) { const X = ARX[A.kind]; if (X.needPrep && !analyzedReady()) { $('#arPanel').innerHTML = CALC; warmPrep().then(() => { if (S.view === 'arena') renderArena(); }); return; } if (A.lobby) X.lobby(); else X.redraw(); return; }
   if (A.kind === 'rep' && !A.lobby) { repDraw(); return; }
   if (A.kind === 'self' && S.pendingSelf && (analyzedReady() || PREP.get(S.pendingSelf))) { const gid = S.pendingSelf; S.pendingSelf = null; startSelf(gid); return; }
-  if (!analyzedReady() && A.kind !== 'end' && A.kind !== 'clock' && A.kind !== 'rep') { $('#arPanel').innerHTML = CALC; warmPrep().then(() => { if (S.view === 'arena') renderArena(); }); return; }
+  if (!analyzedReady() && A.kind !== 'end' && A.kind !== 'clock' && A.kind !== 'rep' && A.kind !== 'bot') { $('#arPanel').innerHTML = CALC; warmPrep().then(() => { if (S.view === 'arena') renderArena(); }); return; }
   if (A.lobby) renderLobby(); else if (A.kind === 'cand') candRedraw(); else if (A.kind === 'self') selfDraw(); else arDraw(false);
 }
 function arHead(title, sub) {
-  $('#arHead').innerHTML = '<div class="stack" style="gap:3px;min-width:0"><span class="label">' + esc(KIND_LAB[S.arena.kind] || 'Treino') + '</span><span class="who">' + esc(title) + '</span>' + (sub ? '<span class="muted" style="font-size:13.5px">' + esc(sub) + '</span>' : '') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap">' + (S.arena.lobby ? '' : (ARX[S.arena.kind] && ARX[S.arena.kind].noLobby ? '' : '<button class="btn small" type="button" data-ar="lobby">Outras posições</button>')) + (ARX[S.arena.kind] ? (ARX[S.arena.kind].back ? '<a class="btn small" href="' + ARX[S.arena.kind].back()[0] + '">' + ARX[S.arena.kind].back()[1] + '</a>' : '<a class="btn small" href="#academia">Voltar à Academia</a>') : S.arena.kind === 'rep' ? '<a class="btn small" href="#repertorio">Voltar ao repertório</a>' : '<a class="btn small" href="#treino">Voltar ao treino</a>') + '</div>';
+  $('#arHead').innerHTML = '<div class="stack" style="gap:3px;min-width:0"><span class="label">' + esc(KIND_LAB[S.arena.kind] || 'Treino') + '</span><span class="who">' + esc(title) + '</span>' + (sub ? '<span class="muted" style="font-size:13.5px">' + esc(sub) + '</span>' : '') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap">' + (S.arena.lobby ? '' : (ARX[S.arena.kind] && ARX[S.arena.kind].noLobby ? '' : S.arena.kind === 'bot' ? '' : '<button class="btn small" type="button" data-ar="lobby">Outras posições</button>')) + (ARX[S.arena.kind] ? (ARX[S.arena.kind].back ? '<a class="btn small" href="' + ARX[S.arena.kind].back()[0] + '">' + ARX[S.arena.kind].back()[1] + '</a>' : '<a class="btn small" href="#academia">Voltar à Academia</a>') : S.arena.kind === 'rep' ? '<a class="btn small" href="#repertorio">Voltar ao repertório</a>' : S.arena.kind === 'bot' && S.arena.jr == null ? '<a class="btn small" href="#inicio">Voltar ao início</a>' : (S.arena.kind === 'bot' || (S.jr && S.jr.key === S.arena.key)) ? '<a class="btn small" href="#jornada">Voltar à jornada</a>' : '<a class="btn small" href="#treino">Voltar ao treino</a>') + '</div>';
 }
 function eloSeg() { const v = store.get('arElo', 1600); return '<div class="stack" style="gap:6px"><span class="label">Força do adversário (motor)</span><div class="seg" role="group">' + AR_ELOS.map(([e, t]) => '<button type="button" data-ar="elo:' + e + '" aria-pressed="' + (v === e) + '">' + t + '</button>').join('') + '</div></div>'; }
 function itemRow(x, i, extra) {
@@ -266,7 +266,7 @@ function startLesson(e) {
 }
 function arStart(o) {
   stopArenaTimers();
-  if (o.kind !== 'end' && o.kind !== 'mates' && arHuman() && maiaReady()) { o.human = maiaElo(); o.sub = (o.sub ? o.sub + ' · ' : '') + 'adversário humano ~' + o.human; }
+  if (o.kind !== 'end' && o.kind !== 'mates' && arHuman() && maiaReady() && !o.noHuman) { o.human = maiaElo(); o.sub = (o.sub ? o.sub + ' · ' : '') + 'adversário humano ~' + o.human; }
   const A = S.arena = Object.assign({ lobby: false, fens: [o.fen], moves: [], status: 'play', msg: '', thinking: false, userMoves: 0, big: 0, hints: 0, undos: 0, hint: null, t0: Date.now() }, o);
   arBoard(); AR.setFlip(A.user === 'b'); AR.setPosition(A.fen, false);
   arDraw(false);
@@ -392,6 +392,7 @@ function arFinish(ok, msg, canUndo) {
   haptic(ok ? 'ok' : 'err');
   if (A.key && A.kind !== 'clock') markDone(A.key, ok && !A.hints);
   if (A.kind === 'end') endSave(A);
+  shellArFinish(A, ok);
   if (!A.counted) { A.counted = true; act(A.kind === 'mine' ? 'end' : A.kind); }
   arDraw(false); return true;
 }
@@ -446,11 +447,12 @@ function arPanel() {
     }
   }
   const acts = [];
-  if (A.status === 'play' && A.kind !== 'clock') acts.push('<button class="btn small" type="button" data-ar="hint">Dica</button>');
-  if (A.kind !== 'clock' && A.moves.some(x => x.color === A.user) && !A.thinking && (A.status === 'play' || A.canUndo)) acts.push('<button class="btn small" type="button" data-ar="undo">Desfazer</button>');
+  if (A.status === 'play' && A.kind === 'bot') acts.push('<button class="btn small" type="button" data-ar="resign">Desistir</button>');
+  if (A.status === 'play' && A.kind !== 'clock' && !(A.kind === 'bot' && A.jr != null)) acts.push('<button class="btn small" type="button" data-ar="hint">Dica</button>');
+  if (A.kind !== 'clock' && !(A.kind === 'bot' && A.jr != null) && A.moves.some(x => x.color === A.user) && !A.thinking && (A.status === 'play' || A.canUndo)) acts.push('<button class="btn small" type="button" data-ar="undo">Desfazer</button>');
   if (A.kind === 'clock' && A.status === 'play') acts.push('<button class="btn small" type="button" data-ar="resign">Desistir</button>');
   acts.push('<button class="btn small" type="button" data-ar="restart">Recomeçar</button>');
-  if (A.status !== 'play' && A.kind !== 'clock') acts.push('<button class="btn small primary" type="button" data-ar="next">Próxima posição</button>');
+  if (A.status !== 'play' && A.kind !== 'clock') acts.push('<button class="btn small primary" type="button" data-ar="next">' + (A.kind === 'bot' ? (A.jr != null ? 'Voltar à jornada' : 'Voltar ao início') : S.jr && S.jr.key === A.key ? 'Voltar à jornada' : 'Próxima posição') + '</button>');
   if (A.status !== 'play' && A.kind === 'clock') acts.push('<button class="btn small primary" type="button" data-ar="lobby">Nova partida</button>');
   h += '<div class="vxacts">' + acts.join('') + '</div>';
   if (A.undos || A.hints) h += '<p class="muted" style="font-size:12.5px">' + (A.hints ? A.hints + ' dica' + (A.hints > 1 ? 's' : '') : '') + (A.hints && A.undos ? ' · ' : '') + (A.undos ? A.undos + ' lance' + (A.undos > 1 ? 's' : '') + ' desfeito' + (A.undos > 1 ? 's' : '') : '') + '. Para contar como feito, resolva sem dicas.</p>';
@@ -458,6 +460,7 @@ function arPanel() {
 }
 function arAction(a) {
   const A = S.arena; if (!A) return;
+  if (shellArena(a)) return;
   if (A.lobby || a === 'lobby' || a.startsWith('open:')) return arLobbyAction(a);
   if (A.kind === 'spot' && a !== 'restart') return spotAction(a);
   if (ARX[A.kind]) return ARX[A.kind].action(a);

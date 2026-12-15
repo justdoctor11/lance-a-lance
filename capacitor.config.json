@@ -2,7 +2,7 @@
   "appId": "app.lancealance.coach",
   "appName": "Peão Passado",
   "webDir": "www",
-  "backgroundColor": "#0e1412",
+  "backgroundColor": "#191a1f",
   "plugins": {
     "CapacitorHttp": { "enabled": true }
   },

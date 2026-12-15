@@ -296,7 +296,7 @@ function phaseCostHtml() {
 }
 
 /* ---------- deslizar entre as abas (celular) ---------- */
-var SWIPE_ORDER = ['painel', 'partidas', 'analise', 'stats', 'treino', 'repertorio', 'academia', 'biblioteca', 'conquistas'];
+var SWIPE_ORDER = ['descobrir', 'partidas', 'inicio', 'treinador', 'perfil'];
 function swipeInit() {
   const main = $('main.wrap'); if (!main) return;
   const mq = matchMedia('(max-width: 899px)');
@@ -347,10 +347,10 @@ function swipeMark(el) {
 
 /* ---------- progresso: o que vai para a nuvem e como juntar dois aparelhos ---------- */
 function prefsSnapshot() {
-  return { solved: store.get('solved', {}), srs: store.get('srs', {}), daily: store.get('daily', {}), tbest: store.get('tbest', 0), rbest: store.get('rbest', 0), rush: store.get('rush', {}), cand: store.get('cand', {}), self: store.get('self', {}), wkHist: store.get('wkHist', {}), rushLog: store.get('rushLog', []), bdg: store.get('bdg', {}), prestige: store.get('prestige', 0), act: store.get('act', {}), arena: store.get('arena', {}), xbest: store.get('xbest', 0), guess: store.get('guess', {}), clockHist: store.get('clockHist', []), rep: store.get('rep', {}), repNew: store.get('repNew', {}), endg: store.get('endg', {}), pinLines: store.get('pinLines', []), libDone: store.get('libDone', {}), libR: store.get('libR', null), libSc: store.get('libSc', {}), aulas: store.get('aulas', {}), capi: store.get('capi', {}), mem: store.get('mem', {}), tempo: store.get('tempo', {}) };
+  return { casca: shellSnap(), solved: store.get('solved', {}), srs: store.get('srs', {}), daily: store.get('daily', {}), tbest: store.get('tbest', 0), rbest: store.get('rbest', 0), rush: store.get('rush', {}), cand: store.get('cand', {}), self: store.get('self', {}), wkHist: store.get('wkHist', {}), rushLog: store.get('rushLog', []), bdg: store.get('bdg', {}), prestige: store.get('prestige', 0), act: store.get('act', {}), arena: store.get('arena', {}), xbest: store.get('xbest', 0), guess: store.get('guess', {}), clockHist: store.get('clockHist', []), rep: store.get('rep', {}), repNew: store.get('repNew', {}), endg: store.get('endg', {}), pinLines: store.get('pinLines', []), libDone: store.get('libDone', {}), libR: store.get('libR', null), libSc: store.get('libSc', {}), aulas: store.get('aulas', {}), capi: store.get('capi', {}), mem: store.get('mem', {}), tempo: store.get('tempo', {}) };
 }
 function mergePrefs(p) {
-  if (!p) return;
+  if (!p) return; shellMerge(p.casca);
   store.set('solved', Object.assign({}, p.solved || {}, store.get('solved', {})));
   const ls = store.get('srs', {}), cs = p.srs || {}; for (const k in cs) if (!ls[k] || (cs[k].d || 0) > (ls[k].d || 0)) ls[k] = cs[k]; store.set('srs', ls);
   const ld = store.get('daily', {}), cd = p.daily || {}; for (const k in cd) ld[k] = Math.max(ld[k] || 0, cd[k]); store.set('daily', ld);

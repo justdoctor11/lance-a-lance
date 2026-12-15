@@ -48,7 +48,7 @@ const SEED_REP = $('#seed-rep') ? JSON.parse($('#seed-rep').textContent) : null;
 let AGG = SEED_AGG;
 const PLAT = { chesscom: 'Chess.com', lichess: 'Lichess' };
 const SEED_AN = JSON.parse($('#seed-an').textContent);
-const S = { me: store.get('me', SEED_OWNER), plat: store.get('plat', 'chesscom'), games: [], an: {}, view: 'painel', gid: null, ply: 0, flip: null, filter: 'all', puz: 0, src: store.get('plat', 'chesscom') };
+const S = { me: store.get('me', SEED_OWNER), plat: store.get('plat', 'chesscom'), games: [], an: {}, view: 'inicio', gid: null, ply: 0, flip: null, filter: 'all', puz: 0, src: store.get('plat', 'chesscom') };
 const acctKey = () => S.plat + ':' + S.me.toLowerCase();
 const isSeed = () => S.plat === 'chesscom' && S.me.toLowerCase() === SEED_OWNER;
 function loadData() {
@@ -96,7 +96,7 @@ async function switchAccount(user, plat) {
 }
 function refreshAll() {
   $('#acct').textContent = acctLabel(); updateLive(); badgeSoon();
-  showView(S.view || 'painel');
+  showView(S.view || 'inicio');
 }
 
 /* ---------- xadrez: tabuleiro, ataques, fatos ---------- */
@@ -693,11 +693,12 @@ const LESSONS = {
 };
 
 /* ---------- navegação ---------- */
-const VIEWS = ['painel', 'partidas', 'analise', 'treino', 'arena', 'stats', 'conquistas', 'academia', 'repertorio', 'biblioteca'];
+const VIEWS = ['inicio', 'descobrir', 'colecao', 'treinador', 'perfil', 'loja', 'ajustes', 'jornada', 'mesa', 'relogio', 'painel', 'partidas', 'analise', 'treino', 'arena', 'stats', 'conquistas', 'academia', 'repertorio', 'biblioteca'];
 function route() {
-  const h = (location.hash || '').replace('#', '');
-  const v = VIEWS.includes(h) ? h : 'painel';
-  if (v === S.view && $('#v-' + v).classList.contains('on')) return;
+  let h = (location.hash || '').replace('#', ''); try { h = decodeURIComponent(h); } catch (e) { /* endereço quebrado */ }
+  const [name, ...rest] = h.split('/'), v = VIEWS.includes(name) ? name : 'inicio', arg = v === name ? rest.join('/') : '', same = arg === (S.arg || ''); S.arg = arg;
+  closeSheet();
+  if (v === S.view && $('#v-' + v).classList.contains('on')) { if (!same) { shellShow(v); window.scrollTo(0, 0); } return; }
   showView(v);
 }
 /* Troca de aba: a aba aparece no mesmo toque; só reconstrói se os dados mudaram, e depois do primeiro quadro. */
@@ -731,9 +732,7 @@ function showView(v) {
   // transição com direção também nos toques da barra (como no gesto de deslizar)
   if (!S.swipeDir && prev && prev !== v && typeof SWIPE_ORDER !== 'undefined') { const a = SWIPE_ORDER.indexOf(prev), b = SWIPE_ORDER.indexOf(v); if (a >= 0 && b >= 0) S.swipeDir = b > a ? 1 : -1; }
   S.view = v;
-  const swap = () => { for (const x of VIEWS) $('#v-' + x).classList.toggle('on', x === v); swipeMark($('#v-' + v)); window.scrollTo(0, 0); };
-  const nv = v === 'arena' ? (S.arena && ARX[S.arena.kind] ? (ARX[S.arena.kind].nav ? ARX[S.arena.kind].nav() : 'academia') : S.arena && S.arena.kind === 'rep' ? 'repertorio' : 'treino') : v;
-  $$('[data-v]').forEach(a => { if (a.dataset.v === nv) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const swap = () => { for (const x of VIEWS) $('#v-' + x).classList.toggle('on', x === v); swipeMark($('#v-' + v)); window.scrollTo(0, 0); shellShow(v); };
   if (v !== 'analise' && S.guess) S.guess = null;
   requestAnimationFrame(movePill);
   const k = viewKey(v);
@@ -1814,8 +1813,8 @@ function pieceSvg(t, white) {
   return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45"><g fill="' + f + '" stroke="' + s + '" stroke-width="1.5" stroke-linejoin="round">' + P[t] + '</g></svg>');
 }
 function applyPrefs() {
-  const set = store.get('pieces', 'classic'), th = store.get('theme', 'system'), root = document.documentElement;
-  root.dataset.pieces = set; root.dataset.board = store.get('board', 'classic'); root.dataset.coords = store.get('coords', 'on'); root.dataset.glass = store.get('glass', 'on');
+  const set = store.get('pieces', 'classic'), th = store.get('theme', 'dark'), root = document.documentElement;
+  root.dataset.pieces = set; root.dataset.board = store.get('board', 'green'); root.dataset.coords = store.get('coords', 'on'); root.dataset.glass = 'off'; root.dataset.anim = store.get('glass', 'on');
   if (th === 'oled') { root.setAttribute('data-theme', 'dark'); root.setAttribute('data-oled', ''); }
   else { root.removeAttribute('data-oled'); if (th === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', th); }
   if (!$('#lanceSet')) {
@@ -1825,20 +1824,7 @@ function applyPrefs() {
   }
 }
 function openPrefs() {
-  const seg = (name, val, opts) => '<div class="seg" role="group">' + opts.map(([v, t]) => '<button type="button" data-pref="' + name + ':' + v + '" aria-pressed="' + (val === v) + '">' + t + '</button>').join('') + '</div>';
-  $('#prefsBody').innerHTML =
-    '<div class="stack" style="gap:6px"><span class="label">Peças</span><div class="swatches">' + [['classic', 'Clássicas'], ['moderno', 'Moderno'], ['caliente', 'Caliente'], ['lance', 'Lance'], ['staunty', 'Staunty'], ['maestro', 'Maestro'], ['california', 'California'], ['cardinal', 'Cardinal'], ['merida', 'Merida'], ['chessnut', 'Chessnut'], ['fantasy', 'Fantasia'], ['spatial', 'Espacial']].map(([v, t]) => '<button type="button" class="sw" data-pref="pieces:' + v + '" aria-pressed="' + (store.get('pieces', 'classic') === v) + '"><span class="swp" data-pieces="' + v + '"><i class="pc wn"></i><i class="pc bq"></i></span>' + t + '</button>').join('') + '</div></div>' +
-    '<div class="stack" style="gap:6px"><span class="label">Tabuleiro</span><div class="swatches">' + [['classic', 'Clássico'], ['wood', 'Madeira'], ['walnut', 'Nogueira'], ['marble', 'Mármore'], ['slate', 'Ardósia'], ['leather', 'Couro'], ['green', 'Torneio'], ['blue', 'Azul'], ['sand', 'Areia'], ['ice', 'Gelo'], ['amethyst', 'Ametista'], ['coral', 'Coral'], ['night', 'Noturno']].map(([v, t]) => '<button type="button" class="sw" data-pref="board:' + v + '" aria-pressed="' + (store.get('board', 'classic') === v) + '"><span class="swb" data-board="' + v + '"></span>' + t + '</button>').join('') + '</div></div>' +
-    '<div class="stack" style="gap:6px"><span class="label">Tema</span>' + seg('theme', store.get('theme', 'system'), [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro'], ['oled', 'Preto (OLED)']]) + '</div>' +
-    '<div class="stack" style="gap:6px"><span class="label">Coordenadas no tabuleiro</span>' + seg('coords', store.get('coords', 'on'), [['on', 'Mostrar'], ['off', 'Esconder']]) + '</div>' +
-    '<div class="stack" style="gap:6px"><span class="label">Efeitos de vidro e transições</span>' + seg('glass', store.get('glass', 'on'), [['on', 'Ligados'], ['off', 'Simples (mais leve)']]) + '</div>' +
-    '<div class="stack" style="gap:6px"><span class="label">Confirmar lance com toque duplo</span>' + seg('confirm', store.get('confirm', false) ? 'on' : 'off', [['off', 'Não'], ['on', 'Sim (evita soltar na casa errada)']]) + '</div>' +
-    '<div class="stack" style="gap:6px"><span class="label">Sons de lance</span>' + seg('snd', store.get('snd', true) ? 'on' : 'off', [['on', 'Ligados'], ['off', 'Desligados']]) + '</div>' +
-    (NATIVE && NATIVE.platform === 'android' || matchMedia('(pointer:coarse)').matches ? '<div class="stack" style="gap:6px"><span class="label">Vibração</span>' + seg('hap', store.get('hap', true) ? 'on' : 'off', [['on', 'Ligada'], ['off', 'Desligada']]) + '</div>' : '') +
-    (matchMedia('(pointer:coarse)').matches ? '<div class="stack" style="gap:6px"><span class="label">Deslizar o dedo para trocar de aba</span>' + seg('swipe', store.get('swipe', true) ? 'on' : 'off', [['on', 'Ligado'], ['off', 'Desligado']]) + '</div>' : '') +
-    syncPrefsHtml() +
-    (window.__checkUpdate ? '<div class="stack" style="gap:8px"><span class="label">Versão</span><p class="muted" style="font-size:14px">App ' + esc(String(window.__APP_BUILD)) + ' · aplicativo ' + esc(window.__SHELL || '') + (NATIVE ? (NATIVE.platform === 'android' ? ' (Android)' : NATIVE.portable ? ' (Windows portátil)' : ' (Windows)') : '') + '. As atualizações do app chegam sozinhas.</p><div class="vxacts"><button class="btn small" type="button" data-upd="check">Procurar atualização</button></div></div>' : '');
-  $('#prefs').hidden = false;
+  if (S.view === 'ajustes') { const y = scrollY; renderAjustes(); window.scrollTo(0, y); } else location.hash = 'ajustes';
 }
 function setPref(a) {
   const [k, v] = a.split(':');
@@ -2458,6 +2444,9 @@ function closeSync() { $('#sync').hidden = true; }
 /*@MORE3@*/
 /*@MORE4@*/
 /*@GP@*/
+/*@ARTE@*/
+/*@SHELL@*/
+/*@TRILHA@*/
 
 /* ---------- eventos ---------- */
 function wire() {
@@ -2600,8 +2589,9 @@ $('#acct').textContent = acctLabel();
 wire();
 route();
 v14Start();
-hydrate().then(() => { loadData(); TRAIN = null; showView(S.view || 'painel'); v14Data(); return cloudStart(); });
+hydrate().then(() => { loadData(); TRAIN = null; showView(S.view || 'inicio'); v14Data(); return cloudStart(); });
 try { if (window.__APP_BUILD != null) localStorage.setItem('lal.bootok', String(window.__APP_BUILD)); } catch (e) { /* sem armazenamento */ }
 /*@BIB@*/
+refreshShell(); // a Biblioteca carrega por último: refaz a tela que depende dela
 /*@DEBUG@*/
 })();

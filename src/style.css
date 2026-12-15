@@ -494,7 +494,7 @@ details.lesson ul{margin:0;padding-left:18px;display:flex;flex-direction:column;
    senão tirar a classe reinicia a animação. Sem mexer na opacidade: nada de piscar. */
 .view.on.vin{animation:viewIn .2s var(--ease)}
 @keyframes viewIn{from{transform:translate3d(0,6px,0)}to{transform:none}}
-:root[data-glass="off"] .view.on,:root[data-glass="off"] .view.on *{animation-duration:.01ms!important}
+:root[data-anim="off"] .view.on,:root[data-anim="off"] .view.on *{animation-duration:.01ms!important}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.01ms!important;transition-duration:.01ms!important}}
 #gmList .grow{content-visibility:auto;contain-intrinsic-size:auto 66px}
 

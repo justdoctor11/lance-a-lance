@@ -18,7 +18,7 @@ app.userAgentFallback = app.userAgentFallback.normalize('NFD').replace(/[\u0300-
 function createWindow() {
   const win = new BrowserWindow({
     width: 1360, height: 900, minWidth: 380, minHeight: 600,
-    backgroundColor: nativeTheme.shouldUseDarkColors ? '#0e1412' : '#eef1ee',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#191a1f' : '#f4f4f6',
     title: 'Peão Passado', show: false, autoHideMenuBar: true,
     icon: path.join(__dirname, '..', 'build', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, backgroundThrottling: false }
