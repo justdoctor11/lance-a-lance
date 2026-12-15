@@ -268,7 +268,7 @@ function arStart(o) {
   stopArenaTimers();
   if (o.kind !== 'end' && o.kind !== 'mates' && arHuman() && maiaReady() && !o.noHuman) { o.human = maiaElo(); o.sub = (o.sub ? o.sub + ' · ' : '') + 'adversário humano ~' + o.human; }
   const A = S.arena = Object.assign({ lobby: false, fens: [o.fen], moves: [], status: 'play', msg: '', thinking: false, userMoves: 0, big: 0, hints: 0, undos: 0, hint: null, t0: Date.now() }, o);
-  arBoard(); AR.setFlip(A.user === 'b'); AR.setPosition(A.fen, false);
+  arBoard(); AR.setLive(null); AR.setFlip(A.user === 'b'); AR.setPosition(A.fen, false);
   arDraw(false);
   if (A.kind !== 'clock' && !A.ev && A.kind !== 'end') evalPos(A.fen, 400).then(e => { if (S.arena === A && !A.ev) { A.ev = e; arPanel(); } }).catch(() => {});
   if (curFen(A).split(' ')[1] !== A.user) arEngine(A); else tbPrefetch(A);
@@ -287,9 +287,10 @@ function arDraw(animate) {
 function arArm() {
   const A = S.arena; if (!A || A.lobby || A.kind === 'xray') { if (AR) AR.setLive(null); return; }
   const fen = curFen(A), c = new Chess(fen);
-  if (A.status !== 'play' || A.thinking || c.turn() !== A.user || c.isGameOver()) { AR.setLive(null); return; }
+  if (A.status !== 'play' || c.isGameOver()) { AR.setLive(null); return; }
+  if (A.thinking || c.turn() !== A.user) { AR.setLive(preOn() && !A.noEngine ? { pm: true, pre: true, color: A.user, marks: AR.marks } : null); return; }
   const dests = {}; for (const mv of c.moves({ verbose: true })) { const a = dests[mv.from] = dests[mv.from] || []; if (!a.includes(mv.to)) a.push(mv.to); }
-  AR.setLive({ color: A.user, dests, marks: AR.marks, onMove: (f, t) => arUserMove(f, t) });
+  AR.setLive({ pm: preOn(), color: A.user, dests, marks: AR.marks, onMove: (f, t) => arUserMove(f, t) });
 }
 function arPush(A, m, fen) { A.moves.push(m); A.fens.push(fen); }
 async function arUserMove(from, to) {
@@ -400,7 +401,7 @@ function arUndo() {
   const A = S.arena; if (!A || A.thinking || A.kind === 'clock' || A.kind === 'xray') return;
   let popped = false;
   while (A.moves.length) { const m = A.moves.pop(); A.fens.pop(); if (m.color === A.user) { popped = true; break; } }
-  if (!popped) return;
+  if (!popped) return; AR.clearPre();
   if (A.grades && A.grades.length) A.grades.pop(); A.tbU = null;
   A.status = 'play'; A.msg = ''; A.undos++; A.userMoves = Math.max(0, A.userMoves - 1); A.big = 0; A.hint = null; A.tbMoves = null;
   arDraw(false); tbPrefetch(A);
@@ -451,6 +452,7 @@ function arPanel() {
   if (A.status === 'play' && A.kind !== 'clock' && !(A.kind === 'bot' && A.jr != null)) acts.push('<button class="btn small" type="button" data-ar="hint">Dica</button>');
   if (A.kind !== 'clock' && !(A.kind === 'bot' && A.jr != null) && A.moves.some(x => x.color === A.user) && !A.thinking && (A.status === 'play' || A.canUndo)) acts.push('<button class="btn small" type="button" data-ar="undo">Desfazer</button>');
   if (A.kind === 'clock' && A.status === 'play') acts.push('<button class="btn small" type="button" data-ar="resign">Desistir</button>');
+  if (A.status === 'play' && drawBtnOn()) acts.push('<button class="btn small" type="button" data-draw aria-pressed="' + DRAWING + '">Setas</button>');
   acts.push('<button class="btn small" type="button" data-ar="restart">Recomeçar</button>');
   if (A.status !== 'play' && A.kind !== 'clock') acts.push('<button class="btn small primary" type="button" data-ar="next">' + (A.kind === 'bot' ? (A.jr != null ? 'Voltar à jornada' : 'Voltar ao início') : S.jr && S.jr.key === A.key ? 'Voltar à jornada' : 'Próxima posição') + '</button>');
   if (A.status !== 'play' && A.kind === 'clock') acts.push('<button class="btn small primary" type="button" data-ar="lobby">Nova partida</button>');

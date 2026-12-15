@@ -423,17 +423,64 @@ function passed(A, side) {
 }
 
 /* ---------- tabuleiro ---------- */
+/* ---------- animação, pré-lances e setas: valores medidos no tabuleiro do Chess.com ---------- */
+const ANIMS = {
+  none: ['Nenhum', 0, 'A peça aparece direto na casa'], slow: ['Lento', 500, 'Meio segundo por lance'], default: ['Médio (padrão)', 180, 'O padrão do Chess.com'], fast: ['Rápido', 100, 'Para partidas curtas'],
+  natural: ['Natural', 180, 'Com um rastro fino e longo'], arcade: ['Arcade', 180, 'Com um rastro largo e curto'], dynamic: ['Dinâmico', 180, 'A peça salta ao ser tocada e inclina ao ser arrastada']
+};
+const panim = () => { const a = store.get('panim', 'default'); return ANIMS[a] ? a : 'default'; };
+const preOn = () => store.get('premove', true) !== false;
+const UCOL = { arrow: { none: '#ffaa00', shift: '#9fcf3f', ctrl: '#f8553f', alt: '#48c1f9' }, mark: { none: '#eb6150', shift: '#acce59', ctrl: '#ffaa00', alt: '#52b0dc' } };
+const PRE_DELAY = 200;
+let DRAWING = false;
+const drawBtnOn = () => store.get('arrows', true) && matchMedia('(pointer:coarse)').matches;
+/* com o botão Setas ligado, o dedo desenha em vez de mover */
+function drawMode(v) { DRAWING = !!v; document.querySelectorAll('.board').forEach(b => b.classList.toggle('drawing', DRAWING)); document.querySelectorAll('[data-draw]').forEach(b => b.setAttribute('aria-pressed', String(DRAWING))); }
+function boardFen(B, turn, castle) {
+  const rows = []; for (let r = 7; r >= 0; r--) { let s = '', n = 0; for (let f = 0; f < 8; f++) { const p = B[r * 8 + f]; if (!p) n++; else { if (n) s += n; n = 0; s += p.c === 'w' ? p.t.toUpperCase() : p.t; } } rows.push(s + (n || '')); }
+  return rows.join('/') + ' ' + turn + ' ' + castle + ' - 0 1';
+}
+/* a posição com os lances da fila já feitos; o que deixou de ser possível fica de fora */
+function preFen(fen, q, color) {
+  if (!q.length) return fen; const B = parseBoard(fen), x = fen.split(' ');
+  for (const m of q) {
+    const a = sqI(m.from), b = sqI(m.to), p = B[a]; if (!p || p.c !== color) continue;
+    B[a] = null; B[b] = p.t === 'p' && (b >> 3 === 7 || b >> 3 === 0) ? { t: 'q', c: color } : p;
+    if (p.t === 'k' && a % 8 === 4 && a >> 3 === b >> 3 && Math.abs(a - b) === 2) { const ra = b > a ? a + 3 : a - 4, rb = (a + b) / 2; if (B[ra] && B[ra].t === 'r' && B[ra].c === color) { B[rb] = B[ra]; B[ra] = null; } }
+  }
+  return boardFen(B, x[1], x[2] || '-');
+}
+/* destinos de um pré-lance: tudo que a peça alcançaria, porque a posição ainda vai mudar (inclui retomar numa casa sua) */
+function preDests(fen, i) {
+  const B = parseBoard(fen), p = B[i], out = []; if (!p) return out; const f = i % 8, r = i >> 3, add = (x, y) => { if (on(x, y)) out.push(iSq(y * 8 + x)); };
+  if (p.t === 'p') { const d = p.c === 'w' ? 1 : -1; add(f, r + d); if (r === (d > 0 ? 1 : 6)) add(f, r + 2 * d); add(f - 1, r + d); add(f + 1, r + d); return out; }
+  if (p.t === 'n') { for (const [x, y] of KN) add(f + x, r + y); return out; }
+  const D = []; if (p.t !== 'b') D.push([1, 0], [-1, 0], [0, 1], [0, -1]); if (p.t !== 'r') D.push([1, 1], [1, -1], [-1, 1], [-1, -1]);
+  for (const [x, y] of D) for (let k = 1; k < (p.t === 'k' ? 2 : 8); k++) add(f + x * k, r + y * k);
+  if (p.t === 'k' && i === (p.c === 'w' ? 4 : 60)) { const cs = fen.split(' ')[2] || ''; if (cs.includes(p.c === 'w' ? 'K' : 'k')) add(6, r); if (cs.includes(p.c === 'w' ? 'Q' : 'q')) add(2, r); }
+  return out;
+}
+/* seta da pessoa, em casas de tamanho 1: cavalo em L, como no site */
+function userArrow(x1, y1, x2, y2, col) {
+  const dx = Math.abs(x2 - x1), dy = Math.abs(y2 - y1), kn = (dx === 1 && dy === 2) || (dx === 2 && dy === 1), P = kn ? [[x1, y1], dy === 2 ? [x1, y2] : [x2, y1]] : [[x1, y1]];
+  const [ax, ay] = P[P.length - 1], L = Math.hypot(x2 - ax, y2 - ay) || 1, ux = (x2 - ax) / L, uy = (y2 - ay) / L, bx = x2 - ux * .36, by = y2 - uy * .36, n = v => v.toFixed(3);
+  return '<g opacity=".8"><polyline points="' + P.concat([[bx, by]]).map(p => n(p[0]) + ',' + n(p[1])).join(' ') + '" fill="none" stroke="' + col + '" stroke-width=".22"/><polygon points="' + n(x2) + ',' + n(y2) + ' ' + n(bx - uy * .26) + ',' + n(by + ux * .26) + ' ' + n(bx + uy * .26) + ',' + n(by - ux * .26) + '" fill="' + col + '"/></g>';
+}
+
 class Board {
   constructor(el) {
-    this.el = el; el.classList.add('board');
-    el.innerHTML = '<div class="layer marks"></div><div class="layer coords"></div><div class="layer pieces"></div><svg class="layer arrows" viewBox="0 0 8 8" aria-hidden="true"></svg>';
-    this.L = { marks: el.querySelector('.marks'), coords: el.querySelector('.coords'), pieces: el.querySelector('.pieces'), arrows: el.querySelector('.arrows') };
-    this.flip = false; this.items = []; this.fen = null; this.marks = {}; this.arrows = []; this.live = null; this.sel = null; this.drag = null;
+    this.el = el; el.classList.add('board'); el.classList.toggle('drawing', DRAWING);
+    el.innerHTML = '<div class="layer marks"></div><div class="layer ums"></div><div class="layer pms"></div><div class="layer coords"></div><svg class="layer ptrail" viewBox="0 0 8 8" aria-hidden="true"></svg><div class="layer pieces"></div><svg class="layer arrows" viewBox="0 0 8 8" aria-hidden="true"></svg><svg class="layer uarrows" viewBox="0 0 8 8" aria-hidden="true"></svg>';
+    this.L = {}; for (const k of ['marks', 'ums', 'pms', 'coords', 'ptrail', 'pieces', 'arrows', 'uarrows']) this.L[k] = el.querySelector('.' + k);
+    this.flip = false; this.items = []; this.fen = null; this.real = null; this.marks = {}; this.arrows = []; this.live = null; this.sel = null; this.drag = null;
+    this.queue = []; this.uA = {}; this.uM = {}; this.dw = null; this.dyn = null;
     this.drawCoords(); this.bind();
   }
   xy(i) { const f = i % 8, r = i >> 3; return this.flip ? [7 - f, r] : [f, 7 - r]; }
   tf(i) { const [x, y] = this.xy(i); return 'translate(' + (x * 100) + '%,' + (y * 100) + '%)'; }
   instant(fn) { this.el.classList.add('instant'); fn(); const t = this.itok = {}; requestAnimationFrame(() => requestAnimationFrame(() => { if (this.itok === t) this.el.classList.remove('instant'); })); }
+  /* põe uma peça na casa sem deslizar, sem mexer na animação das outras */
+  put(it, i) { const s = it.el.style; s.transition = 'none'; s.transform = this.tf(i); void it.el.offsetWidth; s.transition = ''; }
   drawCoords() {
     let h = '';
     for (let k = 0; k < 8; k++) {
@@ -444,35 +491,58 @@ class Board {
     this.L.coords.innerHTML = h;
   }
   setFlip(f) {
-    f = !!f; if (this.flip === f) return; this.flip = f; this.drawCoords();
+    f = !!f; if (this.flip === f) return; this.flip = f; this.drawCoords(); this.L.ptrail.innerHTML = '';
     this.instant(() => { for (const it of this.items) it.el.style.transform = this.tf(it.idx); });
-    this.setMarks(this.marks); this.setArrows(this.arrows);
+    this.setMarks(this.marks); this.setArrows(this.arrows); this.drawPre(); this.drawUser();
   }
-  setPosition(fen, animate) {
-    const run = () => {
-      if (animate && this.fen && this.fen !== fen) { const k = parseBoard(fen).filter(Boolean).length < this.items.length ? 'cap' : 'move'; sound(moveSound(this.fen, fen, this.flip)); if (this.el.closest('#v-analise,#v-treino,#v-biblioteca')) haptic(k); }
-      const B = parseBoard(fen); const target = [];
-      B.forEach((p, i) => { if (p) target.push({ idx: i, code: p.c + p.t }); });
-      const cur = this.items, used = new Array(cur.length).fill(false), next = [], pending = [];
-      for (const t of target) { const j = cur.findIndex((c, k) => !used[k] && c.code === t.code && c.idx === t.idx); if (j >= 0) { used[j] = true; next.push(cur[j]); } else pending.push(t); }
-      const create = [];
-      for (const t of pending) {
-        let best = -1, bd = 99;
-        cur.forEach((c, k) => { if (used[k] || c.code !== t.code) return; const d = Math.abs(c.idx % 8 - t.idx % 8) + Math.abs((c.idx >> 3) - (t.idx >> 3)); if (d < bd) { bd = d; best = k; } });
-        if (best >= 0) { used[best] = true; const it = cur[best]; it.idx = t.idx; it.el.style.transform = this.tf(t.idx); next.push(it); } else create.push(t);
-      }
-      cur.forEach((c, k) => { if (!used[k]) { if (animate) { c.el.classList.add('ghost'); setTimeout(() => c.el.remove(), 200); } else c.el.remove(); } });
-      for (const t of create) {
-        const el = document.createElement('div'); el.className = 'pc ' + t.code; el.style.transform = this.tf(t.idx);
-        if (animate) { el.classList.add('ghost'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('ghost'))); }
-        this.L.pieces.appendChild(el); next.push({ el, idx: t.idx, code: t.code });
-      }
-      this.items = next; this.fen = fen;
-    };
-    if (animate) run(); else this.instant(run);
+  /* fen é a posição de verdade; com pré-lances na fila, o que aparece é ela com a fila já jogada */
+  setPosition(fen, animate, mute) {
+    const was = this.real; this.real = fen;
+    if (was !== fen) {
+      this.clearUser();
+      if (animate && was && !mute) { const k = moveSound(was, fen, this.flip); sound(k); if (this.el.closest('#v-analise,#v-treino,#v-biblioteca')) haptic(k === 'cap' ? 'cap' : 'move'); }
+    }
+    const show = this.queue.length && this.live ? preFen(fen, this.queue, this.live.color) : fen;
+    if (show === this.fen) { for (const it of this.items) if (!(this.drag && this.drag.it === it) && !(this.dyn && this.dyn.it === it)) it.el.style.transform = this.tf(it.idx); return; } // lance arrastado e recusado: a peça volta
+    if (animate) this.render(show, true); else this.instant(() => this.render(show, false));
   }
-  setMarks(m) {
-    this.marks = m || {}; let h = '';
+  render(fen, animate) {
+    const an = panim(), ms = ANIMS[an][1]; if (!ms) animate = false;
+    const B = parseBoard(fen), target = []; this.dynStop();
+    B.forEach((p, i) => { if (p) target.push({ idx: i, code: p.c + p.t }); });
+    const cur = this.items, used = new Array(cur.length).fill(false), next = [], pending = [], slid = [], drop = this.dropped; this.dropped = null;
+    for (const t of target) { const j = cur.findIndex((c, k) => !used[k] && c.code === t.code && c.idx === t.idx); if (j >= 0) { used[j] = true; next.push(cur[j]); } else pending.push(t); }
+    const create = [];
+    for (const t of pending) {
+      let best = -1, bd = 99;
+      cur.forEach((c, k) => { if (used[k] || c.code !== t.code) return; const d = Math.abs(c.idx % 8 - t.idx % 8) + Math.abs((c.idx >> 3) - (t.idx >> 3)); if (d < bd) { bd = d; best = k; } });
+      if (best < 0) { create.push(t); continue; }
+      used[best] = true; const it = cur[best], a = it.idx; it.idx = t.idx; next.push(it);
+      if (this.drag && this.drag.it === it) this.dragStop();
+      if (!animate) { this.put(it, t.idx); continue; }
+      it.el.style.transform = this.tf(t.idx);
+      if (drop !== t.idx) { slid.push([a, t.idx]); it.el.classList.add('pcgo'); setTimeout(() => it.el.classList.remove('pcgo'), ms); }
+    }
+    cur.forEach((c, k) => {
+      if (used[k]) return; if (this.drag && this.drag.it === c) this.dragStop();
+      if (animate) { c.el.classList.add('ghost'); setTimeout(() => c.el.remove(), ms + 20); } else c.el.remove();
+    });
+    for (const t of create) {
+      const el = document.createElement('div'); el.className = 'pc ' + t.code; el.style.transform = this.tf(t.idx);
+      if (animate) { el.classList.add('ghost'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('ghost'))); }
+      this.L.pieces.appendChild(el); next.push({ el, idx: t.idx, code: t.code });
+    }
+    this.items = next; this.fen = fen;
+    if (slid.length && slid.length < 3 && (an === 'natural' || an === 'arcade')) this.trail(slid, an === 'natural', ms);
+  }
+  /* Natural e Arcade: a linha cresce junto com a peça e some depois */
+  trail(L, thin, ms) {
+    this.L.ptrail.innerHTML = L.map(([a, b]) => { const [x1, y1] = this.xy(a), [x2, y2] = this.xy(b); return '<line x1="' + (x1 + .5) + '" y1="' + (y1 + .5) + '" x2="' + (x2 + .5) + '" y2="' + (y2 + .5) + '" pathLength="1" stroke="#fff" stroke-dasharray="1 2" stroke-linecap="round" stroke-width="' + (thin ? .36 : .56) + '" opacity="0"/>'; }).join('');
+    for (const l of this.L.ptrail.children) if (l.animate) { l.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: ms }); l.animate([{ opacity: .55 }, { opacity: .5, offset: thin ? .26 : .36 }, { opacity: 0 }], { duration: thin ? 680 : 500 }); }
+  }
+  setMarks(m) { this.marks = m || {}; this.paint(this.marks); }
+  paint(m) {
+    let h = ''; this.shown = m;
     const add = (sq, cls, inner) => { if (!sq) return; h += '<div class="mk ' + cls + '" style="transform:' + this.tf(sqI(sq)) + '">' + (inner || '') + '</div>'; };
     if (m.last) { add(m.last[0], 'last'); add(m.last[1], 'last'); }
     if (m.ok) add(m.ok, 'ok'); if (m.bad) add(m.bad, 'bad');
@@ -498,38 +568,114 @@ class Board {
     }
     this.L.arrows.innerHTML = h;
   }
-  setLive(cfg) { this.live = cfg; this.sel = null; this.el.classList.toggle('live', !!cfg); }
+  /* setas e casas marcadas pela pessoa */
+  drawUser() {
+    const c = s => { const [x, y] = this.xy(sqI(s)); return [x + .5, y + .5]; }, one = (k, col) => userArrow(...c(k.slice(0, 2)), ...c(k.slice(2)), col), d = this.dw;
+    const M = Object.entries(this.uM); if (d && d.from === d.to && d.held) M.push([iSq(d.from), UCOL.mark[d.mod]]);
+    this.L.ums.innerHTML = M.map(([s, col]) => '<div class="mk" style="transform:' + this.tf(sqI(s)) + ';background:' + col + '"></div>').join('');
+    this.L.uarrows.innerHTML = Object.entries(this.uA).map(([k, col]) => one(k, col)).join('') + (d && d.to !== d.from ? one(iSq(d.from) + iSq(d.to), UCOL.arrow[d.mod]) : '');
+  }
+  clearUser() { if (!Object.keys(this.uA).length && !Object.keys(this.uM).length) return; this.uA = {}; this.uM = {}; this.drawUser(); }
+  drawStart(e, i, held) { this.dw = { from: i, to: i, held, mod: e.altKey ? 'alt' : e.ctrlKey ? 'ctrl' : e.shiftKey ? 'shift' : 'none' }; try { this.el.setPointerCapture(e.pointerId); } catch (err) { /* sem captura */ } if (held) this.drawUser(); }
+  drawEnd(ok) {
+    const d = this.dw; this.dw = null; if (!d) return;
+    if (ok) { const mark = d.from === d.to, O = mark ? this.uM : this.uA, k = iSq(d.from) + (mark ? '' : iSq(d.to)), col = UCOL[mark ? 'mark' : 'arrow'][d.mod]; if (O[k] === col) delete O[k]; else O[k] = col; }
+    this.drawUser();
+  }
+  /* pré-lances */
+  isPre() { return !!this.live && !!this.live.pm && (!!this.live.pre || this.queue.length > 0); }
+  drawPre() { const s = new Set(); for (const m of this.queue) { s.add(m.from); s.add(m.to); } this.L.pms.innerHTML = [...s].map(q => '<div class="mk" style="transform:' + this.tf(sqI(q)) + '"></div>').join(''); }
+  addPre(a, b) { this.queue.push({ from: iSq(a), to: iSq(b) }); sound('pre'); this.render(preFen(this.real, this.queue, this.live.color), true); this.drawPre(); this.arm(); }
+  clearPre() {
+    clearTimeout(this.pmT); this.pmT = 0; if (!this.queue.length) return false;
+    this.queue = []; this.drawPre(); if (this.real && this.real !== this.fen) this.render(this.real, true); return true;
+  }
+  /* chegou a vez: joga o primeiro da fila, ou desfaz tudo se ele não vale mais */
+  arm() {
+    if (this.pmT || !this.queue.length || !this.live || this.live.pre) return;
+    this.pmT = setTimeout(() => {
+      this.pmT = 0; const L = this.live; if (!L || L.pre || !this.queue.length) return;
+      const m = this.queue[0]; if (!(this.realDests()[m.from] || []).includes(m.to)) { this.unselect(); this.clearPre(); return; }
+      this.queue.shift(); this.drawPre(); L.onMove(m.from, m.to);
+    }, PRE_DELAY);
+  }
+  /* cfg: { color, dests, marks, onMove, pm: aceita pré-lances, pre: é a vez do adversário } */
+  setLive(cfg) {
+    const keep = !!(cfg && cfg.pm && this.live && this.live.pm), s = this.sel; this.live = cfg; this.sel = null; this.el.classList.toggle('live', !!cfg);
+    if (!cfg || !cfg.pm) this.clearPre();
+    if (keep && s != null) { const p = parseBoard(this.fen)[s]; if (p && p.c === cfg.color) this.select(s); else this.paint(this.marks); }
+    this.arm();
+  }
   sqAt(e) {
     const r = this.el.getBoundingClientRect();
     const x = Math.floor((e.clientX - r.left) / r.width * 8), y = Math.floor((e.clientY - r.top) / r.height * 8);
     if (x < 0 || x > 7 || y < 0 || y > 7) return null;
     return (this.flip ? y : 7 - y) * 8 + (this.flip ? 7 - x : x);
   }
-  targets(i) { if (!this.live) return []; if (typeof this.live.dests === 'function') this.live.dests = this.live.dests(); return this.live.dests[iSq(i)] || []; }
+  realDests() { if (typeof this.live.dests === 'function') this.live.dests = this.live.dests(); return this.live.dests; }
+  targets(i) { if (!this.live) return []; return this.isPre() ? preDests(this.fen, i) : this.realDests()[iSq(i)] || []; }
   select(i) {
-    this.sel = i; const d = this.targets(i); const B = parseBoard(this.fen);
-    this.setMarks(Object.assign({}, this.live.marks || {}, { sel: iSq(i), dots: d.filter(s => !B[sqI(s)]), caps: d.filter(s => B[sqI(s)]) }));
+    this.sel = i; const B = parseBoard(this.fen), d = this.targets(i).filter(s => { const p = B[sqI(s)]; return !p || p.c !== this.live.color; });
+    this.paint(Object.assign({}, this.live.marks || {}, { sel: iSq(i), dots: d.filter(s => !B[sqI(s)]), caps: d.filter(s => B[sqI(s)]) }));
   }
   unselect() { this.sel = null; if (this.live) this.setMarks(this.live.marks || {}); }
+  /* Dinâmico: a peça tocada vai de 125% a 100% em 0,2 s e, arrastada, inclina até 10° conforme a velocidade */
+  dynStart(it) {
+    if (panim() !== 'dynamic') return; this.dynStop();
+    const d = this.dyn = { it, t0: performance.now(), t: performance.now(), rot: 0, goal: 0, last: 0, over: false, x: null, px: null };
+    it.el.style.transition = 'none';
+    const step = () => {
+      if (this.dyn !== d) return; const now = performance.now(), dt = Math.max(0, (now - d.t) / 1000), k = Math.min(1, (now - d.t0) / 200) - 1; d.t = now;
+      const sc = 1.25 - .25 * (k * k * (2.70158 * k + 1.70158) + 1), v = d.x != null && d.px != null ? d.x - d.px : 0; d.px = d.x;
+      if (Math.abs(v) > 1) { d.last = Math.abs(v); d.over = false; d.goal = Math.max(-10, Math.min(10, d.rot + v * .3)); }
+      else {
+        if (!d.over && Math.abs(d.rot) < .3) { d.goal = -Math.sign(d.rot) * d.last * .03; d.over = true; }
+        else d.goal -= Math.sign(d.rot) * Math.min(1, Math.abs(d.rot) / 10) * 400 * dt;
+        if (Math.abs(d.goal) < .3) { d.goal = 0; d.over = false; }
+      }
+      d.rot += .15 * (d.goal - d.rot); const held = this.drag && this.drag.it === it;
+      if (!held && k >= 0 && Math.abs(d.rot) < .05) { this.dynStop(); return; }
+      it.el.style.transform = (held && this.drag.tf || this.tf(it.idx)) + ' rotate(' + d.rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+      requestAnimationFrame(step);
+    };
+    step();
+  }
+  dynStop() { const d = this.dyn; if (!d) return; this.dyn = null; d.it.el.style.transform = this.drag && this.drag.it === d.it && this.drag.tf || this.tf(d.it.idx); void d.it.el.offsetWidth; d.it.el.style.transition = ''; }
+  /* larga a peça de volta na casa dela */
+  dragStop() { const d = this.drag; if (!d) return; this.dynStop(); this.drag = null; d.it.el.classList.remove('drag'); d.it.el.style.transform = this.tf(d.it.idx); }
+  play(a, b) { if (this.isPre()) this.addPre(a, b); else this.live.onMove(iSq(a), iSq(b)); }
   bind() {
-    const el = this.el; let raf = 0, lastEv = null;
+    const el = this.el; let raf = 0, lastEv = null, hold = 0, hx = 0, hy = 0; const unhold = () => { clearTimeout(hold); hold = 0; };
+    el.addEventListener('contextmenu', e => e.preventDefault());
     el.addEventListener('pointerdown', e => {
-      if (!this.live || e.button > 0) return;
-      const i = this.sqAt(e); if (i == null) return;
-      if (this.sel != null && this.targets(this.sel).includes(iSq(i))) {
-        if (confirmOn() && this.pend !== i) { this.pend = i; const mk = Object.assign({}, this.marks, { okp: [iSq(i)] }); this.setMarks(mk); haptic('move'); return; }
-        const f = this.sel; this.pend = null; this.unselect(); this.live.onMove(iSq(f), iSq(i)); return;
+      unhold(); const i = this.sqAt(e); if (i == null || e.button === 1 || e.button > 2 || this.dw) return;
+      const can = store.get('arrows', true);
+      if (e.button === 2 || (DRAWING && can)) {
+        e.preventDefault(); if (this.drag) { this.dragStop(); this.unselect(); return; }
+        if (e.button === 2 && this.queue.length) { this.unselect(); this.clearPre(); return; }
+        if (this.sel != null) this.unselect(); if (can) this.drawStart(e, i); return;
+      }
+      this.clearUser();
+      const p = this.fen ? parseBoard(this.fen)[i] : null, mine = !!this.live && !!p && p.c === this.live.color;
+      // com o dedo: segurar numa casa que não é de peça sua começa uma seta
+      if (e.pointerType !== 'mouse' && can && !mine && !(this.live && this.sel != null && this.targets(this.sel).includes(iSq(i)))) { hx = e.clientX; hy = e.clientY; hold = setTimeout(() => { hold = 0; haptic('move'); this.drawStart(e, i, true); }, 420); }
+      if (!this.live) return; const pre = this.isPre();
+      if (this.sel != null && !(pre && mine) && this.targets(this.sel).includes(iSq(i))) {
+        if (!pre && confirmOn() && this.pend !== i) { this.pend = i; this.paint(Object.assign({}, this.shown, { okp: [iSq(i)] })); haptic('move'); return; }
+        const f = this.sel; this.pend = null; this.unselect(); this.play(f, i); return;
       }
       this.pend = null;
-      const B = parseBoard(this.fen); const p = B[i];
-      if (p && p.c === this.live.color) {
+      if (mine) {
         this.select(i); boardInView(el);
         const it = this.items.find(x => x.idx === i);
-        if (it) { this.drag = { i, it, moved: false, x: e.clientX, y: e.clientY }; try { el.setPointerCapture(e.pointerId); } catch (err) { /* sem captura */ } }
-      } else this.unselect();
+        if (it) { this.drag = { i, it, moved: false, x: e.clientX, y: e.clientY }; this.dynStart(it); try { el.setPointerCapture(e.pointerId); } catch (err) { /* sem captura */ } }
+      } else { this.unselect(); if (pre) this.clearPre(); }
     });
     el.addEventListener('pointermove', e => {
-      if (!this.drag) return; lastEv = e;
+      if (hold && Math.hypot(e.clientX - hx, e.clientY - hy) > 8) unhold();
+      if (this.dw) { const t = this.sqAt(e); if (t != null && t !== this.dw.to) { this.dw.to = t; this.drawUser(); } return; }
+      if (!this.drag) return; if (e.buttons & 2) { this.dragStop(); this.unselect(); return; }
+      lastEv = e;
       if (!this.drag.moved && Math.hypot(e.clientX - this.drag.x, e.clientY - this.drag.y) < 4) return;
       if (!this.drag.moved) { this.drag.moved = true; this.drag.it.el.classList.add('drag'); }
       if (raf) return;
@@ -537,16 +683,18 @@ class Board {
         raf = 0; if (!this.drag || !lastEv) return;
         const r = el.getBoundingClientRect();
         const px = (lastEv.clientX - r.left) / r.width * 8 - .5, py = (lastEv.clientY - r.top) / r.height * 8 - .5;
-        this.drag.it.el.style.transform = 'translate(' + (px * 100) + '%,' + (py * 100) + '%)';
+        const tf = this.drag.tf = 'translate(' + (px * 100) + '%,' + (py * 100) + '%)';
+        if (this.dyn && this.dyn.it === this.drag.it) this.dyn.x = lastEv.clientX; else this.drag.it.el.style.transform = tf;
       });
     });
     const end = e => {
-      if (!this.drag) return; const d = this.drag; this.drag = null;
-      if (!d.moved) return;
-      d.it.el.classList.remove('drag');
-      const t = this.sqAt(e);
-      if (t != null && t !== d.i && this.targets(d.i).includes(iSq(t))) { this.unselect(); this.instant(() => { d.it.el.style.transform = this.tf(t); }); this.live.onMove(iSq(d.i), iSq(t)); }
-      else d.it.el.style.transform = this.tf(d.i);
+      unhold(); if (this.dw) { this.drawEnd(e.type === 'pointerup'); return; }
+      const d = this.drag; if (!d) return;
+      if (!d.moved) { this.drag = null; return; }
+      const t = e.type === 'pointerup' ? this.sqAt(e) : null;
+      if (t == null || t === d.i || !this.targets(d.i).includes(iSq(t))) { this.dragStop(); return; }
+      this.dynStop(); this.drag = null; d.it.el.classList.remove('drag'); this.unselect(); this.put(d.it, t);
+      this.dropped = t; this.play(d.i, t); this.dropped = null;
     };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   }
@@ -1004,9 +1152,13 @@ function destsOf(fen) {
 function armAnalysis() {
   if (!AB) return; if (S.guess) { guessArm(); return; } const fen = analysisFen(); if (!fen) { AB.setLive(null); return; }
   const turn = fen.split(' ')[1];
-  if (S.vxSetup || (S.vx && S.vx.mode === 'play' && (turn !== S.vx.userColor || S.vx.thinking))) { AB.setLive(null); return; }
+  const vs = !!S.vx && S.vx.mode === 'play';
+  if (S.vxSetup || (vs && (turn !== S.vx.userColor || S.vx.thinking))) {
+    const pre = vs && !S.vxSetup && !S.vx.noEngine && preOn() && !new Chess(fen).isGameOver();
+    AB.setLive(pre ? { pm: true, pre: true, color: S.vx.userColor, marks: AB.marks } : null); return;
+  }
   // os lances legais só são calculados quando a pessoa toca numa peça (avançar lances fica leve)
-  AB.setLive({ color: turn, dests: () => destsOf(fen), marks: AB.marks, onMove: (f, t) => analysisMove(f, t) });
+  AB.setLive({ pm: vs && preOn(), color: turn, dests: () => destsOf(fen), marks: AB.marks, onMove: (f, t) => analysisMove(f, t) });
 }
 async function evalPos(fen, ms) {
   const c = new Chess(fen);
@@ -1759,6 +1911,7 @@ async function repEval() {
 // Batidas de madeira geradas aqui (nenhum arquivo de áudio): cada batida soma ressonâncias curtas e um
 // estalo de ruído. m = [Hz, força, queda em ms]; n = [Hz do filtro, força, queda em ms] do estalo.
 const WOOD = {
+  pre: { pk: .22, d: .08, h: [{ t: 0, a: 1, m: [[900, 1, 12], [1500, .6, 12]], n: [2400, .6, 8] }] },
   self: { pk: .5, d: .15, h: [{ t: 0, a: 1, m: [[470, .8, 7], [690, .5, 6], [925, 1, 6], [1125, .55, 5]], n: [1500, .55, 3] }] },
   opp: { pk: .34, d: .15, h: [{ t: 0, a: 1, m: [[452, .7, 8], [640, .5, 7], [905, 1, 6.5], [1095, .6, 6]], n: [1700, .6, 3] }] },
   cap: { pk: .52, d: .3, h: [{ t: 0, a: 1, m: [[630, .6, 9], [920, .6, 8], [1240, .9, 8], [1460, 1, 8], [2350, .5, 5]], n: [2600, .9, 5] }, { t: .017, a: .3, m: [[780, .7, 9], [1300, 1, 8], [1900, .5, 6]], n: [3000, .5, 5] }] },
@@ -1799,7 +1952,7 @@ function moveSound(fenA, fenB, flip) {
 }
 let AC = null; const SNDB = {};
 // Sons escolhidos pela pessoa: ficam só neste aparelho (IndexedDB), fora da sincronização e das atualizações.
-const SNDK = [['self', 'Seu lance', /self|seu|^move$|^lance$/], ['opp', 'Lance do adversário', /oppon|advers/], ['cap', 'Captura', /captur/], ['castle', 'Roque', /castl|roque/], ['promo', 'Promoção', /promo/], ['check', 'Xeque', /check|xeque/]];
+const SNDK = [['self', 'Seu lance', /self|seu|^move$|^lance$/], ['opp', 'Lance do adversário', /oppon|advers/], ['cap', 'Captura', /captur/], ['castle', 'Roque', /castl|roque/], ['promo', 'Promoção', /promo/], ['check', 'Xeque', /check|xeque/], ['pre', 'Pré-lance', /premove|pre.?lance/]];
 let SNDOWN = {}; const SNDCC = {};
 const sndDecode = ab => new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100).decodeAudioData(ab.slice(0));
 async function sndLoad() {
@@ -1832,6 +1985,8 @@ function pieceSet(id, t, p) {
   return { id, t, urls: u, u: c => u[c] || (u[c] = URL.createObjectURL(new Blob([unb64(p[c])], { type: 'image/png' }))),
     z: c => { const d = dims(), [w, h] = d[c]; return w === d.H && h === d.H ? '' : ';background-size:' + (w / d.H * 100).toFixed(2) + '% ' + (h / d.H * 100).toFixed(2) + '%;background-position:50% 100%'; } };
 }
+// tabuleiros do Chess.com: a textura só vira arquivo na memória quando aparece na tela
+const CCBOARDS = CC.tab.map(x => ({ id: 'cc-' + x.id, t: x.t, d: x.d, l: x.l, h: x.h, u: () => x.u || (x.u = URL.createObjectURL(new Blob([unb64(x.b)], { type: x.x === 'png' ? 'image/png' : 'image/jpeg' }))) }));
 const CCSETS = CC.sets.map(s => pieceSet('cc-' + s.id, s.t, s.p));
 const extraSet = id => (OWNSETS || []).find(x => x.id === id) || CCSETS.find(x => x.id === id || x.id === String(id).replace(/^my-/, 'cc-')) || null;
 async function packLoad() {
@@ -1904,11 +2059,17 @@ function pieceSvg(t, white) {
   };
   return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45"><g fill="' + f + '" stroke="' + s + '" stroke-width="1.5" stroke-linejoin="round">' + P[t] + '</g></svg>');
 }
+/* tema do Chess.com: textura, cores das coordenadas e o destaque próprio de cada tabuleiro */
+function boardCss(id) {
+  const x = CCBOARDS.find(y => y.id === id); let st = $('#ccBoard'); if (!st) { st = document.createElement('style'); st.id = 'ccBoard'; document.head.appendChild(st); }
+  if (st.dataset.k !== id) { const R = ':root[data-board="' + id + '"]'; st.dataset.k = id; st.textContent = x ? R + '{--sq-l:' + x.l + ';--sq-d:' + x.d + ';--tex:none;--hl:' + x.h + '80;--sel:' + x.h + '80;--dot:rgba(0,0,0,.18)}' + R + ' .board{background:url("' + x.u() + '") 0 0/100% 100%}' : ''; }
+  return x || !/^cc-/.test(id) ? id : 'green';
+}
 function applyPrefs() {
   const set = store.get('pieces', 'classic'), th = store.get('theme', 'dark'), root = document.documentElement;
   const own = extraSet(set); let os = $('#ownSet'); if (!os) { os = document.createElement('style'); os.id = 'ownSet'; document.head.appendChild(os); }
   if (os.dataset.k !== (own ? own.id : '')) { os.dataset.k = own ? own.id : ''; os.textContent = own ? PCODES.map(c => ':root[data-pieces="' + own.id + '"] .pc.' + c + '{background-image:url("' + own.u(c) + '")' + own.z(c) + '}').join('') : ''; }
-  root.dataset.pieces = own ? own.id : /^(my|cc)-/.test(set) ? 'classic' : set; root.dataset.board = store.get('board', 'green'); root.dataset.coords = store.get('coords', 'on'); root.dataset.glass = 'off'; root.dataset.anim = store.get('glass', 'on');
+  root.dataset.pieces = own ? own.id : /^(my|cc)-/.test(set) ? 'classic' : set; root.dataset.board = boardCss(store.get('board', 'green')); root.dataset.panim = panim(); root.style.setProperty('--t-move', ANIMS[panim()][1] + 'ms'); root.dataset.coords = store.get('coords', 'on'); root.dataset.glass = 'off'; root.dataset.anim = store.get('glass', 'on');
   if (th === 'oled') { root.setAttribute('data-theme', 'dark'); root.setAttribute('data-oled', ''); }
   else { root.removeAttribute('data-oled'); if (th === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', th); }
   if (!$('#lanceSet')) {

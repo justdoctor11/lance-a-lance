@@ -33,7 +33,7 @@ const FACES = `@font-face{font-family:"Inter";src:url(data:font/woff2;base64,${b
 
 // Peças e sons do Chess.com (com autorização, ver vendor/chesscom/LEIA-ME.txt)
 const CCL = JSON.parse(rd('vendor/chesscom/lista.json')), ccb = f => fs.readFileSync(path.join(R, 'vendor/chesscom', f)).toString('base64');
-const CCJS = 'const CC = ' + JSON.stringify({ sets: CCL.sets.map(([id, t]) => ({ id, t, p: Object.fromEntries(['wp', 'wn', 'wb', 'wr', 'wq', 'wk', 'bp', 'bn', 'bb', 'br', 'bq', 'bk'].map(c => [c, ccb('pecas/' + id + '/' + c + '.png')])) })), sons: Object.fromEntries(Object.entries(CCL.sons).map(([k, f]) => [k, ccb('sons/' + f)])) }) + ';';
+const CCJS = 'const CC = ' + JSON.stringify({ sets: CCL.sets.map(([id, t]) => ({ id, t, p: Object.fromEntries(['wp', 'wn', 'wb', 'wr', 'wq', 'wk', 'bp', 'bn', 'bb', 'br', 'bq', 'bk'].map(c => [c, ccb('pecas/' + id + '/' + c + '.png')])) })), tab: CCL.tabuleiros.map(([id, t, d, l, h, x]) => ({ id, t, d, l, h, x, b: ccb('tabuleiros/' + id + '.' + x) })), sons: Object.fromEntries(Object.entries(CCL.sons).map(([k, f]) => [k, ccb('sons/' + f)])) }) + ';';
 
 // O app propriamente dito: é isto que as atualizações substituem.
 const payload = {
