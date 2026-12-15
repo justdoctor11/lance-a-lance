@@ -1800,7 +1800,7 @@ function moveSound(fenA, fenB, flip) {
 let AC = null; const SNDB = {};
 // Sons escolhidos pela pessoa: ficam só neste aparelho (IndexedDB), fora da sincronização e das atualizações.
 const SNDK = [['self', 'Seu lance', /self|seu|^move$|^lance$/], ['opp', 'Lance do adversário', /oppon|advers/], ['cap', 'Captura', /captur/], ['castle', 'Roque', /castl|roque/], ['promo', 'Promoção', /promo/], ['check', 'Xeque', /check|xeque/]];
-let SNDOWN = {};
+let SNDOWN = {}; const SNDCC = {};
 const sndDecode = ab => new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100).decodeAudioData(ab.slice(0));
 async function sndLoad() {
   const o = await kv.get('snds', {}) || {}; SNDOWN = {};
@@ -1821,16 +1821,27 @@ sndLoad();
 /* ---------- pacote pessoal (peças e sons) ---------- */
 // Um .json que a pessoa importa neste aparelho. Também fica só no IndexedDB: nada dele vai para a nuvem nem para o app publicado.
 var OWNSETS = [];
+/*@CHESSCOM@*/
 const PCODES = ['wp', 'wn', 'wb', 'wr', 'wq', 'wk', 'bp', 'bn', 'bb', 'br', 'bq', 'bk'];
 const unb64 = t => Uint8Array.from(atob(t), x => x.charCodeAt(0));
+// Imagens montadas só quando um conjunto é usado ou aparece na lista. Peças mais altas que largas (conjuntos 3D):
+// mesma escala para todas, apoiadas na base da casa.
+function pieceSet(id, t, p) {
+  const u = {}; let D = null;
+  const dims = () => { if (!D) { D = {}; for (const c of PCODES) { const v = new DataView(unb64(p[c].slice(0, 44)).buffer); D[c] = [v.getUint32(16), v.getUint32(20)]; } D.H = Math.max(...PCODES.map(c => Math.max(...D[c]))); } return D; };
+  return { id, t, urls: u, u: c => u[c] || (u[c] = URL.createObjectURL(new Blob([unb64(p[c])], { type: 'image/png' }))),
+    z: c => { const d = dims(), [w, h] = d[c]; return w === d.H && h === d.H ? '' : ';background-size:' + (w / d.H * 100).toFixed(2) + '% ' + (h / d.H * 100).toFixed(2) + '%;background-position:50% 100%'; } };
+}
+const CCSETS = CC.sets.map(s => pieceSet('cc-' + s.id, s.t, s.p));
+const extraSet = id => (OWNSETS || []).find(x => x.id === id) || CCSETS.find(x => x.id === id || x.id === String(id).replace(/^my-/, 'cc-')) || null;
 async function packLoad() {
   const o = await kv.get('mypk', null), old = OWNSETS; OWNSETS = [];
-  for (const s of (o && o.sets) || []) try { const u = {}, d = {}, z = {}; for (const c of PCODES) { const b = unb64(s.p[c]), v = new DataView(b.buffer); d[c] = [v.getUint32(16), v.getUint32(20)]; u[c] = URL.createObjectURL(new Blob([b], { type: 'image/png' })); }
-    // peças mais altas que largas (conjuntos 3D): mesma escala para todas, apoiadas na base da casa
-    const H = Math.max(...PCODES.map(c => Math.max(...d[c]))); for (const c of PCODES) z[c] = d[c][0] === H && d[c][1] === H ? '' : ';background-size:' + (d[c][0] / H * 100).toFixed(2) + '% ' + (d[c][1] / H * 100).toFixed(2) + '%;background-position:50% 100%';
-    OWNSETS.push({ id: 'my-' + s.id, t: s.t, u, z }); } catch (e) { /* conjunto ilegível */ }
-  applyPrefs(); setTimeout(() => old.forEach(s => Object.values(s.u).forEach(x => URL.revokeObjectURL(x))), 1000);
+  // conjuntos que o app já traz não aparecem de novo
+  for (const s of (o && o.sets) || []) if (!CCSETS.some(x => x.id === 'cc-' + s.id)) OWNSETS.push(pieceSet('my-' + s.id, s.t, s.p));
+  const os = $('#ownSet'); if (os) delete os.dataset.k;
+  applyPrefs(); setTimeout(() => old.forEach(s => Object.values(s.urls).forEach(x => URL.revokeObjectURL(x))), 1000);
 }
+(async () => { for (const k in CC.sons) try { SNDCC[k] = await sndDecode(unb64(CC.sons[k]).buffer); } catch (e) { /* fica o som gerado */ } })();
 async function packImport(f) {
   let o = null; try { if (f.size > 2e7) throw 0; o = JSON.parse(await f.text()); } catch (e) { return null; }
   if (!o || o.tipo !== 'peao-pacote') return null;
@@ -1840,13 +1851,13 @@ async function packImport(f) {
   let snd = 0; for (const [k, x] of files) snd += (await sndImport([x], k)).ok;
   return { sets: sets.length, snd };
 }
-async function packClear() { await kv.set('mypk', null); if (String(store.get('pieces', '')).startsWith('my-')) store.set('pieces', 'classic'); await packLoad(); }
+async function packClear() { await kv.set('mypk', null); await packLoad(); const id = String(store.get('pieces', '')); if (id.startsWith('my-') && !extraSet(id)) store.set('pieces', 'classic'); applyPrefs(); }
 setTimeout(packLoad, 0);
 function sound(kind) {
   if (!store.get('snd', true)) return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
-    const k = WOOD[kind] ? kind : 'self'; let buf = SNDOWN[k] ? SNDOWN[k].buf : SNDB[k];
+    const k = WOOD[kind] ? kind : 'self'; let buf = SNDOWN[k] ? SNDOWN[k].buf : SNDCC[k] || SNDB[k]; // o som gerado só entra se o arquivo não abrir
     if (!buf) { const d = woodWave(k, AC.sampleRate); buf = SNDB[k] = AC.createBuffer(1, d.length, AC.sampleRate); buf.getChannelData(0).set(d); }
     const src = AC.createBufferSource(); src.buffer = buf; src.connect(AC.destination); src.start();
   } catch (e) { /* sem áudio */ }
@@ -1895,9 +1906,9 @@ function pieceSvg(t, white) {
 }
 function applyPrefs() {
   const set = store.get('pieces', 'classic'), th = store.get('theme', 'dark'), root = document.documentElement;
-  const own = String(set).startsWith('my-') ? (OWNSETS || []).find(x => x.id === set) : null; let os = $('#ownSet'); if (!os) { os = document.createElement('style'); os.id = 'ownSet'; document.head.appendChild(os); }
-  os.textContent = own ? PCODES.map(c => ':root[data-pieces="' + own.id + '"] .pc.' + c + '{background-image:url("' + own.u[c] + '")' + own.z[c] + '}').join('') : '';
-  root.dataset.pieces = String(set).startsWith('my-') && !own ? 'classic' : set; root.dataset.board = store.get('board', 'green'); root.dataset.coords = store.get('coords', 'on'); root.dataset.glass = 'off'; root.dataset.anim = store.get('glass', 'on');
+  const own = extraSet(set); let os = $('#ownSet'); if (!os) { os = document.createElement('style'); os.id = 'ownSet'; document.head.appendChild(os); }
+  if (os.dataset.k !== (own ? own.id : '')) { os.dataset.k = own ? own.id : ''; os.textContent = own ? PCODES.map(c => ':root[data-pieces="' + own.id + '"] .pc.' + c + '{background-image:url("' + own.u(c) + '")' + own.z(c) + '}').join('') : ''; }
+  root.dataset.pieces = own ? own.id : /^(my|cc)-/.test(set) ? 'classic' : set; root.dataset.board = store.get('board', 'green'); root.dataset.coords = store.get('coords', 'on'); root.dataset.glass = 'off'; root.dataset.anim = store.get('glass', 'on');
   if (th === 'oled') { root.setAttribute('data-theme', 'dark'); root.setAttribute('data-oled', ''); }
   else { root.removeAttribute('data-oled'); if (th === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', th); }
   if (!$('#lanceSet')) {

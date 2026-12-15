@@ -1,0 +1,156 @@
+{
+ "sets": [
+  [
+   "neo",
+   "Neo"
+  ],
+  [
+   "game_room",
+   "Sala de Jogos"
+  ],
+  [
+   "wood",
+   "Madeira"
+  ],
+  [
+   "glass",
+   "Vidro"
+  ],
+  [
+   "gothic",
+   "Gótico"
+  ],
+  [
+   "classic",
+   "Clássico"
+  ],
+  [
+   "metal",
+   "Metal"
+  ],
+  [
+   "bases",
+   "Bases"
+  ],
+  [
+   "neo_wood",
+   "Madeira nova"
+  ],
+  [
+   "icy_sea",
+   "Mar Gelado"
+  ],
+  [
+   "club",
+   "Clube"
+  ],
+  [
+   "ocean",
+   "Oceano"
+  ],
+  [
+   "newspaper",
+   "Jornal"
+  ],
+  [
+   "blindfold",
+   "De olhos vendados"
+  ],
+  [
+   "space",
+   "Espaço"
+  ],
+  [
+   "cases",
+   "Caixas"
+  ],
+  [
+   "condal",
+   "Condal"
+  ],
+  [
+   "3d_chesskid",
+   "3D - ChessKid"
+  ],
+  [
+   "8_bit",
+   "8-bits"
+  ],
+  [
+   "marble",
+   "Mármore"
+  ],
+  [
+   "book",
+   "Livro"
+  ],
+  [
+   "alpha",
+   "Alfa"
+  ],
+  [
+   "bubblegum",
+   "Chiclete"
+  ],
+  [
+   "dash",
+   "Dash"
+  ],
+  [
+   "graffiti",
+   "Grafite"
+  ],
+  [
+   "light",
+   "Luz"
+  ],
+  [
+   "lolz",
+   "Lolz"
+  ],
+  [
+   "luca",
+   "Luca"
+  ],
+  [
+   "maya",
+   "Maya"
+  ],
+  [
+   "modern",
+   "Moderno"
+  ],
+  [
+   "nature",
+   "Natureza"
+  ],
+  [
+   "neon",
+   "Neon"
+  ],
+  [
+   "sky",
+   "Céu"
+  ],
+  [
+   "tigers",
+   "Tigres"
+  ],
+  [
+   "tournament",
+   "Torneio"
+  ],
+  [
+   "vintage",
+   "Vintage"
+  ]
+ ],
+ "sons": {
+  "self": "move-self.mp3",
+  "opp": "move-opponent.mp3",
+  "cap": "capture.mp3",
+  "check": "move-check.mp3",
+  "castle": "castle.mp3",
+  "promo": "promote.mp3"
+ }
+}

@@ -1,0 +1,11 @@
+Peças e sons do Chess.com
+
+Os arquivos desta pasta são propriedade do Chess.com. Estão aqui com autorização da Equipe Chess.com,
+recebida por escrito pelo autor do projeto em 15/12/2026, para uso no Peão Passado, hospedagem neste
+repositório e distribuição dentro do app.
+
+Condições: uso gratuito, sem fins comerciais, educacional e de desenvolvimento deste projeto. A autorização
+não transfere propriedade intelectual e não indica associação oficial entre o Peão Passado e o Chess.com.
+
+Ela vale para este projeto. Estes arquivos não estão sob licença livre: para usá-los em outro lugar, peça
+autorização ao Chess.com.
