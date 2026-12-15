@@ -7,11 +7,11 @@ for (const set of ['merida', 'chessnut', 'fantasy', 'spatial', 'staunty', 'maest
     const svg = fs.readFileSync(path.join(R, 'vendor/pieces', set, c + p + '.svg'));
     const u = 'url("data:image/svg+xml;base64,' + svg.toString('base64') + '")';
     css += ':root[data-pieces="' + set + '"] .pc.' + c + p.toLowerCase() + '{background-image:' + u + '}\n';
-    if ((c + p) === 'wN' || (c + p) === 'bQ') css += '.sheet .sw .swp[data-pieces="' + set + '"] .pc.' + c + p.toLowerCase() + '{background-image:' + u + '}\n';
+    if ((c + p) === 'wN' || (c + p) === 'bQ') css += '.sw .swp[data-pieces="' + set + '"] .pc.' + c + p.toLowerCase() + '{background-image:' + u + '}\n';
   }
 }
 // amostras do conjunto clássico (cburnett) para a tela de ajustes
 const cb = fs.readFileSync(path.join(R, 'vendor/pieces-cburnett.css'), 'utf8');
-for (const k of ['wn', 'bq']) { const m = cb.match(new RegExp('\\.pc\\.' + k + '\\s*\\{([^}]*)\\}')); if (m) css += '.sheet .sw .swp[data-pieces="classic"] .pc.' + k + '{' + m[1] + '}\n'; }
+for (const k of ['wn', 'bq']) { const m = cb.match(new RegExp('\\.pc\\.' + k + '\\s*\\{([^}]*)\\}')); if (m) css += '.sw .swp[data-pieces="classic"] .pc.' + k + '{' + m[1] + '}\n'; }
 fs.writeFileSync(path.join(R, 'vendor/pieces-extra.css'), css);
 console.log('ok', css.length);

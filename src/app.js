@@ -1798,11 +1798,55 @@ function moveSound(fenA, fenB, flip) {
   return (by === 'w') === !flip ? 'self' : 'opp';
 }
 let AC = null; const SNDB = {};
+// Sons escolhidos pela pessoa: ficam só neste aparelho (IndexedDB), fora da sincronização e das atualizações.
+const SNDK = [['self', 'Seu lance', /self|seu|^move$|^lance$/], ['opp', 'Lance do adversário', /oppon|advers/], ['cap', 'Captura', /captur/], ['castle', 'Roque', /castl|roque/], ['promo', 'Promoção', /promo/], ['check', 'Xeque', /check|xeque/]];
+let SNDOWN = {};
+const sndDecode = ab => new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100).decodeAudioData(ab.slice(0));
+async function sndLoad() {
+  const o = await kv.get('snds', {}) || {}; SNDOWN = {};
+  for (const [k] of SNDK) if (o[k] && o[k].b) try { SNDOWN[k] = { n: o[k].n, buf: await sndDecode(o[k].b) }; } catch (e) { /* arquivo ilegível: fica o som do app */ }
+}
+async function sndImport(files, only) {
+  const o = Object.assign({}, await kv.get('snds', {})), bad = []; let ok = 0;
+  for (const f of files) {
+    const nm = norm(f.name.replace(/\.[^.]+$/, '')), k = only || (SNDK.find(x => x[2].test(nm)) || [])[0];
+    try { if (!k || f.size > 2e6) throw 0; const b = await f.arrayBuffer(), d = await sndDecode(b); if (d.duration > 5) throw 0; o[k] = { n: f.name, b }; ok++; } catch (e) { bad.push(f.name); }
+  }
+  if (ok) { await kv.set('snds', o); await sndLoad(); }
+  return { ok, bad };
+}
+async function sndClear(k) { const o = Object.assign({}, await kv.get('snds', {})); if (k) delete o[k]; await kv.set('snds', k ? o : {}); await sndLoad(); }
+sndLoad();
+
+/* ---------- pacote pessoal (peças e sons) ---------- */
+// Um .json que a pessoa importa neste aparelho. Também fica só no IndexedDB: nada dele vai para a nuvem nem para o app publicado.
+var OWNSETS = [];
+const PCODES = ['wp', 'wn', 'wb', 'wr', 'wq', 'wk', 'bp', 'bn', 'bb', 'br', 'bq', 'bk'];
+const unb64 = t => Uint8Array.from(atob(t), x => x.charCodeAt(0));
+async function packLoad() {
+  const o = await kv.get('mypk', null), old = OWNSETS; OWNSETS = [];
+  for (const s of (o && o.sets) || []) try { const u = {}, d = {}, z = {}; for (const c of PCODES) { const b = unb64(s.p[c]), v = new DataView(b.buffer); d[c] = [v.getUint32(16), v.getUint32(20)]; u[c] = URL.createObjectURL(new Blob([b], { type: 'image/png' })); }
+    // peças mais altas que largas (conjuntos 3D): mesma escala para todas, apoiadas na base da casa
+    const H = Math.max(...PCODES.map(c => Math.max(...d[c]))); for (const c of PCODES) z[c] = d[c][0] === H && d[c][1] === H ? '' : ';background-size:' + (d[c][0] / H * 100).toFixed(2) + '% ' + (d[c][1] / H * 100).toFixed(2) + '%;background-position:50% 100%';
+    OWNSETS.push({ id: 'my-' + s.id, t: s.t, u, z }); } catch (e) { /* conjunto ilegível */ }
+  applyPrefs(); setTimeout(() => old.forEach(s => Object.values(s.u).forEach(x => URL.revokeObjectURL(x))), 1000);
+}
+async function packImport(f) {
+  let o = null; try { if (f.size > 2e7) throw 0; o = JSON.parse(await f.text()); } catch (e) { return null; }
+  if (!o || o.tipo !== 'peao-pacote') return null;
+  const sets = (Array.isArray(o.sets) ? o.sets : []).slice(0, 80).filter(s => s && /^[a-z0-9_]{1,30}$/.test(s.id) && typeof s.t === 'string' && s.p && PCODES.every(c => /^iVBORw0KGgo[A-Za-z0-9+/=]+$/.test(s.p[c]) && s.p[c].length < 4e5)).map(s => ({ id: s.id, t: s.t.slice(0, 40), p: Object.fromEntries(PCODES.map(c => [c, s.p[c]])) }));
+  const files = []; for (const [k] of SNDK) { const d = o.sons && o.sons[k]; if (d && typeof d.b === 'string') try { files.push([k, new File([unb64(d.b)], String(d.n || k).slice(0, 60))]); } catch (e) { /* som ilegível */ } }
+  if (sets.length) { await kv.set('mypk', { sets }); await packLoad(); }
+  let snd = 0; for (const [k, x] of files) snd += (await sndImport([x], k)).ok;
+  return { sets: sets.length, snd };
+}
+async function packClear() { await kv.set('mypk', null); if (String(store.get('pieces', '')).startsWith('my-')) store.set('pieces', 'classic'); await packLoad(); }
+setTimeout(packLoad, 0);
 function sound(kind) {
   if (!store.get('snd', true)) return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
-    const k = WOOD[kind] ? kind : 'self'; let buf = SNDB[k];
+    const k = WOOD[kind] ? kind : 'self'; let buf = SNDOWN[k] ? SNDOWN[k].buf : SNDB[k];
     if (!buf) { const d = woodWave(k, AC.sampleRate); buf = SNDB[k] = AC.createBuffer(1, d.length, AC.sampleRate); buf.getChannelData(0).set(d); }
     const src = AC.createBufferSource(); src.buffer = buf; src.connect(AC.destination); src.start();
   } catch (e) { /* sem áudio */ }
@@ -1851,12 +1895,14 @@ function pieceSvg(t, white) {
 }
 function applyPrefs() {
   const set = store.get('pieces', 'classic'), th = store.get('theme', 'dark'), root = document.documentElement;
-  root.dataset.pieces = set; root.dataset.board = store.get('board', 'green'); root.dataset.coords = store.get('coords', 'on'); root.dataset.glass = 'off'; root.dataset.anim = store.get('glass', 'on');
+  const own = String(set).startsWith('my-') ? (OWNSETS || []).find(x => x.id === set) : null; let os = $('#ownSet'); if (!os) { os = document.createElement('style'); os.id = 'ownSet'; document.head.appendChild(os); }
+  os.textContent = own ? PCODES.map(c => ':root[data-pieces="' + own.id + '"] .pc.' + c + '{background-image:url("' + own.u[c] + '")' + own.z[c] + '}').join('') : '';
+  root.dataset.pieces = String(set).startsWith('my-') && !own ? 'classic' : set; root.dataset.board = store.get('board', 'green'); root.dataset.coords = store.get('coords', 'on'); root.dataset.glass = 'off'; root.dataset.anim = store.get('glass', 'on');
   if (th === 'oled') { root.setAttribute('data-theme', 'dark'); root.setAttribute('data-oled', ''); }
   else { root.removeAttribute('data-oled'); if (th === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', th); }
   if (!$('#lanceSet')) {
     let css = ''; for (const t of 'pnbrqk') for (const w of [true, false]) css += ':root[data-pieces="lance"] .pc.' + (w ? 'w' : 'b') + t + '{background-image:url("' + pieceSvg(t, w) + '")}';
-    css += '.sheet .sw .swp[data-pieces="lance"] .pc.wn{background-image:url("' + pieceSvg('n', true) + '")}.sheet .sw .swp[data-pieces="lance"] .pc.bq{background-image:url("' + pieceSvg('q', false) + '")}';
+    css += '.sw .swp[data-pieces="lance"] .pc.wn{background-image:url("' + pieceSvg('n', true) + '")}.sw .swp[data-pieces="lance"] .pc.bq{background-image:url("' + pieceSvg('q', false) + '")}';
     const st = document.createElement('style'); st.id = 'lanceSet'; st.textContent = css; document.head.appendChild(st);
   }
 }
