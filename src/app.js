@@ -450,7 +450,7 @@ class Board {
   }
   setPosition(fen, animate) {
     const run = () => {
-      if (animate && this.fen && this.fen !== fen) { const k = parseBoard(fen).filter(Boolean).length < this.items.length ? 'cap' : 'move'; sound(k); if (this.el.closest('#v-analise,#v-treino,#v-biblioteca')) haptic(k); }
+      if (animate && this.fen && this.fen !== fen) { const k = parseBoard(fen).filter(Boolean).length < this.items.length ? 'cap' : 'move'; sound(moveSound(this.fen, fen, this.flip)); if (this.el.closest('#v-analise,#v-treino,#v-biblioteca')) haptic(k); }
       const B = parseBoard(fen); const target = [];
       B.forEach((p, i) => { if (p) target.push({ idx: i, code: p.c + p.t }); });
       const cur = this.items, used = new Array(cur.length).fill(false), next = [], pending = [];
@@ -1756,18 +1756,55 @@ async function repEval() {
 }
 
 /* ---------- sons ---------- */
-let AC = null; const SNDB = [null, null];
+// Batidas de madeira geradas aqui (nenhum arquivo de áudio): cada batida soma ressonâncias curtas e um
+// estalo de ruído. m = [Hz, força, queda em ms]; n = [Hz do filtro, força, queda em ms] do estalo.
+const WOOD = {
+  self: { pk: .5, d: .15, h: [{ t: 0, a: 1, m: [[470, .8, 7], [690, .5, 6], [925, 1, 6], [1125, .55, 5]], n: [1500, .55, 3] }] },
+  opp: { pk: .34, d: .15, h: [{ t: 0, a: 1, m: [[452, .7, 8], [640, .5, 7], [905, 1, 6.5], [1095, .6, 6]], n: [1700, .6, 3] }] },
+  cap: { pk: .52, d: .3, h: [{ t: 0, a: 1, m: [[630, .6, 9], [920, .6, 8], [1240, .9, 8], [1460, 1, 8], [2350, .5, 5]], n: [2600, .9, 5] }, { t: .017, a: .3, m: [[780, .7, 9], [1300, 1, 8], [1900, .5, 6]], n: [3000, .5, 5] }] },
+  check: { pk: .42, d: .3, h: [{ t: 0, a: 1, m: [[662, .6, 9], [875, .7, 9], [1040, 1, 9], [1465, .7, 8], [2900, .45, 7], [5200, .4, 6]], n: [4200, .9, 5] }, { t: .012, a: .45, m: [[975, 1, 8], [1400, .6, 7], [3300, .4, 6]], n: [4800, .6, 4] }] },
+  castle: { pk: .52, d: .25, h: [{ t: 0, a: .24, m: [[600, 1, 7], [915, .8, 6]], n: [1500, .5, 3] }, { t: .03, a: .09, m: [[700, 1, 8]], n: [1400, .6, 5] }, { t: .09, a: 1, m: [[458, 1, 7], [600, .6, 6], [915, .95, 6], [1180, .5, 5]], n: [1600, .5, 3] }] },
+  promo: { pk: .48, d: .25, h: [{ t: 0, a: .18, m: [[740, 1, 7], [1080, .7, 6]], n: [1700, .6, 3] }, { t: .054, a: .7, m: [[511, 1, 8], [940, .7, 7], [1240, .6, 6]], n: [1900, .6, 4] }, { t: .062, a: .9, m: [[511, .9, 8], [740, .7, 7], [1080, 1, 7], [1500, .5, 5]], n: [1900, .6, 4] }] }
+};
+function woodWave(kind, sr) {
+  const K = WOOD[kind] || WOOD.self, N = Math.floor(K.d * sr), out = new Float32Array(N); let seed = 7, pk = 0;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 1073741823.5 - 1;
+  for (const h of K.h) {
+    const s0 = Math.floor(h.t * sr), w = 2 * Math.PI * h.n[0] / sr, al = Math.sin(w) / 1.4, c = Math.cos(w); let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    for (let i = s0; i < N; i++) {
+      const ms = (i - s0) * 1000 / sr, up = Math.min(1, ms / .4), x = rnd(), y = (al * (x - x2) + 2 * c * y1 - (1 - al) * y2) / (1 + al); x2 = x1; x1 = x; y2 = y1; y1 = y;
+      let v = y * 2.2 * h.n[1] * Math.exp(-ms / h.n[2]);
+      for (const [f, a, q] of h.m) v += a * Math.exp(-ms / q) * Math.sin(2 * Math.PI * f * (i - s0) / sr);
+      out[i] += v * h.a * up;
+    }
+  }
+  for (let i = 0; i < N; i++) { out[i] *= Math.min(1, (N - i) / (sr * .01)); pk = Math.max(pk, Math.abs(out[i])); }
+  for (let i = 0; i < N; i++) out[i] *= K.pk / pk;
+  return out;
+}
+// Qual som o lance pede, só comparando as duas posições. Ordem: xeque, promoção, roque, captura, lance.
+// Voltar um lance ou pular na partida toca a batida simples.
+function moveSound(fenA, fenB, flip) {
+  const A = parseBoard(fenA), B = parseBoard(fenB), na = A.filter(Boolean).length, nb = B.filter(Boolean).length, turn = fenB.split(' ')[1], by = turn === 'w' ? 'b' : 'w';
+  const left = [], came = []; for (let i = 0; i < 64; i++) { const a = A[i], b = B[i]; if (a && (!b || a.c !== b.c || a.t !== b.t)) left.push([i, a]); if (b && (!a || a.c !== b.c || a.t !== b.t)) came.push([i, b]); }
+  const one = came.length && came.length <= 2 && came.every(x => x[1].c === by) && left.length <= 3 && fenA.split(' ')[1] === by;
+  if (!one) return nb < na ? 'cap' : 'self';
+  let chk = false; try { const c = new Chess(fenB); chk = c.isCheck ? c.isCheck() : c.inCheck(); } catch (e) { /* posição sem reis */ }
+  if (chk) return 'check';
+  const mine = left.filter(x => x[1].c === by);
+  if (came.length === 2) return 'castle';
+  if (mine.length === 1 && mine[0][1].t !== came[0][1].t) return 'promo';
+  if (nb < na) return 'cap';
+  return (by === 'w') === !flip ? 'self' : 'opp';
+}
+let AC = null; const SNDB = {};
 function sound(kind) {
   if (!store.get('snd', true)) return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
-    const t = AC.currentTime, cap = kind === 'cap';
-    let buf = SNDB[cap ? 1 : 0];
-    if (!buf) { const len = Math.floor(AC.sampleRate * (cap ? .09 : .05)); buf = SNDB[cap ? 1 : 0] = AC.createBuffer(1, len, AC.sampleRate); const d = buf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, cap ? 3 : 5); }
-    const src = AC.createBufferSource(); src.buffer = buf;
-    const f = AC.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = cap ? 900 : 1700; f.Q.value = cap ? .9 : 1.4;
-    const gn = AC.createGain(); gn.gain.value = cap ? .9 : .6;
-    src.connect(f).connect(gn).connect(AC.destination); src.start(t);
+    const k = WOOD[kind] ? kind : 'self'; let buf = SNDB[k];
+    if (!buf) { const d = woodWave(k, AC.sampleRate); buf = SNDB[k] = AC.createBuffer(1, d.length, AC.sampleRate); buf.getChannelData(0).set(d); }
+    const src = AC.createBufferSource(); src.buffer = buf; src.connect(AC.destination); src.start();
   } catch (e) { /* sem áudio */ }
 }
 
