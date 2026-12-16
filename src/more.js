@@ -153,7 +153,7 @@ function renderArena() {
   if (A.lobby) renderLobby(); else if (A.kind === 'cand') candRedraw(); else if (A.kind === 'self') selfDraw(); else arDraw(false);
 }
 function arHead(title, sub) {
-  $('#arHead').innerHTML = '<div class="stack" style="gap:3px;min-width:0"><span class="label">' + esc(KIND_LAB[S.arena.kind] || 'Treino') + '</span><span class="who">' + esc(title) + '</span>' + (sub ? '<span class="muted" style="font-size:13.5px">' + esc(sub) + '</span>' : '') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap">' + (S.arena.lobby ? '' : (ARX[S.arena.kind] && ARX[S.arena.kind].noLobby ? '' : S.arena.kind === 'bot' ? '' : '<button class="btn small" type="button" data-ar="lobby">Outras posições</button>')) + (ARX[S.arena.kind] ? (ARX[S.arena.kind].back ? '<a class="btn small" href="' + ARX[S.arena.kind].back()[0] + '">' + ARX[S.arena.kind].back()[1] + '</a>' : '<a class="btn small" href="#academia">Voltar à Academia</a>') : S.arena.kind === 'rep' ? '<a class="btn small" href="#repertorio">Voltar ao repertório</a>' : S.arena.kind === 'bot' && S.arena.jr == null ? '<a class="btn small" href="#inicio">Voltar ao início</a>' : (S.arena.kind === 'bot' || (S.jr && S.jr.key === S.arena.key)) ? '<a class="btn small" href="#jornada">Voltar à jornada</a>' : '<a class="btn small" href="#treino">Voltar ao treino</a>') + '</div>';
+  $('#arHead').innerHTML = '<div class="stack" style="gap:3px;min-width:0"><span class="label">' + esc(S.arena.fi ? (S.arena.fo ? 'Foco da semana' : 'Treino de hoje') : KIND_LAB[S.arena.kind] || 'Treino') + '</span><span class="who">' + esc(title) + '</span>' + (sub ? '<span class="muted" style="font-size:13.5px">' + esc(sub) + '</span>' : '') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap">' + (S.arena.lobby ? '' : (ARX[S.arena.kind] && ARX[S.arena.kind].noLobby ? '' : S.arena.kind === 'bot' ? '' : '<button class="btn small" type="button" data-ar="lobby">Outras posições</button>')) + (ARX[S.arena.kind] ? (ARX[S.arena.kind].back ? '<a class="btn small" href="' + ARX[S.arena.kind].back()[0] + '">' + ARX[S.arena.kind].back()[1] + '</a>' : '<a class="btn small" href="#academia">Voltar à Academia</a>') : S.arena.kind === 'rep' ? '<a class="btn small" href="#repertorio">Voltar ao repertório</a>' : S.arena.kind === 'bot' && S.arena.jr == null ? '<a class="btn small" href="#inicio">Voltar ao início</a>' : (S.arena.kind === 'bot' || (S.jr && S.jr.key === S.arena.key)) ? '<a class="btn small" href="#jornada">Voltar à jornada</a>' : '<a class="btn small" href="#treino">Voltar ao treino</a>') + '</div>';
 }
 function eloSeg() { const v = store.get('arElo', 1600); return '<div class="stack" style="gap:6px"><span class="label">Força do adversário (motor)</span><div class="seg" role="group">' + AR_ELOS.map(([e, t]) => '<button type="button" data-ar="elo:' + e + '" aria-pressed="' + (v === e) + '">' + t + '</button>').join('') + '</div></div>'; }
 function itemRow(x, i, extra) {
@@ -393,7 +393,7 @@ function arFinish(ok, msg, canUndo) {
   haptic(ok ? 'ok' : 'err');
   if (A.key && A.kind !== 'clock') markDone(A.key, ok && !A.hints);
   if (A.kind === 'end') endSave(A);
-  shellArFinish(A, ok);
+  shellArFinish(A, ok); arEndSheet(A);
   if (!A.counted) { A.counted = true; act(A.kind === 'mine' ? 'end' : A.kind); }
   arDraw(false); return true;
 }
@@ -457,6 +457,7 @@ function arPanel() {
   if (A.status === 'play' && drawBtnOn()) acts.push('<button class="btn small" type="button" data-draw aria-pressed="' + DRAWING + '">Setas</button>');
   acts.push('<button class="btn small" type="button" data-ar="restart">Recomeçar</button>');
   if (A.status !== 'play' && A.kind !== 'clock') acts.push('<button class="btn small primary" type="button" data-ar="next">' + (A.kind === 'bot' ? (A.jr != null ? 'Voltar à jornada' : 'Voltar ao início') : S.jr && S.jr.key === A.key ? 'Voltar à jornada' : 'Próxima posição') + '</button>');
+  if (A.status !== 'play' && (A.kind === 'bot' || A.kind === 'clock') && A.moves.length >= 4) acts.push('<button class="btn small" type="button" data-rvbot>Revisão da partida</button>');
   if (A.status !== 'play' && A.kind === 'clock') acts.push('<button class="btn small primary" type="button" data-ar="lobby">Nova partida</button>');
   h += '<div class="vxacts">' + acts.join('') + '</div>';
   if (A.undos || A.hints) h += '<p class="muted" style="font-size:12.5px">' + (A.hints ? A.hints + ' dica' + (A.hints > 1 ? 's' : '') : '') + (A.hints && A.undos ? ' · ' : '') + (A.undos ? A.undos + ' lance' + (A.undos > 1 ? 's' : '') + ' desfeito' + (A.undos > 1 ? 's' : '') : '') + '. Para contar como feito, resolva sem dicas.</p>';
@@ -533,7 +534,7 @@ function clockEnd(A, res, msg) {
   haptic(res === 'W' ? 'ok' : res === 'L' ? 'err' : 'move');
   if (!A.counted) { A.counted = true; act('clock'); }
   A.review = '<p class="muted">Conferindo seus lances com o motor…</p>';
-  arDraw(false); clockReview(A); return true;
+  arDraw(false); clockReview(A); arEndSheet(A); return true;
 }
 async function clockReview(A) {
   const evs = [];
@@ -657,10 +658,11 @@ function startGuess() {
   S.guess = { gid: P.g.id, list, idx: 0, pts: 0, res: [], phase: 'ask' };
   guessShow();
 }
-function guessCoach(h) { $('#coach').innerHTML = '<div class="stack fade" style="gap:14px"><div class="hd"><span class="label">Adivinhe o lance · ' + Math.min(S.guess.idx + 1, S.guess.list.length) + ' de ' + S.guess.list.length + '</span><span class="mono muted" style="margin-left:auto;font-size:13px">' + S.guess.pts + ' pts</span></div>' + h + '</div>'; }
+function guessCoach(h) { $('#coach').innerHTML = '<div class="stack fade" style="gap:14px"><div class="hd"><span class="label">' + (S.guess.one ? 'Tente de novo' : 'Adivinhe o lance') + ' · ' + Math.min(S.guess.idx + 1, S.guess.list.length) + ' de ' + S.guess.list.length + '</span><span class="mono muted" style="margin-left:auto;font-size:13px">' + S.guess.pts + ' pts</span></div>' + h + '</div>'; }
 function guessShow() {
+  $('#v-analise').classList.remove('rvsum');
   const G = S.guess, P = currentP(); if (!G || !P) return;
-  if (G.idx >= G.list.length) return guessSummary();
+  if (G.idx >= G.list.length) { if (G.one) return guessAction('open:' + (G.list[0] + 1)); return guessSummary(); }
   if (G.phase === 'reveal') return guessReveal();
   const i = G.list[G.idx]; G.phase = 'ask';
   S.flip = P.g.c === 'b'; AB.setFlip(S.flip); $('#evV').classList.toggle('flip', S.flip);
@@ -709,8 +711,8 @@ function guessReveal() {
   const verdict = r.pts === 3 ? 'Exato: é o lance do motor. +3' : r.pts === 2 ? 'Muito bom: quase tão forte quanto o lance do motor. +2' : r.pts === 1 ? 'Razoável, mas havia algo melhor. +1' : 'Esse lance custa caro' + (r.loss != null ? ' (−' + Math.round(r.loss) + ' pontos de chance)' : '') + '. 0';
   let h = '<div class="fb ' + (r.pts >= 2 ? 'ok' : r.pts ? 'hint' : 'no') + '">Você jogou ' + esc(fig(r.san)) + '. ' + esc(verdict) + '</div>';
   h += '<div class="bestbox"><h3>Melhor: ' + esc(moveNum(i) + fig(bl[0] ? bl[0].san : eb.best)) + '</h3><p>' + esc((bl[0] ? (ideaShort(factsFor(P.fens[i], bl[0].m, i), bl[0].m) ? cap(ideaShort(factsFor(P.fens[i], bl[0].m, i), bl[0].m)) + '. ' : '') : '') + (bl.length > 1 ? 'Linha: ' + bl.slice(0, 5).map(x => fig(x.san)).join(' ') + '.' : '')) + '</p></div>';
-  h += '<div class="blk"><h3' + (BAD[gc.k] ? ' class="bad"' : '') + '>Na partida: ' + esc(fig(gm.san)) + ' <span class="kb k-' + gc.k + '">' + esc(CLS[gc.k].s) + ' ' + CLS[gc.k].t + '</span></h3><p>' + esc((r.same ? 'Você repetiu o lance da partida. ' : '') + [C.verdict[0], C.punish[0]].filter(Boolean).join(' ')) + '</p></div>';
-  h += '<div class="vxacts"><button class="btn primary small" type="button" data-guess="next">' + (G.idx + 1 < G.list.length ? 'Próximo momento' : 'Ver resultado') + '</button><button class="btn small" type="button" data-guess="open:' + (i + 1) + '">Ver na partida</button></div>';
+  h += '<div class="blk"><h3' + (BAD[gc.k] ? ' class="bad"' : '') + '>Na partida: ' + esc(fig(gm.san)) + ' <span class="kb k-' + gc.k + '">' + cci(gc.k, 20) + ' ' + CLS[gc.k].t + '</span></h3><p>' + esc((r.same ? 'Você repetiu o lance da partida. ' : '') + [C.verdict[0], C.punish[0]].filter(Boolean).join(' ')) + '</p></div>';
+  h += '<div class="vxacts"><button class="btn primary small" type="button" data-guess="next">' + (G.idx + 1 < G.list.length ? 'Próximo momento' : G.one ? 'Voltar à revisão' : 'Ver resultado') + '</button><button class="btn small" type="button" data-guess="open:' + (i + 1) + '">Ver na partida</button></div>';
   guessCoach(h);
 }
 function guessSummary() {

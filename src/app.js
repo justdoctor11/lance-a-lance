@@ -257,7 +257,7 @@ function evTxt(e) {
   const v = (e.cp || 0) / 100; return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1).replace('.', ',');
 }
 const isMateFor = (e, side) => e && e.mate != null && e.mate !== 0 && (side === 'w' ? e.mate > 0 : e.mate < 0);
-const CLS = { brill: { t: 'Brilhante', s: '!!' }, great: { t: 'Ótimo', s: '!' }, best: { t: 'Melhor', s: '★' }, exc: { t: 'Excelente', s: '✓✓' }, good: { t: 'Bom', s: '✓' }, inacc: { t: 'Imprecisão', s: '?!' }, mistake: { t: 'Erro', s: '?' }, blunder: { t: 'Capivarada', s: '??' }, miss: { t: 'Chance perdida', s: '✕' }, forced: { t: 'Único lance', s: '□' }, dz: { t: 'Posição decidida', s: '·' } , hard: { t: 'Chance difícil', s: '◇' }};
+const CLS = { brill: { t: 'Brilhante', s: '!!' }, great: { t: 'Ótimo', s: '!' }, best: { t: 'Melhor', s: '★' }, exc: { t: 'Excelente', s: '✓✓' }, good: { t: 'Bom', s: '✓' }, inacc: { t: 'Imprecisão', s: '?!' }, mistake: { t: 'Erro', s: '?' }, blunder: { t: 'Capivarada', s: '??' }, miss: { t: 'Chance perdida', s: '✕' }, forced: { t: 'Único lance', s: '□' }, book: { t: 'Teoria', s: '≡' }, dz: { t: 'Posição decidida', s: '·' } , hard: { t: 'Chance difícil', s: '◇' }};
 const BAD = { inacc: 1, mistake: 1, blunder: 1, miss: 1 };
 
 const PREP = new Map();
@@ -310,6 +310,7 @@ function classify(P) {
     const hp = HU && HU[i] != null ? HU[i] : null;
     if (k === 'miss' && hp != null && hp < 10) k = 'hard';
     const acc = Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * loss) - 3.1669));
+    if (!BAD[k] && k !== 'forced' && i < livroDe(P).n) k = 'book';
     out.push({ k, loss, wb, wa, acc, uci, isBest, only, hp });
   }
   // zona decidida: do primeiro lance em que a partida fica decidida (97%+) e não volta mais
@@ -342,10 +343,11 @@ function coachFor(P, i) {
     blunder: 'Capivarada: o lance muda o rumo da partida (−' + Math.round(c.loss) + ' pontos percentuais de chance de vitória).',
     miss: 'Chance perdida: o adversário tinha acabado de errar e havia um lance para punir.' + (c.hp != null ? ' ' + Math.round(c.hp) + '% dos jogadores de ~' + humElo(me === P.g.c ? (P.g.mR || P.g.pmR) : (P.g.oR || P.g.poR)) + ' achariam o lance certo.' : ''),
     hard: 'Chance difícil: havia um lance para punir o erro do adversário, mas só ' + Math.round(c.hp || 0) + '% dos jogadores de ~' + humElo(me === P.g.c ? (P.g.mR || P.g.pmR) : (P.g.oR || P.g.poR)) + ' o encontrariam (estimativa do Maia). Não conta como erro.',
-    forced: 'Único lance legal na posição.'
+    forced: 'Único lance legal na posição.',
+    book: 'Lance de teoria: a posição está nos livros de abertura.'
   }[c.k];
   out.verdict.push(lead);
-  if (c.k !== 'best' && c.k !== 'brill' && c.k !== 'great' && c.k !== 'forced' && eb && eb.best && eb.best !== c.uci) {
+  if (c.k !== 'best' && c.k !== 'book' && c.k !== 'brill' && c.k !== 'great' && c.k !== 'forced' && eb && eb.best && eb.best !== c.uci) {
     const bl = lineSan(P.fens[i], eb.pv.length ? eb.pv : [eb.best]);
     if (bl[0]) {
       const BF = factsFor(P.fens[i], bl[0].m, i); const why = ideaShort(BF, bl[0].m);
@@ -557,7 +559,7 @@ class Board {
     for (const s of m.wrongp || []) add(s, 'wrongp');
     for (const s of m.missp || []) add(s, 'missp');
     for (const s of m.hl || []) add(s[0], 'hl-' + s[1]);
-    if (m.badge) add(m.badge.sq, '', '<span class="bdg k-' + m.badge.k + '" style="background:var(--k)">' + esc(CLS[m.badge.k].s) + '</span>');
+    if (m.badge) add(m.badge.sq, '', '<span class="bdg k-' + m.badge.k + '">' + cci(m.badge.k) + '</span>');
     this.L.marks.innerHTML = h;
   }
   setArrows(list) {
@@ -841,7 +843,7 @@ const LESSONS = {
 };
 
 /* ---------- navegação ---------- */
-const VIEWS = ['inicio', 'descobrir', 'colecao', 'treinador', 'perfil', 'loja', 'ajustes', 'jornada', 'mesa', 'relogio', 'painel', 'partidas', 'analise', 'treino', 'arena', 'stats', 'conquistas', 'academia', 'repertorio', 'biblioteca'];
+const VIEWS = ['inicio', 'ficha', 'todos', 'descobrir', 'colecao', 'treinador', 'perfil', 'loja', 'ajustes', 'jornada', 'mesa', 'relogio', 'painel', 'partidas', 'analise', 'treino', 'arena', 'stats', 'conquistas', 'academia', 'repertorio', 'biblioteca'];
 function route() {
   let h = (location.hash || '').replace('#', ''); try { h = decodeURIComponent(h); } catch (e) { /* endereço quebrado */ }
   const [name, ...rest] = h.split('/'), v = VIEWS.includes(name) ? name : 'inicio', arg = v === name ? rest.join('/') : '', same = arg === (S.arg || ''); S.arg = arg;
@@ -897,7 +899,7 @@ function movePill() {
   pill.style.width = a.offsetWidth + 'px'; pill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
 }
 function openGame(id, ply) {
-  S.vx = null; S.vxSetup = null; S.gid = id; const P = prep(S.games.find(g => g.id === id)); S.ply = ply != null ? ply : 0; S.flip = null;
+  S.vx = null; S.vxSetup = null; S.gid = id; const P = prep(gameById(id)); S.ply = ply != null ? ply : 0; S.rvFor = id; S.rvSum = S.ply === 0; S.flip = null;
   if (location.hash === '#analise') { S.view = ''; route(); } else location.hash = 'analise';
   return P;
 }
@@ -1043,7 +1045,7 @@ function renderPartidas() {
     (gs.length > shown.length ? '<div style="padding:12px 16px;border-top:1px solid var(--line);display:flex;justify-content:center"><button class="btn" type="button" id="gmMore">Mostrar mais (' + (gs.length - shown.length) + ' restantes)</button></div>' : '');
 }
 async function runAnalysis(id) {
-  const g = S.games.find(x => x.id === id); if (!g) return;
+  const g = gameById(id); if (!g) return;
   toast('Analisando com o Stockfish…');
   try {
     await analyzeGame(g, p => { $$('[data-prog="' + id + '"] i').forEach(i => { i.style.width = Math.round(p * 100) + '%'; }); });
@@ -1056,8 +1058,9 @@ async function runAnalysis(id) {
 /* ---------- ANÁLISE ---------- */
 let AB = null;
 function currentP() {
+  if (S.gid && gameById(S.gid)) return prep(gameById(S.gid));
   if (!S.games.length) return null;
-  if (!S.gid || !S.games.find(g => g.id === S.gid)) {
+  {
     let pick = null;
     for (const g of S.games) {
       if (!S.an[g.id]) continue; const P = prep(g); if (!P.cls) continue;
@@ -1080,11 +1083,12 @@ function renderAnalise() {
     return;
   }
   const g = P.g; const R = resultOf(g);
+  if (S.rvFor !== g.id) { S.rvFor = g.id; S.rvSum = !S.ply; }
   if (S.flip == null) S.flip = g.c === 'b';
   AB.setFlip(S.flip); $('#evV').classList.toggle('flip', S.flip);
   const me = g.c === 'w' ? [S.me, g.mR] : [g.opp, g.oR], them = g.c === 'w' ? [g.opp, g.oR] : [S.me, g.mR];
   $('#anHead').innerHTML = '<div class="stack" style="gap:3px;min-width:0"><span class="label">' + tcLabel(g) + ' · ' + dateLabel(g.end, true) + ' · ' + esc(opName(g)) + '</span><span class="who">' + esc(me[0]) + (me[1] ? ' <span>' + me[1] + '</span>' : '') + ' <span>vs</span> ' + esc(them[0]) + (them[1] ? ' <span>' + them[1] + '</span>' : '') + '</span></div>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag ' + R.k + '">' + esc(R.label.trim()) + '</span>' + (P.acc ? '<span class="tag plain">Precisão: você ' + pct(P.acc[g.c]) + ' · adversário ' + pct(P.acc[other(g.c)]) + '</span>' : '') + (P.cls ? '<button class="btn small accent" type="button" data-guess="start">Adivinhe o lance</button>' : '') + '<button class="btn small" type="button" data-dos="' + esc(g.opp) + '">Dossiê</button><button class="btn small" type="button" data-card>Cartão</button><button class="btn small" type="button" data-pgn>PGN</button><span class="tag plain" id="critChip" hidden>Momentos críticos…</span></div>' + queueBar(g);
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag ' + R.k + '">' + esc(R.label.trim()) + '</span>' + (P.acc ? '<span class="tag plain">Precisão: você ' + pct(P.acc[g.c]) + ' · adversário ' + pct(P.acc[other(g.c)]) + '</span>' : '') + (P.cls ? '<button class="btn small accent" type="button" data-guess="start">Adivinhe o lance</button>' : '') + '<button class="btn small" type="button" data-dos="' + esc(g.opp) + '"' + (g.bot ? ' hidden' : '') + '>Dossiê</button><button class="btn small" type="button" data-card>Cartão</button><button class="btn small" type="button" data-pgn>PGN</button><span class="tag plain" id="critChip" hidden>Momentos críticos…</span></div>' + queueBar(g);
   drawGraph(P); drawTime(P); drawMoves(P); critAuto(P);
   S.ply = Math.max(0, Math.min(S.ply, P.moves.length));
   if (S.guess && S.guess.gid !== g.id) S.guess = null;
@@ -1098,6 +1102,7 @@ function setPly(n) {
   if (n === S.ply) return; const step = Math.abs(n - S.ply) === 1; S.ply = n; showPly(P, n, step);
 }
 function showPly(P, n, animate) {
+  rvMode(P, n);
   S.shownGid = P.g.id; S.shownPly = n;
   AB.setPosition(P.fens[n], animate);
   const m = n > 0 ? P.moves[n - 1] : null; const marks = {}; const arrows = [];
@@ -1263,7 +1268,7 @@ function renderVariantCoach() {
   if (i >= 0) {
     const m = vx.moves[i], c = vClass(vx, i), F = factsFor(vx.fens[i], m, vx.base + i);
     if (vx.mode === 'play') h += '<span class="label">Seu último lance</span>';
-    h += '<div class="hd">' + (c ? '<span class="kb k-' + c.k + '">' + esc(CLS[c.k].s) + ' ' + CLS[c.k].t + '</span>' : '<span class="muted" style="font-size:13px">Calculando…</span>') + '<span class="san">' + esc(moveNum(vx.base + i) + fig(m.san)) + '</span>' + (vx.evs[i] && vx.evs[i + 1] ? '<span class="ev">' + evTxt(vx.evs[i]) + ' → ' + evTxt(vx.evs[i + 1]) + '</span>' : '') + '</div>';
+    h += '<div class="hd">' + (c ? '<span class="kb k-' + c.k + '">' + cci(c.k, 20) + ' ' + CLS[c.k].t + '</span>' : '<span class="muted" style="font-size:13px">Calculando…</span>') + '<span class="san">' + esc(moveNum(vx.base + i) + fig(m.san)) + '</span>' + (vx.evs[i] && vx.evs[i + 1] ? '<span class="ev">' + evTxt(vx.evs[i]) + ' → ' + evTxt(vx.evs[i + 1]) + '</span>' : '') + '</div>';
     h += '<div class="blk"><h3>O que o lance faz</h3><p>' + esc(ideaSentences(F, m).join(' ')) + '</p></div>';
     if (c) {
       const t = c.k === 'best' ? 'É exatamente o lance do motor.' : c.k === 'forced' ? 'Único lance legal.' : 'Chance estimada de vitória das ' + SIDE[m.color] + ': ' + pct(c.wb) + ' → ' + pct(c.wa) + '.';
@@ -1541,7 +1546,7 @@ function lastGameCard() {
     if (mine.length) {
       const C = coachFor(P, mine[0]); const lesson = C.punish[0] || C.warn[0] || C.verdict[0];
       h += '<p style="line-height:1.5"><b>Lance decisivo: ' + esc(moveNum(mine[0]) + fig(P.moves[mine[0]].san)) + '.</b> ' + esc(lesson) + (C.best ? ' Melhor era ' + esc(fig(C.best.san)) + '.' : '') + '</p>';
-      h += '<div class="moments">' + mine.slice(0, 3).map(i => '<button type="button" data-openply="' + g.id + ':' + (i + 1) + '"><span class="kb k-' + P.cls[i].k + '">' + esc(CLS[P.cls[i].k].s) + '</span><span class="mono">' + esc(moveNum(i) + fig(P.moves[i].san)) + '</span><span class="muted" style="margin-left:auto;font-size:13px">' + CLS[P.cls[i].k].t + '</span></button>').join('') + '</div>';
+      h += '<div class="moments">' + mine.slice(0, 3).map(i => '<button type="button" data-openply="' + g.id + ':' + (i + 1) + '"><span class="kb k-' + P.cls[i].k + '">' + cci(P.cls[i].k, 20) + '</span><span class="mono">' + esc(moveNum(i) + fig(P.moves[i].san)) + '</span><span class="muted" style="margin-left:auto;font-size:13px">' + CLS[P.cls[i].k].t + '</span></button>').join('') + '</div>';
     } else h += '<p>Nenhum erro grave seu nesta partida.</p>';
     h += '<div class="vxacts"><button class="btn primary small" type="button" data-openply="' + g.id + ':0">Abrir relatório completo</button>' + (store.get('self', {})[g.id] ? '' : '<button class="btn small accent" type="button" data-self-game="' + g.id + '">Você primeiro</button>') + (mine.length ? '<button class="btn small accent" type="button" data-guess-game="' + g.id + '">Adivinhe o lance</button>' : '') + '<button class="btn small" type="button" data-card-game="' + g.id + '">Cartão</button><button class="btn small" type="button" data-dos="' + esc(g.opp) + '">Dossiê de ' + esc(g.opp) + '</button></div>';
   } else h += '<div class="vxacts"><span class="muted" style="font-size:14px">Ainda sem análise do motor.</span><button class="btn primary small" type="button" data-analyze="' + g.id + '">Analisar agora</button><button class="btn small" type="button" data-dos="' + esc(g.opp) + '">Dossiê de ' + esc(g.opp) + '</button></div>';
@@ -1558,7 +1563,7 @@ function drawGraph(P) {
   P.cls.forEach((c, i) => {
     if (!BAD[c.k] || c.k === 'inacc') return;
     const mine = P.moves[i].color === P.g.c;
-    dots += '<span class="gm k-' + c.k + '" style="left:' + ((i + 1) / Math.max(1, n) * 100) + '%;top:' + ys[i + 1] + '%;background:var(--k);' + (mine ? '' : 'opacity:.55') + '"></span>';
+    dots += '<span class="gm k-' + c.k + '" style="left:' + ((i + 1) / Math.max(1, n) * 100) + '%;top:' + ys[i + 1] + '%;background:' + CCOR[c.k] + ';' + (mine ? '' : 'opacity:.55') + '"></span>';
   });
   let clk = ''; const b = baseOf(P.g);
   if (b && P.g.clk && P.g.clk.length >= 4) { const cp = []; P.g.clk.forEach((t, i) => { if ((i % 2 === 0) === (P.g.c === 'w')) cp.push(((i + 1) / Math.max(1, n) * 1000).toFixed(1) + ',' + (100 - Math.min(1, t / b) * 100).toFixed(1)); }); clk = '<polyline points="0,0 ' + cp.join(' ') + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"></polyline>'; }
@@ -1571,7 +1576,7 @@ function drawMoves(P) {
   for (let i = 0; i < P.moves.length; i += 2) {
     const cell = j => {
       if (j >= P.moves.length) return '<span></span>';
-      const c = P.cls ? P.cls[j] : null; const s = c && (BAD[c.k] || c.k === 'best' || c.k === 'forced' || c.k === 'brill' || c.k === 'great') ? '<b class="ks k-' + c.k + '">' + esc(CLS[c.k].s) + '</b>' : '';
+      const c = P.cls ? P.cls[j] : null; const s = c && (BAD[c.k] || c.k === 'book' || c.k === 'brill' || c.k === 'great') ? '<b class="ks" title="' + CLS[c.k].t + '">' + cci(c.k, 16) + '</b>' : '';
       return '<button class="mv" type="button" data-p="' + (j + 1) + '" aria-current="false">' + esc(fig(P.moves[j].san)) + s + '</button>';
     };
     h += '<div class="mrow"><span class="n">' + (i / 2 + 1) + '.</span>' + cell(i) + cell(i + 1) + '</div>';
@@ -1584,30 +1589,19 @@ function lineButtons(fen, line, base) {
 function renderCoach(P, n) {
   const box = $('#coach'); const g = P.g;
   if (n === 0) {
-    let h = '<div class="hd"><span class="label">Resumo da partida</span></div>';
+    let h;
     if (P.cls) {
-      const cnt = side => { const o = {}; P.cls.forEach((c, i) => { if (P.moves[i].color === side) o[c.k] = (o[c.k] || 0) + 1; }); return o; };
-      const a = cnt(g.c), b = cnt(other(g.c));
-      h += '<div class="sumrow"><span></span><span class="label" style="text-align:right">Você</span><span class="label" style="text-align:right">Adv.</span>';
-      for (const k of ['brill', 'great', 'best', 'exc', 'good', 'inacc', 'mistake', 'blunder', 'miss'].concat(P.cls.some(c => c.k === 'hard') ? ['hard'] : [])) h += '<span class="k-' + k + '"><b class="ks">' + esc(CLS[k].s) + '</b> ' + CLS[k].t + '</span><span class="mono">' + (a[k] || 0) + '</span><span class="mono">' + (b[k] || 0) + '</span>';
-      h += '</div>';
       const ms = []; P.cls.forEach((c, i) => { if (P.moves[i].color === g.c && (c.k === 'blunder' || c.k === 'mistake' || c.k === 'miss')) ms.push(i); });
-      const gl = P.cls.some((c, i) => P.moves[i].color === g.c && (c.loss >= 8 || c.k === 'great'));
-      if (gl) h += '<div class="vxacts"><button class="btn small accent" type="button" data-guess="start">Adivinhe o lance: reveja os momentos decisivos</button></div>';
-      labelsTick(P); h += labelsNote(P);
-      if (P.dz != null) h += '<p class="muted" style="font-size:13.5px">A partida ficou decidida no lance ' + (Math.floor(P.dz / 2) + 1) + ' (faixa clara no gráfico). A precisão conta só os lances até ali.</p>';
-      if (ms.length) h += '<div class="blk"><h3>Momentos para revisar</h3><div class="moments">' + ms.slice(0, 5).map(i => '<button type="button" data-goto="' + (i + 1) + '"><span class="kb k-' + P.cls[i].k + '">' + esc(CLS[P.cls[i].k].s) + '</span><span class="mono">' + (Math.floor(i / 2) + 1) + (i % 2 ? '…' : '.') + ' ' + esc(fig(P.moves[i].san)) + '</span><span class="muted" style="margin-left:auto;font-size:13px">' + CLS[P.cls[i].k].t + '</span></button>').join('') + '</div></div>';
-      else h += '<p>Nenhum erro grave seu nesta partida. Avance lance a lance para ver as ideias de cada lado.</p>';
-    } else {
-      h += '<p>Esta partida ainda não passou pelo motor.</p><button class="btn primary" type="button" data-analyze="' + g.id + '">Analisar com o motor</button><div class="prog" data-prog="' + g.id + '" style="width:100%"><i style="width:0"></i></div>';
-    }
+      h = rvSummary(P);
+      if (ms.length) h += '<div class="blk"><h3>Momentos para revisar</h3><div class="moments">' + ms.slice(0, 5).map(i => '<button type="button" data-goto="' + (i + 1) + '"><span class="kb">' + cci(P.cls[i].k, 22) + '</span><span class="mono">' + (Math.floor(i / 2) + 1) + (i % 2 ? '…' : '.') + ' ' + esc(fig(P.moves[i].san)) + '</span><span class="muted" style="margin-left:auto;font-size:13px">' + CLS[P.cls[i].k].t + '</span></button>').join('') + '</div></div>';
+      if (P.cls.some((c, i) => P.moves[i].color === g.c && (c.loss >= 8 || c.k === 'great'))) h += '<div class="vxacts"><button class="btn small" type="button" data-guess="start">Adivinhe o lance nos momentos decisivos</button></div>';
+    } else h = rvVazio(g);
     box.innerHTML = '<div class="fade stack" style="gap:14px">' + h + '</div>';
     return;
   }
   const i = n - 1, m = P.moves[i], c = P.cls ? P.cls[i] : null, C = coachFor(P, i);
   const num = (Math.floor(i / 2) + 1) + (i % 2 ? '… ' : '. ');
-  let h = '<div class="hd">' + (c ? '<span class="kb k-' + c.k + '">' + esc(CLS[c.k].s) + ' ' + CLS[c.k].t + '</span>' : '') + '<span class="san">' + esc(num + fig(m.san)) + '</span>' +
-    (P.evs ? '<span class="ev">' + evTxt(P.evs[i]) + ' → ' + evTxt(P.evs[i + 1]) + '</span>' : '') + '</div>';
+  let h = rvHead(P, i, c, num);
   if (c && c.hp != null && c.hp < 15 && (c.k === 'great' || c.k === 'brill')) h += '<div class="callout rare"><span class="label">Lance raro</span><p style="font-size:14px">Só ' + (c.hp < 1 ? 'menos de 1' : Math.round(c.hp)) + '% dos jogadores de ~' + humElo(P.g.mR || P.g.pmR) + ' jogariam isto aqui, segundo o Maia.</p></div>';
   if (P.cls) labelsTick(P);
   if (c) h += '<p class="muted" style="font-size:13.5px">Chance estimada de vitória das ' + SIDE[m.color] + ': <b style="color:var(--ink)">' + pct(c.wb) + ' → ' + pct(c.wa) + '</b></p>';

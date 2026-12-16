@@ -1,4 +1,4 @@
-Peças, tabuleiros e sons do Chess.com
+Peças, tabuleiros, sons e símbolos de classificação dos lances do Chess.com
 
 Os arquivos desta pasta são propriedade do Chess.com. Estão aqui com autorização da Equipe Chess.com,
 recebida por escrito pelo autor do projeto em 15/12/2026, para uso no Peão Passado, hospedagem neste

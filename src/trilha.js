@@ -312,11 +312,11 @@ function shellPlay(t, q) {
 document.addEventListener('keydown', e => { const n = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-jn]'); if (n) { e.preventDefault(); jrPickStep(+n.dataset.jn); } });
 
 /* ---------- progresso novo na sincronização entre aparelhos ---------- */
-const SHELL_KEYS = ['colMine', 'colRate', 'jr', 'road', 'coins', 'inv', 'packs', 'eq', 'dpzOk', 'colOk', 'pouch'];
+const SHELL_KEYS = ['colMine', 'colRate', 'jr', 'road', 'coins', 'inv', 'packs', 'eq', 'dpzOk', 'colOk', 'pouch', 'cols', 'ficha', 'foco'];
 function shellSnap() { const o = {}; for (const k of SHELL_KEYS) { const v = store.get(k, null); if (v != null) o[k] = v; } return o; }
 function shellMerge(p) {
   if (!p) return; const u = k => { if (Array.isArray(p[k])) { const L = store.get(k, []); for (const x of p[k]) if (!L.includes(x)) L.push(x); store.set(k, L); } };
-  u('colMine'); u('inv'); if (p.colOk) store.set('colOk', Object.assign({}, p.colOk, store.get('colOk', {}))); if (p.dpzOk) store.set('dpzOk', Object.assign({}, p.dpzOk, store.get('dpzOk', {})));
+  u('colMine'); u('inv'); mcMerge(p.cols); for (const k of ['ficha', 'foco']) if (p[k] && (p[k].t || 0) > (store.get(k, {}).t || 0)) store.set(k, p[k]); if (p.colOk) store.set('colOk', Object.assign({}, p.colOk, store.get('colOk', {}))); if (p.dpzOk) store.set('dpzOk', Object.assign({}, p.dpzOk, store.get('dpzOk', {})));
   if (p.colRate) { const R = store.get('colRate', {}); for (const k in p.colRate) if (!R[k] || (p.colRate[k].t || 0) > (R[k].t || 0)) R[k] = p.colRate[k]; store.set('colRate', R); }
   if (p.road || p.jr) { const r = p.road || jrConv(p.jr); if ((r.n || 0) > jrGet().n) store.set('road', r); }
   if (p.coins) { const c = store.get('coins', { t: 0, s: 0 }); store.set('coins', { t: Math.max(c.t || 0, p.coins.t || 0), s: Math.max(c.s || 0, p.coins.s || 0) }); }

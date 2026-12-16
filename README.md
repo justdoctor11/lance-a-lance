@@ -30,6 +30,14 @@ Como funciona: cada envio ao ramo `main` gera o pacote do app no ramo `updates`.
 - Análises e progresso do treino ficam salvos em cada aparelho. Para levar tudo de um aparelho para o outro, use **Ajustes → Sincronizar entre aparelhos** (veja a versão 1.4 abaixo). Vão junto o progresso da Academia e da Biblioteca e os cursos que você criou (Lichess, PGN, PDF, repertório).
 - O app já vem com as 2.080 partidas de justdoctor11, 325 análises e o relatório de teoria e armadilhas de 10/11/2026.
 
+## Ficha de treino, foco da semana, coleções próprias e revisão
+
+- **Ficha de treino**: marque os temas (mate em 2, cravada, xeque descoberto e mais 58). Daí em diante o treino só traz esses temas, com séries por dia, até você mudar a ficha. São 9.647 exercícios no app, e "Buscar mais no Lichess" traz outros.
+- **Foco da semana**: o app escolhe o erro que mais custa nas suas partidas, propõe o treino e mede só as partidas novas.
+- **Coleções próprias**: por tema, coladas (link de exercício do Lichess, FEN ou PGN) ou montadas com o botão "Guardar".
+- **Revisão da partida**: resultado com precisão, contagem por tipo de lance e nota por fase, depois lance a lance com "Tentar de novo". Vale também para as partidas contra o computador, que ficam fora das estatísticas.
+- **Início mais simples**: um botão de treino; o resto fica em "Todos os treinos".
+
 ## Treinos (versão 1.2)
 
 - **Converter a vitória**: as partidas em que você chegou a 85% ou mais de chance de vencer e não venceu. Você joga de novo a partir dali contra o motor.
@@ -152,4 +160,4 @@ Os resultados (classificação dos lances, treino, repertório, mates) foram con
 - ONNX Runtime Web 1.23.2 (MIT), baixado sob demanda do jsDelivr.
 - Fontes Geist e Geist Mono (SIL Open Font License 1.1).
 - Nomes de aberturas: base `lichess-org/chess-openings` (CC0).
-- Puzzles da Biblioteca de táticas: banco de puzzles do Lichess (database.lichess.org, CC0).
+- Puzzles da Biblioteca de táticas e da Ficha de treino: banco de puzzles do Lichess (database.lichess.org, CC0).
