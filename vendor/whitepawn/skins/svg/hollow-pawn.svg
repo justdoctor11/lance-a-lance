@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cc-piece" viewBox="0 0 100 100" role="img" aria-label="Hollow Pawn, black pawn"><title>Hollow Pawn, black pawn</title><defs>
+      <linearGradient id="ds-art-1-body" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#171622"/><stop offset=".35" stop-color="#2b2839"/><stop offset=".7" stop-color="#2b2839"/><stop offset="1" stop-color="#171622"/></linearGradient>
+      <linearGradient id="ds-art-1-cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2b2839"/><stop offset=".42" stop-color="#2b2839"/><stop offset="1" stop-color="#171622"/></linearGradient>
+      <clipPath id="ds-art-1-clip"><path d="M38 48H62C60 59 63 68 70 73C75 77 73 81 68 81H32C27 81 25 77 30 73C37 68 40 59 38 48Z"/><circle cx="50" cy="30" r="16"/><rect x="32" y="47" width="36" height="9" rx="4.5"/><rect x="22" y="75" width="56" height="13" rx="6.5"/></clipPath></defs><g class="ds-mist" fill="none" stroke="#b4a3ce" stroke-width=".9" opacity=".7"><path d="M25 83Q15 78 24 71M75 83Q85 78 77 71"/></g><g fill="url(#ds-art-1-body)" stroke="#0a1119" stroke-width="3.4" stroke-linejoin="round"><path d="M38 48H62C60 59 63 68 70 73C75 77 73 81 68 81H32C27 81 25 77 30 73C37 68 40 59 38 48Z"/><circle cx="50" cy="30" r="16"/><rect x="32" y="47" width="36" height="9" rx="4.5"/><rect x="22" y="75" width="56" height="13" rx="6.5"/></g>
+      <g clip-path="url(#ds-art-1-clip)"><path d="M35 34Q35 16 50 16Q65 16 65 34L60 43L50 40L40 43Z" fill="#161621"/>
+        <path d="M41 26Q50 20 59 26L58 34L54 39H46L42 34Z" fill="#b9b9b4" stroke="#736b86" stroke-width=".7"/>
+        <g class="ds-eyes" fill="#38334b"><path d="M43 28L48 29L47 32L44 32Z"/><path d="M52 29L57 28L56 32L53 32Z"/></g>
+        <path d="M50 32L48 35H52Z" fill="#615b70"/>
+        <path d="M48 37H52" fill="none" stroke="#736b86" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 22Q40 17 46 16" fill="none" stroke="#736b86" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="ds-cloak"><path d="M37 52L43 56L37 72L46 69L50 73L54 69L63 72L57 56L63 52" fill="#393348"/>
+        <path d="M42 58L40 67M58 58L60 67" fill="none" stroke="#736b86" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <path class="ds-magic" d="M50 56Q43 64 50 68Q57 64 50 56Z" fill="#ad9bc6"/>
+        <path d="M29 81H71" fill="none" stroke="#736b86" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

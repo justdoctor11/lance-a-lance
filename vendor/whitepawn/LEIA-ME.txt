@@ -14,3 +14,7 @@ A pasta jornada traz as terras, pedras, torres, o peão e a dama do Pawn's Road,
 
 As coleções de exercícios (colecoes.json) foram montadas por mono424 no WhitePawn e traduzidas. As posições vêm do
 banco aberto do Lichess (CC0). Os exercícios de Zugzwang e Mate abafado foram escolhidos direto desse banco.
+
+As peças de coleção vêm em dois formatos: skins/*.webp é a figura da vitrine e das cartas; skins/svg/*.svg é o desenho que
+anda no tabuleiro, com os movimentos em skins/movimentos.json e os sons em sons/pecas. As silhuetas em pontos da
+carteirinha (carteira/pontos-*.svg) foram geradas a partir das peças da pasta carteira.

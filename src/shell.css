@@ -274,16 +274,12 @@ a:hover>.cvimg,a:hover .dcard-im .cvimg{transform:scale(1.030)}
 /* ---------- perfil ---------- */
 .pf-top{display:flex;justify-content:flex-end;gap:4px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 6px;margin-right:-8px}
 #pfMain{position:relative;isolation:isolate}
-.setbox .coords,.setbox [class*="coord"]{display:none}
 #pfMain::before{content:"";position:absolute;z-index:-1;inset:0 calc(var(--gut) * -1) auto;height:620px;background:linear-gradient(color-mix(in srgb,var(--accent) 12%,var(--bg)),var(--bg));pointer-events:none}
 .pf-a{display:flex;flex-direction:column;align-items:center;gap:20px}
 .idwrap{width:min(300px,80vw);filter:drop-shadow(0 20px 34px rgba(0,0,0,.35));transition:transform .3s}.idwrap:hover{transform:rotate(-1.500deg) translateY(-3px)}
 .idsvg{display:block;width:100%;height:auto}
 .capt{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:34px 0 14px}.capt span{font-weight:500;letter-spacing:0;text-transform:none;margin-left:6px}
 .shelfset{display:block;position:relative;margin:0 auto 24px;max-width:380px;text-align:center;color:var(--ink);text-decoration:none}
-.setbox{position:relative;display:block;width:64%;margin:0 auto -5px;padding:9px;border-radius:6px 6px 0 0;background:#1b1a1d;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 -8px 30px rgba(0,0,0,.2)}
-.setbox #pfBoard{display:block;pointer-events:none}.setbox em{display:block;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#c9c9cf;padding:8px 0 3px}
-.setbox>i{position:absolute;width:14px;height:14px;border:2.500px solid #c9a15c;z-index:3}.setbox>i:nth-child(1){left:3px;top:3px;border-right:0;border-bottom:0}.setbox>i:nth-child(2){right:3px;top:3px;border-left:0;border-bottom:0}.setbox>i:nth-child(3){left:3px;bottom:3px;border-right:0;border-top:0}.setbox>i:nth-child(4){right:3px;bottom:3px;border-left:0;border-top:0}
 .shelf{display:block;position:relative;width:100%;height:58px}
 .invg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .inv{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 6px 14px;border:0;border-radius:20px;background:var(--surface);color:var(--ink);text-align:center;text-decoration:none;min-width:0}.inv:hover{background:var(--surface-2)}

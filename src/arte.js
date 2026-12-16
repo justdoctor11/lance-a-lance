@@ -68,7 +68,7 @@ const IC3 = {
   casinha: () => '<defs>' + G3('a', '#f39bb0', '#d35f79', '#7f2b40') + G3('b', '#62b59b', '#347e69', '#15463a') + SH3 + '</defs><g filter="url(#s)"><rect x="14" y="36" width="36" height="20" rx="4" fill="url(#b)"/><path d="M10 36h44l-4-9H14z" fill="#f4e7cb"/><path d="M24 8a5 5 0 0 1 9 0c0 2 1 3 3 3h7v8c0 2 1 2 2 2a4 4 0 0 1 0 8h-26v-18h3c2 0 2-1 2-3z" fill="url(#a)"/></g>'
 };
 /* onde o WhitePawn tem a peça em massinha, ela entra no lugar do desenho */
-const IC3W = { moeda: 'loja/moeda.svg', pacote: 'argila/pack.webp', loja: 'loja/otto_happy.webp', casinha: 'argila/knight.webp', quebra: 'argila/knight.webp', peaoclaro: 'skins/woodys-pawn.webp', coroa: 'argila/crown.webp', bandeira: 'argila/flag.webp', raio: 'argila/lightning.webp', lupa: 'argila/magnifier.webp', relogio: 'argila/chess_clock.webp', fogo: 'argila/campfire.webp', pergaminho: 'argila/book.webp', torre: 'argila/shield.webp', trofeu3: 'argila/trophy.webp', estrela3: 'argila/star.webp', medalha: 'argila/medal.webp', bot: 'skins/clockwork.webp', botao: 'adesivos/in_person.webp' };
+const IC3W = { moeda: 'loja/moeda.svg', pacote: 'argila/pack.webp', loja: 'argila/shop.webp', troca: 'argila/trade.webp', casinha: 'argila/knight.webp', quebra: 'argila/puzzle_piece.webp', peaoclaro: 'skins/woodys-pawn.webp', coroa: 'argila/crown.webp', bandeira: 'argila/flag.webp', raio: 'argila/lightning.webp', lupa: 'argila/magnifier.webp', relogio: 'argila/chess_clock.webp', fogo: 'argila/campfire.webp', pergaminho: 'argila/book.webp', torre: 'argila/shield.webp', trofeu3: 'argila/trophy.webp', estrela3: 'argila/star.webp', medalha: 'argila/medal.webp', bot: 'argila/robot.webp', botao: 'adesivos/in_person.webp' };
 /* rosto de um personagem recortado do corpo inteiro */
 const FACEBG = { woody: ['#8a9b5f', '#3f4a2a'], spark: ['#f0894f', '#8f3418'], echo: ['#4db3a6', '#17574f'], frost: ['#9cc3ea', '#3b5f93'], nyx: ['#9a6bd0', '#3a1f5f'], sage: ['#c79a63', '#5d3d1d'] };
 const face = (n, s, hum) => '<span class="av facev" style="width:' + s + 'px;height:' + s + 'px;--a:' + FACEBG[n][0] + ';--b:' + FACEBG[n][1] + '" aria-hidden="true"><img src="' + wpi('personagens/' + n + (hum ? '-' + hum : '') + '.webp') + '" alt="" draggable="false"></span>';
@@ -146,14 +146,7 @@ function rdCard(b, steps, cur) {
 }
 
 /* ---------- cavalo em retícula para a identidade ---------- */
-function halftone(p, col) {
-  return artUri('ht:' + p + col, () => {
-    const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d'); x.scale(4, 4); x.fill(new Path2D(PIECE[p]), 'evenodd');
-    const D = x.getImageData(0, 0, 96, 96).data; let h = ''; const st = 2.05;
-    for (let r = 0; r * st < 96; r++) for (let q = 0; q * st < 96; q++) { const px = q * st + (r % 2 ? st / 2 : 0), py = r * st * .94; const ix = Math.round(px), iy = Math.round(py); if (ix > 95 || iy > 95 || D[(iy * 96 + ix) * 4 + 3] < 90) continue; const s = .42 + .46 * Math.abs(Math.sin(px * .035 + py * .022 + .4)); h += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + s.toFixed(2) + '"/>'; }
-    return svgBox(96, 96, '<g fill="' + col + '">' + h + '</g>', ' width="480" height="480"');
-  });
-}
+const halftone = (p, col) => artUri('ht:' + p + col, () => new TextDecoder().decode(unb64(WP.a['carteira/pontos-' + p + '.svg'])).replace('#123456', col));
 const FPRINT = '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" aria-hidden="true"><path d="M4 9.500C5.500 5.500 8.500 3.500 12 3.500c5 0 8.500 3.600 8.500 9v3M4 13.500c0-5 3.500-7.500 8-7.500s6 3.500 6 7.500-.3 5-.8 6.500M6.500 17c.4-1.500.5-2.500.5-4 0-3 2-4.600 5-4.600s4 2.600 4 5.100-.4 5-1.300 7M9 20c.7-2 1-4 1-6.500 0-1.700 1-2.500 2-2.500s2 .8 2 2.500c0 3-.6 5.300-1.600 7.500"/></svg>';
 /* avatares: peça com fundo em degradê (os "vivos" se mexem por CSS) */
 const AVGR = [['#e0708a', '#b23a2c'], ['#1fb39a', '#0c6a78'], ['#8fc24b', '#3f7d32'], ['#d7a23c', '#8e5a1e'], ['#8a7ce6', '#4b3aa6'], ['#4aa7e0', '#1f5a9c'], ['#d86bb4', '#7e2f86'], ['#6f7b8a', '#39424e']];

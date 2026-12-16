@@ -521,7 +521,9 @@ class Board {
       if (best < 0) { create.push(t); continue; }
       used[best] = true; const it = cur[best], a = it.idx; it.idx = t.idx; next.push(it);
       if (this.drag && this.drag.it === it) this.dragStop();
+      if (it.skx) it.skx();
       if (!animate) { this.put(it, t.idx); continue; }
+      if (drop !== t.idx && it.el.dataset.sk && this.skGo(it, a, t.idx)) continue;
       it.el.style.transform = this.tf(t.idx);
       if (drop !== t.idx) { slid.push([a, t.idx]); it.el.classList.add('pcgo'); setTimeout(() => it.el.classList.remove('pcgo'), ms); }
     }
@@ -530,12 +532,20 @@ class Board {
       if (animate) { c.el.classList.add('ghost'); setTimeout(() => c.el.remove(), ms + 20); } else c.el.remove();
     });
     for (const t of create) {
-      const el = document.createElement('div'); el.className = 'pc ' + t.code; el.style.transform = this.tf(t.idx);
+      const el = document.createElement('div'); el.className = 'pc ' + t.code; el.style.transform = this.tf(t.idx); skDress(el, t.code);
       if (animate) { el.classList.add('ghost'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('ghost'))); }
       this.L.pieces.appendChild(el); next.push({ el, idx: t.idx, code: t.code });
     }
     this.items = next; this.fen = fen;
     if (slid.length && slid.length < 3 && (an === 'natural' || an === 'arcade')) this.trail(slid, an === 'natural', ms);
+  }
+  /* peça de coleção: já fica na casa nova e o desenho percorre o caminho do seu jeito */
+  skGo(it, a, b) {
+    const s = this.L.pieces.clientWidth / 8, [x1, y1] = this.xy(a), [x2, y2] = this.xy(b), dx = (x2 - x1) * s, dy = (y2 - y1) * s, h = it.el.querySelector('.skh'); if (!s || !h) return false;
+    h.style.transform = 'translate(' + -dx + 'px,' + -dy + 'px)';
+    const stop = skPlay(it.el, it.el.dataset.sk, dx, dy, s, () => { it.skx = null; h.style.transform = ''; it.el.classList.remove('pcgo'); });
+    if (!stop) { h.style.transform = ''; return false; }
+    it.skx = stop; it.el.classList.add('pcgo'); this.put(it, b); return true;
   }
   /* Natural e Arcade: a linha cresce junto com a peça e some depois */
   trail(L, thin, ms) {
@@ -670,7 +680,7 @@ class Board {
       if (mine) {
         this.select(i); boardInView(el);
         const it = this.items.find(x => x.idx === i);
-        if (it) { this.drag = { i, it, moved: false, x: e.clientX, y: e.clientY }; this.dynStart(it); try { el.setPointerCapture(e.pointerId); } catch (err) { /* sem captura */ } }
+        if (it) { if (it.skx) it.skx(); this.drag = { i, it, moved: false, x: e.clientX, y: e.clientY }; this.dynStart(it); try { el.setPointerCapture(e.pointerId); } catch (err) { /* sem captura */ } }
       } else { this.unselect(); if (pre) this.clearPre(); }
     });
     el.addEventListener('pointermove', e => {
@@ -1983,7 +1993,7 @@ function pieceSet(id, t, p) {
 const CCBOARDS = CC.tab.map(x => ({ id: 'cc-' + x.id, t: x.t, d: x.d, l: x.l, h: x.h, u: () => x.u || (x.u = URL.createObjectURL(new Blob([unb64(x.b)], { type: x.x === 'png' ? 'image/png' : 'image/jpeg' }))) }));
 const CCSETS = CC.sets.map(s => pieceSet('cc-' + s.id, s.t, s.p));
 // arquivos do WhitePawn: viram um endereço na memória na primeira vez que aparecem
-const WPU = {}, WPT = { webp: 'image/webp', svg: 'image/svg+xml', png: 'image/png', mp3: 'audio/mpeg' }, wpHas = p => !!WP.a[p];
+const WPU = {}, WPT = { webp: 'image/webp', svg: 'image/svg+xml', png: 'image/png', mp3: 'audio/mpeg', wav: 'audio/wav' }, wpHas = p => !!WP.a[p];
 const wpi = p => WPU[p] || (WPU[p] = WP.a[p] ? URL.createObjectURL(new Blob([unb64(WP.a[p])], { type: WPT[p.split('.').pop()] })) : '');
 const WPSETS = [['mallow', 'Mallow'], ['classic', 'Classic']].map(([id, t]) => ({ id: 'wp-' + id, t, u: c => wpi('pecas/' + id + '/' + c + '.svg'), z: () => '' }));
 const WPBOARDS = WP.tab.map(x => ({ id: 'wp-' + x.id, t: x.t, l: x.l, d: x.e, hl: 'rgba(155,199,0,.41)', u: () => wpi('tabuleiros/' + x.id + '.webp'), s: x.s ? x.id : '' }));
@@ -2071,8 +2081,7 @@ function applyPrefs() {
   const own = extraSet(set); let os = $('#ownSet'); if (!os) { os = document.createElement('style'); os.id = 'ownSet'; document.head.appendChild(os); }
   if (os.dataset.k !== (own ? own.id : '')) { os.dataset.k = own ? own.id : ''; os.textContent = own ? PCODES.map(c => ':root[data-pieces="' + own.id + '"] .pc.' + c + '{background-image:url("' + own.u(c) + '")' + own.z(c) + '}').join('') : ''; }
   // peças colecionáveis em uso: cada uma substitui só a sua, em qualquer conjunto
-  const sk = (store.get('eq', {}) || {}).sk || {}, sks = JSON.stringify(sk); let ss = $('#skSet'); if (!ss) { ss = document.createElement('style'); ss.id = 'skSet'; document.head.appendChild(ss); }
-  if (ss.dataset.k !== sks) { ss.dataset.k = sks; ss.textContent = Object.keys(sk).filter(c => PCODES.includes(c) && wpHas('skins/' + sk[c] + '.webp')).map(c => ':root:root .board .pc.' + c + '{background-image:url("' + wpi('skins/' + sk[c] + '.webp') + '");background-size:122% 122%;background-position:50% 76%}').join(''); }
+  try { skDressAll(); } catch (e) { /* ainda abrindo */ }
   root.dataset.pieces = own ? own.id : /^(my|cc|wp)-/.test(set) ? 'classic' : set; root.dataset.board = boardCss(store.get('board', 'green')); root.dataset.panim = panim(); root.style.setProperty('--t-move', ANIMS[panim()][1] + 'ms'); root.dataset.coords = store.get('coords', 'on'); root.dataset.glass = 'off'; root.dataset.anim = store.get('glass', 'on');
   if (th === 'oled') { root.setAttribute('data-theme', 'dark'); root.setAttribute('data-oled', ''); }
   else { root.removeAttribute('data-oled'); if (th === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', th); }

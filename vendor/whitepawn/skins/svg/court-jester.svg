@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cc-piece" viewBox="0 0 100 100" role="img" aria-label="Court Jester white knight"><title>Court Jester white knight</title>
+      <defs><linearGradient id="clown-3" x1="0" x2="1"><stop stop-color="#ded5c2"/><stop offset=".35" stop-color="#fffaf0"/><stop offset="1" stop-color="#ebe4d6"/></linearGradient><clipPath id="clown-3-clip"><path d="M25 78C24 70 21 61 24 49C26 37 33 29 43 25L42 21C40 15 46 12 51 17L58 23C64 25 69 29 71 34L79 42C83 46 82 51 79 54L74 58C71 61 67 60 64 58L56 52C53 50 50 51 50 55C51 61 60 64 65 70Q69 75 68 80Z"/><rect x="18" y="75" width="64" height="13" rx="6.5"/></clipPath></defs>
+      <g class="clown-kick" fill="#fff8e9" stroke="#34413d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M31 70L16 61L7 65L11 70L19 68L30 79Z"/><path d="M32 74L18 80L9 77L5 82L16 87L35 82Z"/><path d="M8 64L12 69M7 79L5 83" stroke="#b84e54" stroke-width="5"/></g>
+      <g fill="url(#clown-3)" stroke="#34413d" stroke-width="3.4" stroke-linejoin="round"><path d="M25 78C24 70 21 61 24 49C26 37 33 29 43 25L42 21C40 15 46 12 51 17L58 23C64 25 69 29 71 34L79 42C83 46 82 51 79 54L74 58C71 61 67 60 64 58L56 52C53 50 50 51 50 55C51 61 60 64 65 70Q69 75 68 80Z"/><rect x="18" y="75" width="64" height="13" rx="6.5"/></g>
+      <g clip-path="url(#clown-3-clip)"><path d="M24 49L37 60L28 72L16 61ZM37 60L50 71L41 83L28 72Z" fill="#9eaebd" opacity=".65"/><path d="M37 37L48 48L37 60L24 49Z" fill="#b1b7a3" opacity=".65"/><path d="M18 81H82" stroke="#b78b43" stroke-width="1.4"/></g>
+      <g class="clown-cap"><path d="M31 31Q28 18 29 10Q37 8 46 23Q49 11 57 6Q64 8 67 24L72 18L69 35Q51 27 31 31Z" fill="#a8b9b1" stroke="#34413d" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M46 23Q49 11 57 6Q64 8 67 24L69 35Q58 28 46 29Z" fill="#b38891"/>
+      <path d="M31 31Q49 26 69 35" fill="none" stroke="#bc944c" stroke-width="2.5"/>
+      <g fill="#e4c780" stroke="#806a3d" stroke-width="1"><circle cx="29" cy="10" r="3.2"/><circle cx="57" cy="6" r="3.2"/><circle cx="72" cy="18" r="2.7"/></g></g>
+      <path d="M60 34Q64 31 67 35" fill="none" stroke="#34413d" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M63 37L66 42L60 41Z" fill="#91a7b9"/>
+      <g class="clown-nose"><circle cx="79" cy="46" r="4.6" fill="#b84e54" stroke="#6f353a" stroke-width="1.4"/><circle cx="77.7" cy="44.6" r="1.15" fill="#f0a29e"/></g>
+      <path d="M67 51Q72 54 75 51" stroke="#8d5960" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    </svg>
