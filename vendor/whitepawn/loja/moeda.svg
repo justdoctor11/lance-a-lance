@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Kroeten coin">
+  <circle cx="128" cy="128" r="120" fill="#0B0B0E" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="10"/>
+  <g transform="translate(49.5 49) scale(1.57)" fill="#FFFFFF">
+    <path d="M17 28C15 17 22 8 33 8Q44 8 50 17Q56 8 67 8C78 8 85 17 83 28C91 31 94 37 90 43Q85 50 64 50Q68 56 77 61Q87 67 82 76Q81 79 86 80L92 81Q96 82 96 86Q96 90 91 90H74Q70 90 66 87Q63 85 59 85H41Q37 85 34 87Q30 90 26 90H9Q4 90 4 86Q4 82 8 81L14 80Q19 79 18 76Q13 67 23 61Q32 56 36 50Q15 50 10 43C6 37 9 31 17 28Z"/>
+    <path d="M-3 63L101 35Q104 34 103 37L101 45Q101 46 99 47L-5 75Q-8 76-7 73L-5 65Q-5 64-3 63Z"/>
+    <circle cx="33" cy="22.5" r="7" fill="#0B0B0E"/>
+    <circle cx="67" cy="22.5" r="7" fill="#0B0B0E"/>
+  </g>
+</svg>

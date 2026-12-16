@@ -145,6 +145,7 @@ Os resultados (classificação dos lances, treino, repertório, mates) foram con
 - Peças cburnett de Colin M.L. Burnett (GPLv2 ou posterior), via chessground.
 - Peças Merida de Armando Hernandez Marroquin (GPLv2 ou posterior), Chessnut de Alexis Luengas (Apache 2.0), Fantasy e Spatial de Maurizio Monge (MIT), Staunty, Maestro e Cardinal de sadsnake1, California de Jerry S. e Caliente de avi (CC BY-NC-SA 4.0, uso sem fins comerciais, com crédito), todas copiadas do repositório lichess-org/lila (`vendor/pieces/`).
 - Peças, tabuleiros e sons do Chess.com (`vendor/chesscom/`): propriedade do Chess.com, usados com autorização, sem fins comerciais e sem vínculo oficial. Não são de licença livre; veja `vendor/chesscom/LEIA-ME.txt`.
+- Visual, peças, tabuleiros, personagens, retratos, Loja do Otto, sons dos pacotes, ícones, capas e coleções de exercícios do WhitePawn (`vendor/whitepawn/`): propriedade do WhitePawn, usados com autorização, para fins pessoais e educacionais, sem comercialização e sem vínculo oficial. Não são de licença livre nem podem ser redistribuídos; veja `vendor/whitepawn/LEIA-ME.txt`. As coleções foram montadas por mono424.
 - Peças Moderno (`scripts/pieces-moderno.mjs`) e Lance: desenhos originais deste app.
 - Tabela de finais: API pública do Lichess (tablebase.lichess.ovh), consultada durante o uso.
 - Maia3 (modelo e lista de lances) do repositório CSSLab/maia-platform-frontend (GPLv3), baixado sob demanda. O projeto Maia2 é MIT.

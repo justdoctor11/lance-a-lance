@@ -1988,7 +1988,14 @@ function pieceSet(id, t, p) {
 // tabuleiros do Chess.com: a textura só vira arquivo na memória quando aparece na tela
 const CCBOARDS = CC.tab.map(x => ({ id: 'cc-' + x.id, t: x.t, d: x.d, l: x.l, h: x.h, u: () => x.u || (x.u = URL.createObjectURL(new Blob([unb64(x.b)], { type: x.x === 'png' ? 'image/png' : 'image/jpeg' }))) }));
 const CCSETS = CC.sets.map(s => pieceSet('cc-' + s.id, s.t, s.p));
-const extraSet = id => (OWNSETS || []).find(x => x.id === id) || CCSETS.find(x => x.id === id || x.id === String(id).replace(/^my-/, 'cc-')) || null;
+// arquivos do WhitePawn: viram um endereço na memória na primeira vez que aparecem
+const WPU = {}, WPT = { webp: 'image/webp', svg: 'image/svg+xml', png: 'image/png', mp3: 'audio/mpeg' }, wpHas = p => !!WP.a[p];
+const wpi = p => WPU[p] || (WPU[p] = WP.a[p] ? URL.createObjectURL(new Blob([unb64(WP.a[p])], { type: WPT[p.split('.').pop()] })) : '');
+const WPSETS = [['mallow', 'Mallow'], ['classic', 'Classic']].map(([id, t]) => ({ id: 'wp-' + id, t, u: c => wpi('pecas/' + id + '/' + c + '.svg'), z: () => '' }));
+const WPBOARDS = WP.tab.map(x => ({ id: 'wp-' + x.id, t: x.t, l: x.l, d: x.e, hl: 'rgba(155,199,0,.41)', u: () => wpi('tabuleiros/' + x.id + '.webp'), s: x.s ? x.id : '' }));
+const WPBS = {}; // sons próprios de dois tabuleiros
+function wpBoardSnd(id) { const b = WPBOARDS.find(x => x.id === id && x.s); if (!b || WPBS[b.s]) return; const o = WPBS[b.s] = {}; for (const k of ['move', 'capture', 'castle', 'check', 'mate']) sndDecode(unb64(WP.a['sons/' + b.s + '/' + k + '.mp3']).buffer).then(x => { o[k] = x; }, () => { /* fica o som comum */ }); }
+const extraSet = id => WPSETS.find(x => x.id === id) || (OWNSETS || []).find(x => x.id === id) || CCSETS.find(x => x.id === id || x.id === String(id).replace(/^my-/, 'cc-')) || null;
 async function packLoad() {
   const o = await kv.get('mypk', null), old = OWNSETS; OWNSETS = [];
   // conjuntos que o app já traz não aparecem de novo
@@ -2006,13 +2013,13 @@ async function packImport(f) {
   let snd = 0; for (const [k, x] of files) snd += (await sndImport([x], k)).ok;
   return { sets: sets.length, snd };
 }
-async function packClear() { await kv.set('mypk', null); await packLoad(); const id = String(store.get('pieces', '')); if (id.startsWith('my-') && !extraSet(id)) store.set('pieces', 'classic'); applyPrefs(); }
+async function packClear() { await kv.set('mypk', null); await packLoad(); const id = String(store.get('pieces', '')); if (id.startsWith('my-') && !extraSet(id)) store.set('pieces', 'wp-mallow'); applyPrefs(); }
 setTimeout(packLoad, 0);
 function sound(kind) {
   if (!store.get('snd', true)) return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
-    const k = WOOD[kind] ? kind : 'self'; let buf = SNDOWN[k] ? SNDOWN[k].buf : SNDCC[k] || SNDB[k]; // o som gerado só entra se o arquivo não abrir
+    const k = WOOD[kind] ? kind : 'self'; const bs = WPBS[String(store.get('board', '')).replace(/^wp-/, '')]; let buf = SNDOWN[k] ? SNDOWN[k].buf : (bs && bs[{ self: 'move', opp: 'move', cap: 'capture', castle: 'castle', check: 'check', promo: 'move' }[kind] || '']) || SNDCC[k] || SNDB[k]; // o som gerado só entra se o arquivo não abrir
     if (!buf) { const d = woodWave(k, AC.sampleRate); buf = SNDB[k] = AC.createBuffer(1, d.length, AC.sampleRate); buf.getChannelData(0).set(d); }
     const src = AC.createBufferSource(); src.buffer = buf; src.connect(AC.destination); src.start();
   } catch (e) { /* sem áudio */ }
@@ -2061,15 +2068,18 @@ function pieceSvg(t, white) {
 }
 /* tema do Chess.com: textura, cores das coordenadas e o destaque próprio de cada tabuleiro */
 function boardCss(id) {
-  const x = CCBOARDS.find(y => y.id === id); let st = $('#ccBoard'); if (!st) { st = document.createElement('style'); st.id = 'ccBoard'; document.head.appendChild(st); }
-  if (st.dataset.k !== id) { const R = ':root[data-board="' + id + '"]'; st.dataset.k = id; st.textContent = x ? R + '{--sq-l:' + x.l + ';--sq-d:' + x.d + ';--tex:none;--hl:' + x.h + '80;--sel:' + x.h + '80;--dot:rgba(0,0,0,.18)}' + R + ' .board{background:url("' + x.u() + '") 0 0/100% 100%}' : ''; }
-  return x || !/^cc-/.test(id) ? id : 'green';
+  const x = CCBOARDS.find(y => y.id === id) || WPBOARDS.find(y => y.id === id); let st = $('#ccBoard'); if (!st) { st = document.createElement('style'); st.id = 'ccBoard'; document.head.appendChild(st); }
+  if (st.dataset.k !== id) { const R = ':root[data-board="' + id + '"]'; st.dataset.k = id; st.textContent = x ? R + '{--sq-l:' + x.l + ';--sq-d:' + x.d + ';--tex:none;--hl:' + (x.hl || x.h + '80') + ';--sel:' + (x.hl || x.h + '80') + ';--dot:rgba(0,0,0,.18)}' + R + ' .board{background:url("' + x.u() + '") 0 0/100% 100%}' : ''; }
+  wpBoardSnd(id); return x || !/^(cc|wp)-/.test(id) ? id : 'green';
 }
 function applyPrefs() {
-  const set = store.get('pieces', 'classic'), th = store.get('theme', 'dark'), root = document.documentElement;
+  const set = store.get('pieces', 'wp-mallow'), th = store.get('theme', 'dark'), root = document.documentElement;
   const own = extraSet(set); let os = $('#ownSet'); if (!os) { os = document.createElement('style'); os.id = 'ownSet'; document.head.appendChild(os); }
   if (os.dataset.k !== (own ? own.id : '')) { os.dataset.k = own ? own.id : ''; os.textContent = own ? PCODES.map(c => ':root[data-pieces="' + own.id + '"] .pc.' + c + '{background-image:url("' + own.u(c) + '")' + own.z(c) + '}').join('') : ''; }
-  root.dataset.pieces = own ? own.id : /^(my|cc)-/.test(set) ? 'classic' : set; root.dataset.board = boardCss(store.get('board', 'green')); root.dataset.panim = panim(); root.style.setProperty('--t-move', ANIMS[panim()][1] + 'ms'); root.dataset.coords = store.get('coords', 'on'); root.dataset.glass = 'off'; root.dataset.anim = store.get('glass', 'on');
+  // peças colecionáveis em uso: cada uma substitui só a sua, em qualquer conjunto
+  const sk = (store.get('eq', {}) || {}).sk || {}, sks = JSON.stringify(sk); let ss = $('#skSet'); if (!ss) { ss = document.createElement('style'); ss.id = 'skSet'; document.head.appendChild(ss); }
+  if (ss.dataset.k !== sks) { ss.dataset.k = sks; ss.textContent = Object.keys(sk).filter(c => PCODES.includes(c) && wpHas('skins/' + sk[c] + '.webp')).map(c => ':root:root .board .pc.' + c + '{background-image:url("' + wpi('skins/' + sk[c] + '.webp') + '");background-size:122% 122%;background-position:50% 76%}').join(''); }
+  root.dataset.pieces = own ? own.id : /^(my|cc|wp)-/.test(set) ? 'classic' : set; root.dataset.board = boardCss(store.get('board', 'green')); root.dataset.panim = panim(); root.style.setProperty('--t-move', ANIMS[panim()][1] + 'ms'); root.dataset.coords = store.get('coords', 'on'); root.dataset.glass = 'off'; root.dataset.anim = store.get('glass', 'on');
   if (th === 'oled') { root.setAttribute('data-theme', 'dark'); root.setAttribute('data-oled', ''); }
   else { root.removeAttribute('data-oled'); if (th === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', th); }
   if (!$('#lanceSet')) {
@@ -2702,6 +2712,7 @@ function closeSync() { $('#sync').hidden = true; }
 /*@ARTE@*/
 /*@SHELL@*/
 /*@TRILHA@*/
+/*@WP@*/
 
 /* ---------- eventos ---------- */
 function wire() {

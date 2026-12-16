@@ -427,6 +427,8 @@ function arPanel() {
           : GOALTXT[A.goal] + (A.goal === 'draw' ? ' Aguente ' + A.need + ' lances com a defesa certa.' : A.limit ? ' Mate em ' + A.limit + '.' : '');
   h += '<div class="blk"><h3>Objetivo</h3><p>' + esc(goal) + '</p></div>';
   if (A.lesson && A.status === 'play' && !A.moves.length) h += '<div class="blk"><h3>A ideia</h3><p>' + esc(A.lesson.idea) + '</p><ul class="facts">' + A.lesson.tips.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
+  const who = A.cfg && FACEBG[String(A.cfg.name || '').toLowerCase()] ? String(A.cfg.name).toLowerCase() : '';
+  if (who) h = '<div class="cch" data-tone="' + (A.status === 'won' ? 'good' : A.status === 'lost' ? 'wrong' : 'turn') + '">' + face(who, 64, A.status === 'won' ? 'sad' : A.status === 'play' ? '' : 'happy') + '<div class="cch-t"><b>' + esc(A.cfg.name) + '</b><p>' + (A.status === 'play' ? c.turn() === A.user ? 'Está esperando o seu lance.' : 'Está pensando…' : esc(A.msg)) + '</p></div></div>' + h;
   if (A.status !== 'play') h += '<div class="fb ' + (A.status === 'won' ? 'ok' : A.status === 'drawn' ? 'hint' : 'no') + '">' + esc(A.msg) + '</div>';
   else if (A.thinking) h += '<p class="muted">O adversário está pensando…</p>';
   else if (c.turn() === A.user) h += '<p class="muted">Sua vez.</p>';

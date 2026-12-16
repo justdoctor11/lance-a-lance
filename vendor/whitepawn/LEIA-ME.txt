@@ -1,0 +1,14 @@
+Arte, peças, tabuleiros, sons, interface e exercícios do WhitePawn
+
+Os arquivos desta pasta são propriedade do WhitePawn. Estão aqui com autorização da equipe do WhitePawn,
+recebida por escrito pelo autor do projeto em 15/12/2026, para uso no Peão Passado e publicação neste repositório.
+
+Condições: uso pessoal e educacional, sem comercialização nem monetização. A autorização é limitada, pessoal,
+intransferível e pode ser revogada. Ela não transfere propriedade intelectual e não indica parceria nem vínculo
+institucional entre o Peão Passado e o WhitePawn.
+
+Estes arquivos não estão sob licença livre e não podem ser redistribuídos a terceiros: para usá-los em outro
+lugar, peça autorização ao WhitePawn.
+
+As coleções de exercícios (colecoes.json) foram montadas por mono424 no WhitePawn e traduzidas. As posições vêm do
+banco aberto do Lichess (CC0). Os exercícios de Zugzwang e Mate abafado foram escolhidos direto desse banco.

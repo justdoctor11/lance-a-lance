@@ -417,6 +417,7 @@ const EMPTY_IC = {
   pawn: '<circle cx="12" cy="6.5" r="3"/><path d="M9.5 10.5h5M10.3 11.5c0 3-1.3 5-3.3 6.5h10c-2-1.5-3.3-3.5-3.3-6.5M6 20.5h12"/>'
 };
 function emptyHtml(ic, title, text, action) {
+  const im = { tree: 'preparation', board: 'puzzles', chart: 'databases', pawn: 'databases' }[ic]; if (im) return '<div class="empty-st"><img class="empty-im" src="' + wpi('vazios/' + im + '.webp') + '" alt=""><b>' + esc(title) + '</b><p>' + esc(text) + '</p>' + (action || '') + '</div>';
   return '<div class="empty-st"><span class="empty-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (EMPTY_IC[ic] || EMPTY_IC.pawn) + '</svg></span><b>' + esc(title) + '</b><p>' + esc(text) + '</p>' + (action || '') + '</div>';
 }
 

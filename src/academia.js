@@ -408,7 +408,7 @@ ARX.lib = {
   },
   load() {
     const A = S.arena, p = libPick(A.th), c = new Chess(p.fen);
-    Object.assign(A, { p, fen: p.fen, k: 0, fail: false, hint: false, done: false, msg: '', last: null, side: c.turn() === 'w' ? 'b' : 'w', d: null });
+    Object.assign(A, { p, fen: p.fen, k: 0, fail: false, hint: false, done: false, saw: false, msg: '', last: null, side: c.turn() === 'w' ? 'b' : 'w', d: null });
     AR.setLive(null); AR.setArrows([]); AR.setFlip(A.side === 'b'); AR.setPosition(p.fen, false); AR.setMarks({});
     arHead(A.title, 'Você joga de ' + SIDE[A.side]); this.panel();
     const tok = A.tok = {}; setTimeout(() => { if (S.arena === A && A.tok === tok) this.reply(); }, 650);
@@ -419,7 +419,7 @@ ARX.lib = {
   },
   reply() {
     const A = S.arena; if (A.k >= A.p.mv.length) return this.solved();
-    this.play(A.p.mv[A.k]); A.k++; this.arm();
+    this.play(A.p.mv[A.k]); A.k++; if (A.k >= A.p.mv.length) return this.solved(); this.arm(); // algumas linhas terminam na resposta do adversário
   },
   arm() {
     const A = S.arena, marks = A.last ? { last: A.last } : {};
@@ -441,13 +441,14 @@ ARX.lib = {
       return;
     }
     // lance errado: mostra e volta
-    const back = A.fen; this.play(m.from + m.to + (m.promotion || ''), true); haptic('err');
+    A.bad = fig(m.san); const back = A.fen; this.play(m.from + m.to + (m.promotion || ''), true); haptic('err');
     if (!A.fail) { A.fail = true; this.rate(0); }
     A.msg = 'no'; AR.setLive(null); this.panel();
     const tok = A.tok = {}; setTimeout(() => { if (S.arena !== A || A.tok !== tok) return; A.fen = back; AR.setPosition(back, true); this.arm(); }, 700);
   },
   rate(score) {
-    const A = S.arena, R = libRating(), n = libStats().n, K = n < 15 ? 40 : n < 60 ? 28 : 18;
+    const A = S.arena, R = libRating(); if (!A.p.r) { const d = store.get('libDone', {}); d[A.p.id] = score ? 1 : 0; store.set('libDone', d); cloudPrefsPush(); return; } // clássico sem rating: só marca como feito
+    const n = libStats().n, K = n < 15 ? 40 : n < 60 ? 28 : 18;
     const E = 1 / (1 + Math.pow(10, (A.p.r - R) / 400)), nr = Math.max(400, Math.min(3000, Math.round(R + K * (score - E))));
     store.set('libR', nr); A.d = nr - R;
     const d = store.get('libDone', {}); d[A.p.id] = score ? 1 : 0; store.set('libDone', d);
@@ -460,7 +461,7 @@ ARX.lib = {
     A.n++; A.msg = ''; this.panel();
   },
   async solution() {
-    const A = S.arena; if (A.done) return; if (!A.fail) { A.fail = true; this.rate(0); }
+    const A = S.arena; if (A.done) return; A.saw = true; if (!A.fail) { A.fail = true; this.rate(0); }
     A.done = true; AR.setLive(null); this.panel();
     while (S.arena === A && A.k < A.p.mv.length) { await sleep(620); if (S.arena !== A) return; this.play(A.p.mv[A.k]); A.k++; AR.setMarks({ last: A.last }); }
     A.n++; A.run = 0; this.panel();
@@ -473,13 +474,12 @@ ARX.lib = {
     const A = S.arena; if (!A || A.kind !== 'lib') return;
     let h = '<div style="display:flex;justify-content:space-between;gap:8px"><span class="label">Rating ' + libRating() + (A.d != null ? ' <span class="' + (A.d >= 0 ? 'up' : 'down') + '">' + (A.d >= 0 ? '+' : '−') + Math.abs(A.d) + '</span>' : '') + '</span><span class="mono muted">' + A.ok + '/' + A.n + (A.run >= 2 ? ' · ' + A.run + ' seguidos' : '') + '</span></div>';
     if (!A.done) {
-      h += '<p><b>' + SIDEC[A.side] + ' jogam.</b> ' + (A.msg === 'no' ? 'Não é esse lance. Tente de novo.' : A.msg === 'ok' ? 'Isso. Continue.' : 'Ache a melhor continuação.') + '</p>';
+      h = coachPz(A) + h;
       if (A.msg === 'no') h += '<div class="fb no">Errar uma vez já conta como erro para o rating, mas você pode continuar tentando.</div>';
       h += '<div class="vxacts"><button class="btn small" type="button" data-ar="lhint"' + (A.hint ? ' disabled' : '') + '>Dica</button><button class="btn small" type="button" data-ar="lsol">Ver solução</button><button class="btn small" type="button" data-ar="lskip">Pular</button></div>';
     } else {
       const th = [...A.p.th].map(c => LIB_NAME[c]).filter(Boolean);
-      h += '<div class="fb ' + (A.fail ? 'hint' : 'ok') + '">' + (A.fail ? 'Esta não saiu. Veja a solução no tabuleiro.' : 'Resolvido!') + '</div>';
-      h += '<p class="muted" style="font-size:13.5px">Puzzle de rating ' + A.p.r + (th.length ? ' · ' + esc(th.join(', ')) : '') + '.</p>';
+      h = coachPz(A) + h + '<p class="muted" style="font-size:13px">Rating ' + A.p.r + (th.length ? ' · ' + esc(th.join(', ')) : '') + '</p>';
       h += '<div class="vxacts"><button class="btn primary" type="button" data-ar="lnext">Próximo puzzle</button><a class="btn small" href="https://lichess.org/training/' + esc(A.p.id) + '" target="_blank" rel="noopener">Ver no Lichess</a><button class="btn small" type="button" data-ar="lobby">Trocar tema</button></div>';
     }
     acPanel(h);
