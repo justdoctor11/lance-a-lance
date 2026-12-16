@@ -476,7 +476,7 @@ class Board {
     this.L = {}; for (const k of ['marks', 'ums', 'pms', 'coords', 'ptrail', 'pieces', 'arrows', 'uarrows']) this.L[k] = el.querySelector('.' + k);
     this.flip = false; this.items = []; this.fen = null; this.real = null; this.marks = {}; this.arrows = []; this.live = null; this.sel = null; this.drag = null;
     this.queue = []; this.uA = {}; this.uM = {}; this.dw = null; this.dyn = null;
-    this.drawCoords(); this.bind();
+    this.drawCoords(); this.bind(); fxWatch(this);
   }
   xy(i) { const f = i % 8, r = i >> 3; return this.flip ? [7 - f, r] : [f, 7 - r]; }
   tf(i) { const [x, y] = this.xy(i); return 'translate(' + (x * 100) + '%,' + (y * 100) + '%)'; }
@@ -495,13 +495,13 @@ class Board {
   setFlip(f) {
     f = !!f; if (this.flip === f) return; this.flip = f; this.drawCoords(); this.L.ptrail.innerHTML = '';
     this.instant(() => { for (const it of this.items) it.el.style.transform = this.tf(it.idx); });
-    this.setMarks(this.marks); this.setArrows(this.arrows); this.drawPre(); this.drawUser();
+    this.setMarks(this.marks); this.setArrows(this.arrows); this.drawPre(); this.drawUser(); fxLayout(this);
   }
   /* fen é a posição de verdade; com pré-lances na fila, o que aparece é ela com a fila já jogada */
   setPosition(fen, animate, mute) {
     const was = this.real; this.real = fen;
     if (was !== fen) {
-      this.clearUser();
+      this.clearUser(); fxPlay(this, was, fen, animate);
       if (animate && was && !mute) { const k = moveSound(was, fen, this.flip); sound(k); if (this.el.closest('#v-analise,#v-treino,#v-biblioteca')) haptic(k === 'cap' ? 'cap' : 'move'); }
     }
     const show = this.queue.length && this.live ? preFen(fen, this.queue, this.live.color) : fen;
@@ -536,7 +536,7 @@ class Board {
       if (animate) { el.classList.add('ghost'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('ghost'))); }
       this.L.pieces.appendChild(el); next.push({ el, idx: t.idx, code: t.code });
     }
-    this.items = next; this.fen = fen;
+    this.items = next; this.fen = fen; fxRide(this);
     if (slid.length && slid.length < 3 && (an === 'natural' || an === 'arcade')) this.trail(slid, an === 'natural', ms);
   }
   /* peça de coleção: já fica na casa nova e o desenho percorre o caminho do seu jeito */
@@ -2081,7 +2081,7 @@ function applyPrefs() {
   const own = extraSet(set); let os = $('#ownSet'); if (!os) { os = document.createElement('style'); os.id = 'ownSet'; document.head.appendChild(os); }
   if (os.dataset.k !== (own ? own.id : '')) { os.dataset.k = own ? own.id : ''; os.textContent = own ? PCODES.map(c => ':root[data-pieces="' + own.id + '"] .pc.' + c + '{background-image:url("' + own.u(c) + '")' + own.z(c) + '}').join('') : ''; }
   // peças colecionáveis em uso: cada uma substitui só a sua, em qualquer conjunto
-  try { skDressAll(); } catch (e) { /* ainda abrindo */ }
+  try { skDressAll(); setTimeout(fxAll, 0); } catch (e) { /* ainda abrindo */ }
   root.dataset.pieces = own ? own.id : /^(my|cc|wp)-/.test(set) ? 'classic' : set; root.dataset.board = boardCss(store.get('board', 'green')); root.dataset.panim = panim(); root.style.setProperty('--t-move', ANIMS[panim()][1] + 'ms'); root.dataset.coords = store.get('coords', 'on'); root.dataset.glass = 'off'; root.dataset.anim = store.get('glass', 'on');
   if (th === 'oled') { root.setAttribute('data-theme', 'dark'); root.setAttribute('data-oled', ''); }
   else { root.removeAttribute('data-oled'); if (th === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', th); }

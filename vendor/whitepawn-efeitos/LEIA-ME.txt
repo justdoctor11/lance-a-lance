@@ -1,0 +1,2 @@
+Texturas e sons dos tabuleiros vivos do WhitePawn, usados com autorização: ver vendor/whitepawn/LEIA-ME.txt.
+O aplicativo baixa daqui só os arquivos do tabuleiro em uso, confere cada um e guarda no aparelho.

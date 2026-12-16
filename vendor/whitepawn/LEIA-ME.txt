@@ -18,3 +18,7 @@ banco aberto do Lichess (CC0). Os exercícios de Zugzwang e Mate abafado foram e
 As peças de coleção vêm em dois formatos: skins/*.webp é a figura da vitrine e das cartas; skins/svg/*.svg é o desenho que
 anda no tabuleiro, com os movimentos em skins/movimentos.json e os sons em sons/pecas. As silhuetas em pontos da
 carteirinha (carteira/pontos-*.svg) foram geradas a partir das peças da pasta carteira.
+
+Os tabuleiros vivos: efeitos/motores.js e efeitos/boardFx.css são o código dos efeitos (com pequenos ajustes de desempenho e de
+endereço); efeitos/lista.json diz o tamanho e a conferência de cada textura e som. Esses arquivos ficam em vendor/whitepawn-efeitos
+e o aplicativo baixa só os do tabuleiro em uso.
