@@ -2,7 +2,7 @@
    Jornada, loja, mesa (dois jogadores e gravador) e relógio
    ============================================================ */
 
-/* ---------- jornada: 5 tabuleiros de 8 fileiras ---------- */
+/* ---------- jornada: passos escritos à mão, um grupo por capítulo ---------- */
 const K0 = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/';
 const JRB = [
   { t: 'Campo dos Peões', th: 'campina', steps: [
@@ -51,17 +51,79 @@ const JRB = [
     { k: 'pz', t: 'Cálculo no escuro', d: 'Cinco exercícios difíceis. Acerte três.', th: 'k', n: 5, need: 3, lo: 1600, hi: 2300 },
     { k: 'boss', t: 'O castelo da Nyx', d: 'Partida inteira, sem vantagem nenhuma. Vença.', name: 'Nyx', elo: 1600, user: 'w', fen: START }] }
 ];
-const HEART_MS = 45 * 60000;
-function jrState() {
-  const j = store.get('jr', { n: 0, h: 3, t: 0 }); let ch = false;
-  while (j.h < 3 && Date.now() - j.t >= HEART_MS) { j.h++; j.t = j.h < 3 ? j.t + HEART_MS : 0; ch = true; } if (ch) store.set('jr', j);
-  const n = Math.min(j.n, JRB.length * 8), b = Math.min(JRB.length - 1, Math.floor(n / 8)); return { n, h: j.h, t: j.t, b, s: n - b * 8 };
+/* 24 terras em 6 capítulos. Cada terra vai da 3ª à 8ª fileira: cinco pedras e a torre. */
+const RDT = ['Campina Musgosa', 'Colinas em Brasa', 'Brejo do Moinho', 'Bosque das Lanternas', 'Cânion de Cobre', 'Praia da Maré Baixa', 'Planície de Sal', 'Serra do Trovão', 'Lago de Vidro', 'Dunas de Âmbar', 'Charneca da Névoa', 'Ponte de Ferro', 'Trilha das Amoras', 'Campo das Estrelas', 'Passo da Neve', 'Vale das Cinzas', 'Costa dos Corais', 'Estepe do Vento', 'Morro do Corvo', 'Campos de Mel', 'Mercado da Noite', 'Ruínas Submersas', 'Porto da Lua', 'Jardim do Sage'];
+const RDHOST = [['Woody', 'o'], ['Spark', 'a'], ['Echo', 'a'], ['Frost', 'o'], ['Nyx', 'a'], ['Sage', 'o']];
+const RDTH = {
+  m: [['Um lance e fim', 'Ache o mate.'], ['O rei sem saída', 'Feche a rede em volta do rei.'], ['Xeque final', 'Termine a partida aqui.'], ['Sem respirar', 'Mate, e sem dar chance.']],
+  s: [['Peça solta', 'Alguém ficou sem defesa.'], ['De graça', 'Leve o que está sobrando.'], ['Bolso furado', 'Uma peça caiu no caminho.']],
+  g: [['Garfo', 'Ataque dois de uma vez.'], ['Dois alvos', 'Uma peça, duas ameaças.'], ['Pulo duplo', 'Um lance, dois problemas para o rival.']],
+  c: [['Cravada', 'Quem está na frente não pode sair.'], ['Na mesma linha', 'Procure a fila de peças.'], ['O espeto', 'O valioso sai, o de trás fica.']],
+  d: [['Descoberto', 'Mova uma peça e revele outra.'], ['Cortina', 'O ataque está escondido.'], ['Duplo ataque', 'Duas peças falam ao mesmo tempo.']],
+  x: [['Sacrifício', 'Dê para receber.'], ['O desvio', 'Tire o defensor do lugar.'], ['Vale a pena', 'O material volta com juros.']],
+  k: [['Ataque ao rei', 'O rei está exposto. Aproveite.'], ['Portão aberto', 'As linhas apontam para o rei.'], ['Caça', 'Leve o rei para o lado errado.']],
+  f: [['Segure firme', 'Só um lance defende tudo.'], ['Escudo', 'Ache a defesa antes do ataque.'], ['Calma', 'A ameaça tem resposta.']],
+  q: [['Lance silencioso', 'Sem xeque e sem captura.'], ['Passo leve', 'O melhor lance não faz barulho.'], ['Sutileza', 'Melhore uma peça e a posição cai.']]
+};
+/* vantagem que o adversário dá, da maior para a menor */
+const RDGIFT = [['qr', 'sem a dama e sem uma torre'], ['q', 'sem a dama'], ['rn', 'sem uma torre e sem um cavalo'], ['r', 'sem uma torre'], ['n', 'sem um cavalo'], ['f', 'sem o peão da coluna f'], ['', 'com tudo: partida inteira, sem vantagem']];
+function rdFen(user, g) {
+  const r = [...'rnbqkbnr'], cut = { q: 3, r: 0, n: 1 }; for (const c of g) if (cut[c] != null) r[cut[c]] = '1';
+  const row = r.join('').replace('11', '2'), pw = g === 'f' ? 'ppppp1pp' : 'pppppppp', no = g.includes('r');
+  return user === 'w' ? row + '/' + pw + '/8/8/8/8/PPPPPPPP/RNBQKBNR w KQ' + (no ? 'k' : 'kq') + ' - 0 1' : 'rnbqkbnr/pppppppp/8/8/8/8/' + pw.toUpperCase() + '/' + row.toUpperCase() + ' w ' + (no ? 'K' : 'KQ') + 'kq - 0 1';
 }
-let JSEL = null, JB = null;
+const RDX = [
+  [{ k: 'mates', t: 'O mate do pastor', d: 'Todo mundo cai uma vez. Hoje é você quem dá.', i: 6 }, { k: 'mates', t: 'O mate do beijo', d: 'A dama encosta, o rei dela protege.', i: 2 }],
+  [{ k: 'end', t: 'Oposição para defender', d: 'Segure o empate com o rei na frente.', id: 'oppd' }, { k: 'mates', t: 'O mate de Damiano', d: 'Um peão avançado abre a porta.', i: 8 }],
+  [{ k: 'end', t: 'Ruptura de peões', d: 'Três contra três, e um deles passa.', id: 'brk' }, { k: 'mates', t: 'O mate da dragona', d: 'As próprias torres prendem o rei.', i: 7 }],
+  [{ k: 'end', t: 'O canto salva', d: 'Peão de torre: chegue ao canto e empate.', id: 'rookpawn' }, { k: 'mates', t: 'O mate árabe', d: 'Torre e cavalo, lado a lado.', i: 5 }],
+  [{ k: 'end', t: 'Peão afastado', d: 'Use o peão longe para distrair o rei.', id: 'outside' }, { k: 'end', t: 'O bispo errado', d: 'A casa do canto não é da cor dele. Empate.', id: 'wrongb' }]
+];
+const RDSAGE = [
+  { k: 'end', t: 'Casas-chave', d: 'O rei chega primeiro, o peão vem depois.', id: 'keysq' }, { k: 'end', t: 'Fora do quadrado', d: 'O rei não alcança. Corra.', id: 'runsq' }, { k: 'end', t: 'Defenda as casas-chave', d: 'Agora é você quem segura.', id: 'keysqd' },
+  { k: 'bot', t: 'Chá com vantagem', d: 'Você tem um cavalo a mais. Vença o Sage.', g: 4 }, { k: 'end', t: 'Dois bispos', d: 'O par de bispos leva o rei ao canto.', id: 'bb' }, { k: 'end', t: 'Cores opostas', d: 'Um peão a menos e mesmo assim empate.', id: 'ocb' }, { k: 'end', t: 'Bispo e cavalo', d: 'O mate mais difícil dos básicos.', id: 'kbn' },
+  { k: 'flash', t: 'Relâmpago', d: 'Oito táticas em 170 segundos. Acerte sete.', th: 'g', n: 8, need: 7, lo: 900, hi: 1400, tl: 170 }, { k: 'pz', t: 'Cálculo longo', d: 'Três exercícios difíceis. Acerte dois.', th: 'x', n: 3, need: 2, lo: 1900, hi: 2600 }];
+/* o tipo de cada pedra, na ordem em que o WhitePawn as pintou: c charada, t trio, f final */
+const RDPAT = 'ccftc ctcfc cfctf cctfc ctcfc cctfc ccftc cfctf cctfc ccftc cfctf ctcfc cfctf ctcfc cctfc ccftc cfctf ccftc ctcfc cctfc ctcfc cctfc cfctf ctcfc'.split(' ');
+const RDL = (() => {
+  const TH = ['msg', 'mgds', 'mxkd', 'gfqcm', 'xkqdm', 'xqfkm'], LO = [400, 650, 850, 1050, 1250, 1500], HI = [900, 1150, 1450, 1750, 2050, 2400], KEEP = [[0, 0, 1], [1, 1, 2], [2, 2, 3], [3, 3, 4], [4, 4, 5], [4, 5, 6]], FIN = ['Termine o serviço', 'Só falta ganhar', 'Não deixe escapar', 'Feche a conta', 'Vantagem na mão'], used = {}, out = []; let fn = 0;
+  const type = s => s.k === 'bot' ? 'f' : s.k === 'flash' || s.n > 1 ? 't' : 'c';
+  for (let c = 0; c < 6; c++) {
+    const own = c < 5 ? JRB[c].steps : [], src = c < 5 ? own.slice(0, 7).concat(RDX[c]) : RDSAGE, at = {}, [host, art] = RDHOST[c], who = art.toUpperCase() + ' ' + host + ' joga '; let z = 0;
+    /* os passos escritos à mão se espalham pelas pedras do mesmo tipo */
+    for (const ty of 'ctf') { const free = []; for (let f = 0; f < 20; f++) if (RDPAT[c * 4 + Math.floor(f / 5)][f % 5] === ty) free.push(f); const L = src.filter(s => type(s) === ty); L.forEach((s, i) => { at[free[Math.min(free.length - 1, Math.floor((i + .5) * free.length / L.length))]] = s; }); }
+    for (let l = 0; l < 4; l++) {
+      const b = c * 4 + l, steps = [];
+      for (let i = 0; i < 5; i++) {
+        const f = l * 5 + i, ty = RDPAT[b][i], lo = Math.round(LO[c] + (HI[c] - 300 - LO[c]) * f / 19), user = (b + i) % 2 ? 'b' : 'w'; let s = at[f];
+        if (s && s.g != null) s = { k: 'bot', t: s.t, d: s.d, name: host, elo: 1600, user, fen: rdFen(user, RDGIFT[s.g][0]) };
+        else if (!s && ty === 'f') { const g = Math.max(0, KEEP[c][Math.min(2, l)] - 1); s = { k: 'bot', t: FIN[fn++ % FIN.length], d: who + RDGIFT[g][1] + '. Vença de ' + SIDE[user] + '.', name: host, elo: c < 2 ? 1350 : 1600, user, fen: rdFen(user, RDGIFT[g][0]) }; }
+        else if (!s) { const th = TH[c][z++ % TH[c].length], k = used[th] = (used[th] || 0) + 1, T = RDTH[th][(k - 1) % RDTH[th].length], tri = ty === 't'; s = { k: 'pz', t: T[0], d: tri ? T[1] + ' São três: acerte dois de primeira.' : T[1], th, n: tri ? 3 : 1, need: tri ? 2 : 1, lo, hi: lo + 300 }; }
+        steps.push(s);
+      }
+      if (l === 3 && c < 5) steps.push(Object.assign({}, own[7], { t: 'A torre d' + art + ' ' + host }));
+      else { const g = l === 3 ? 6 : KEEP[c][l], user = b % 2 ? 'b' : 'w'; steps.push({ k: 'boss', t: 'A torre d' + art + ' ' + host, d: (l === 3 ? 'A última torre. ' : '') + who + RDGIFT[g][1] + '. Vença de ' + SIDE[user] + '.', name: host, elo: c < 2 ? 1350 : l === 3 ? 1900 : 1600, user, fen: rdFen(user, RDGIFT[g][0]) }); }
+      out.push({ t: RDT[b], host, steps });
+    }
+  }
+  return out;
+})();
+const RDEND = RDL.length * 6, HEART_MS = 45 * 60000;
+/* a jornada antiga tinha 5 trilhas de 8 fileiras; cada uma virou um capítulo de 4 terras */
+const jrConv = o => { const n = Math.min(40, o.n || 0); return Object.assign({}, o, { n: Math.floor(n / 8) * 24 + (n % 8) * 3 }); };
+function jrGet() { let j = store.get('road', null); if (!j) { const o = store.get('jr', null); if (!o) return { n: 0, h: 3, t: 0 }; j = jrConv(o); store.set('road', j); } return j; }
+function jrState() {
+  const j = jrGet(); let ch = false;
+  while (j.h < 3 && Date.now() - j.t >= HEART_MS) { j.h++; j.t = j.h < 3 ? j.t + HEART_MS : 0; ch = true; } if (ch) store.set('road', j);
+  const n = Math.min(j.n, RDEND), b = Math.min(RDL.length - 1, Math.floor(n / 6)); return { n, h: j.h, t: j.t, b, s: n - b * 6 };
+}
+let JSEL = null, JSEEN = null;
 function jrResult(n, ok) {
-  const st = jrState(), j = store.get('jr', { n: 0, h: 3, t: 0 }); if (n !== st.n) return;
-  if (ok) { const boss = n % 8 === 7; j.n = n + 1; store.set('jr', j); JSEL = null; JB = null; act('jr'); coinAdd(boss ? 80 : 20, boss ? 'trilha vencida' : 'fileira ' + (n % 8 + 1) + ' vencida'); if (boss) { store.set('packs', store.get('packs', 0) + 1); setTimeout(() => toast('A torre guardava um pacote e uma peça de coleção'), 2200); roadGrant(true); } sparkle($('#arPanel')); }
-  else { j.h = Math.max(0, st.h - 1); if (!j.t) j.t = Date.now(); store.set('jr', j); toast(j.h ? 'Você perdeu um coração' : 'Sem corações. Um volta a cada 45 minutos'); }
+  const st = jrState(), j = jrGet(); if (n !== st.n) return;
+  if (ok) {
+    const keep = n % 6 === 5, chap = n % 24 === 23; JSEEN = n; j.n = n + 1; store.set('road', j); act('jr'); coinAdd(chap ? 100 : keep ? 30 : 10, chap ? 'capítulo vencido' : keep ? 'terra conquistada' : 'fileira ' + (n % 6 + 3) + ' vencida');
+    if (chap) { store.set('packs', store.get('packs', 0) + 1); setTimeout(() => toast('A torre guardava um pacote e uma peça de coleção'), 2200); roadGrant(true); } sparkle($('#arPanel'));
+  } else { j.h = Math.max(0, st.h - 1); if (!j.t) j.t = Date.now(); store.set('road', j); toast(j.h ? 'Você perdeu um coração' : 'Sem corações. Um volta a cada 45 minutos'); }
   cloudPrefsPush();
 }
 function jrPick(s, seed) {
@@ -69,22 +131,55 @@ function jrPick(s, seed) {
   while (out.length < s.n && pool.length) out.push(pool.splice(Math.floor(R() * pool.length), 1)[0]); return out.sort((a, b) => a.r - b.r);
 }
 function jrGo(n) {
-  const st = jrState(); n = n == null ? st.n : n; const s = JRB[Math.floor(n / 8)] && JRB[Math.floor(n / 8)].steps[n % 8]; if (!s) return;
+  const st = jrState(); n = n == null ? st.n : n; const B = RDL[Math.floor(n / 6)], s = B && B.steps[n % 6]; if (!s) return;
   if (n === st.n && st.h <= 0) { jrHeartsSheet(); return; }
   S.jr = null; const tit = s.t, key = n === st.n ? n : -1;
-  if (s.k === 'pz' || s.k === 'flash') { openQueue({ title: tit, sub0: JRB[Math.floor(n / 8)].t + ', fileira ' + (n % 8 + 1), q: jrPick(s, n + ':' + (store.get('jrTry', 0))), jr: key, need: s.need, tl: s.tl || 0 }); store.set('jrTry', store.get('jrTry', 0) + 1); return; }
+  if (s.k === 'pz' || s.k === 'flash') { openQueue({ title: tit, sub0: B.t + ', fileira ' + (n % 6 + 3), q: jrPick(s, n + ':' + (store.get('jrTry', 0))), jr: key, need: s.need, tl: s.tl || 0 }); store.set('jrTry', store.get('jrTry', 0) + 1); return; }
   if (s.k === 'end') { const e = ENDS.find(x => x.id === s.id); arGo(() => { startLesson(e); S.jr = { n: key, key: 'end:' + e.id }; }); return; }
   if (s.k === 'mates') { const m = MATES[Math.min(s.i, MATES.length - 1)]; arGo(() => { startMate(m); S.jr = { n: key, key: 'mates:' + m.id }; }); return; }
-  arGo(() => startBot({ name: s.name, elo: s.elo, user: s.user, fen: s.fen, jr: key, sub: JRB[Math.floor(n / 8)].t + ' · você de ' + SIDE[s.user] }));
+  arGo(() => startBot({ name: s.name, elo: s.elo, user: s.user, fen: s.fen, jr: key, sub: B.t + ' · você de ' + SIDE[s.user] }));
 }
 function jrHeartsSheet() { const st = jrState(), min = Math.max(1, Math.ceil((HEART_MS - (Date.now() - st.t)) / 60000)); sheet('<div class="qend"><span class="jh2">' + hearts(st.h) + '</span><b>' + (st.h ? plN(st.h, 'coração', 'corações') : 'Sem corações') + '</b><span class="muted">' + (st.h >= 3 ? 'Todos cheios. Perder uma fileira custa um.' : 'O próximo volta em ' + min + ' min.') + '</span></div>' + (st.h < 3 ? '<button type="button" class="bigbtn rose" data-buyheart>Encher por ' + coinHtml(30) + '</button>' : '')); }
+const jrCur = (st, b) => b < st.b ? 6 : b > st.b ? -1 : st.s;
+/* só as terras perto da tela ficam montadas */
+function roadPaint(force) {
+  const M = $('#jrMap'), R = M && M.firstElementChild; if (!R || !R.clientWidth) return; const st = jrState(), k = R.clientWidth / RDW, a = M.scrollTop / k, z = (M.scrollTop + M.clientHeight) / k, want = {};
+  for (let b = 0; b < RDN; b++) if (rdTop(b) + RDH > a - 700 && rdTop(b) - 360 < z + 700) want[b] = 1;
+  for (const g of $$('[data-rd]', R)) if (!want[g.dataset.rd] || (force && !g.classList.contains('rdg'))) g.remove(); else if (!force) want[g.dataset.rd] = 2; else want[g.dataset.rd] = 3;
+  for (const b0 in want) {
+    if (want[b0] === 2) continue; const b = +b0, cur = jrCur(st, b), s = Math.floor(JSEL / 6) === b ? JSEL % 6 : -1, pc = y => (y / RDALL * 100).toFixed(4) + '%', box = ' data-rd="' + b + '" viewBox="0 0 864 1296" style="top:' + pc(rdTop(b)), top = b === RDN - 1;
+    R.insertAdjacentHTML('beforeend', (want[b0] === 3 ? '' : '<svg class="rdg"' + box + ';z-index:' + (30 - b) + '" aria-hidden="true">' + rdGround(b, cur > 5) + '</svg>') + '<svg class="rdn"' + box + '">' + rdNodes(b, RDL[b].steps, cur, s, true) + '</svg>' + (cur < 0 ? '<i class="rdf' + (b === st.b + 1 ? ' first' : '') + '" data-rd="' + b + '" style="top:' + pc(rdTop(b) - (top ? 0 : 217)) + ';height:' + pc(top ? RDH : RDP) + '"></i>' : ''));
+  }
+  const mid = (a + z) / 2, v = Math.max(0, Math.min(RDN - 1, Math.round((RDALL - RDH / 2 - mid) / RDP))), far = Math.abs(rdTop(st.b) + RDS[Math.min(6, st.s)][1] - mid) * k > M.clientHeight * .8;
+  if (M.dataset.v !== String(v)) { M.dataset.v = v; const c = jrCur(st, v), L = 6 - Math.max(0, c); $('#jrMain .jr-t').innerHTML = '<span>Terra ' + (v + 1) + (c < 0 ? ', na névoa' : c > 5 ? ', conquistada' : L === 1 ? ', falta 1 passo' : ', faltam ' + L + ' passos') + '</span><b>' + esc(RDL[v].t) + li('baixo', 16) + '</b>'; $('#jrMain .jr-bg').style.backgroundImage = 'url("' + rdImg('terra-' + rd2(v)) + '")'; }
+  $('#jrBack').hidden = !far;
+}
+function roadSee(n, smooth) { const M = $('#jrMap'), R = M.firstElementChild, y = (rdTop(Math.floor(n / 6)) + RDS[n % 6 + 1][1] + 60) * R.clientWidth / RDW; M.scrollTo({ top: Math.max(0, y - M.clientHeight * .52), behavior: smooth && !calmo() ? 'smooth' : 'instant' }); }
+/* o peão pula para a pedra que acabou de ganhar */
+function roadHop(st) {
+  const from = JSEEN; JSEEN = null; if (from == null || from !== st.n - 1) return;
+  if (st.s === 0 || st.s === 6) { wpSound('sons/jornada/promocao.mp3', .7); return; }
+  const g = $('#jrMap .rdp'); if (!g || calmo()) return; const A = RDS[st.s - 1], B = RDS[st.s];
+  wpSound('sons/jornada/pulo.mp3', .7); g.animate([{ transform: 'translate(' + (A[0] - B[0]) + 'px,' + (A[1] - B[1]) + 'px)' }, { transform: 'translate(0px,0px)' }], { duration: 620, easing: 'ease-in-out' });
+  $('.rdh', g).animate([{ transform: 'translateY(0px)', easing: 'ease-out' }, { transform: 'translateY(-95px)', easing: 'ease-in' }, { transform: 'translateY(0px)' }], { duration: 620 }).onfinish = () => wpSound('sons/jornada/chegada.mp3', .5);
+}
+function jrSheet() {
+  const st = jrState(), n = JSEL, s = RDL[Math.floor(n / 6)].steps[n % 6], lock = n > st.n, dn = n < st.n;
+  $('#jrMain .jr-sh').innerHTML = '<div class="jr-c">' + (s.k === 'boss' ? face(s.name.toLowerCase(), 58, dn ? 'sad' : '') : '<img class="jr-k" src="' + rdImg('passo-' + rdKind(s)) + '" alt="">') + '<span><b>Fileira ' + (n % 6 + 3) + ', ' + esc(s.t.charAt(0).toLowerCase() + s.t.slice(1)) + '</b><span>' + esc(s.d) + '</span></span></div><button type="button" class="wbig" data-jrgo="' + n + '"' + (lock ? ' disabled' : '') + '>' + (lock ? 'Vença as fileiras anteriores' : dn ? 'Jogar de novo' : 'Jogar a fileira ' + (n % 6 + 3)) + '</button>';
+}
+const jrPickStep = n => { JSEL = n; jrSheet(); roadPaint(true); };
 function renderJornada() {
-  const st = jrState(), b = JB != null ? JB : st.b, B = JRB[b], cur = b < st.b ? 8 : b > st.b ? -1 : st.s, all = st.n >= JRB.length * 8; let sel = JSEL != null ? JSEL : cur < 0 ? 0 : Math.min(7, cur);
-  const s = B.steps[sel], lock = b > st.b || (b === st.b && sel > st.s), dn = b * 8 + sel < st.n, left = 8 - Math.max(0, cur);
-  $('#jrMain').innerHTML = '<div class="jr-bar"><a class="jbtn" href="#inicio" aria-label="Fechar">' + li('x', 22) + '</a><button type="button" class="jr-t" data-jrb><span>Trilha ' + (b + 1) + (cur < 0 ? ', fechada' : left > 0 ? ', ' + plN(left, 'passo', 'passos') : ', vencida') + '</span><b>' + esc(B.t) + li('baixo', 16) + '</b></button><button type="button" class="jhearts" data-jrh aria-label="' + plN(st.h, 'coração', 'corações') + '">' + hearts(st.h) + '</button><button type="button" class="jbtn" data-jrm aria-label="Mais">' + li('pontos', 22) + '</button></div><a class="jchip" href="#loja">' + jchip() + '</a>' +
-    '<div class="jr-map" id="jrMap" data-noswipe style="background-image:url(\'' + mapArt(B.th) + '\')"><svg viewBox="0 0 ' + MAPW + ' ' + MAPH + '" class="' + (cur < 0 ? 'dim' : '') + '"><image href="' + mapArt(B.th) + '" width="390" height="860"/>' + mapNodes(B.steps, Math.max(0, cur), sel, true) + '</svg></div>' +
-    '<div class="jr-sh"><div class="jr-c">' + (s.k === 'boss' ? face(ROADH[b], 58, dn ? 'sad' : '') : ic3(MAPIC[s.k], 58)) + '<span><b>Fileira ' + (sel + 1) + ', ' + esc(s.t.charAt(0).toLowerCase() + s.t.slice(1)) + '</b><span>' + esc(s.d) + '</span></span></div><button type="button" class="wbig" data-jrgo="' + (b * 8 + sel) + '"' + (lock ? ' disabled' : '') + '>' + (lock ? 'Vença as fileiras anteriores' : dn ? 'Jogar de novo' : all ? 'Jogar' : 'Jogar a fileira ' + (sel + 1)) + '</button></div>';
-  const M = $('#jrMap'), y = MAPPT[sel][1] / MAPH * M.scrollHeight - M.clientHeight * .55; M.scrollTop = Math.max(0, y);
+  const st = jrState(); JSEL = Math.min(RDEND - 1, st.n);
+  $('#jrMain').innerHTML = '<i class="jr-bg" aria-hidden="true"></i><div class="jr-bar"><a class="jbtn" href="#inicio" aria-label="Fechar">' + li('x', 22) + '</a><button type="button" class="jr-t" data-jrb></button><button type="button" class="jhearts" data-jrh aria-label="' + plN(st.h, 'coração', 'corações') + '">' + hearts(st.h) + '</button><button type="button" class="jbtn" data-jrm aria-label="Mais">' + li('pontos', 22) + '</button></div><a class="jchip" href="#loja">' + jchip() + '</a>' +
+    '<div class="jr-map" id="jrMap" data-noswipe><div class="rd" style="aspect-ratio:' + RDW + '/' + RDALL + '"></div></div><button type="button" class="jr-back" id="jrBack" data-jrback hidden>Voltar ao seu peão</button><div class="jr-sh"></div>';
+  jrSheet(); const M = $('#jrMap'); roadSee(JSEL); roadPaint(); let raf = 0; M.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; roadPaint(); }); }, { passive: true });
+  if (window.ResizeObserver) { let w = M.clientWidth; new ResizeObserver(() => { if (M.isConnected && M.clientWidth && M.clientWidth !== w) { w = M.clientWidth; roadSee(JSEL); roadPaint(); } }).observe(M); }
+  roadHop(st);
+}
+function jrLands() {
+  const st = jrState(); let h = '<h2>Terras</h2>';
+  RDL.forEach((B, i) => { if (i % 4 === 0) h += '<h3>Capítulo ' + (i / 4 + 1) + ', com ' + RDHOST[i / 4][1] + ' ' + B.host + '</h3>'; h += optRow('data-jrset="' + i + '"', esc(B.t), i * 6 + 6 <= st.n ? 'Conquistada' : i === st.b ? st.s + ' de 6 passos' : 'Ainda na névoa', i === st.b, '<img class="jth" src="' + rdImg('mini-' + rd2(i)) + '" alt="">'); });
+  sheet(h);
 }
 
 /* ---------- loja ---------- */
@@ -191,12 +286,13 @@ function clkSheet() { const c = CK.cfg, [b, i] = c.split('+').map(Number); sheet
 /* ---------- toques desta parte; devolve true quando tratou ---------- */
 function shellPlay(t, q) {
   let m;
-  if ((m = q('[data-jn]'))) { JSEL = +m.dataset.jn; const y = $('#jrMap').scrollTop; renderJornada(); $('#jrMap').scrollTop = y; return true; }
+  if ((m = q('[data-jn]'))) { jrPickStep(+m.dataset.jn); return true; }
+  if (q('[data-jrback]')) { jrPickStep(Math.min(RDEND - 1, jrState().n)); roadSee(JSEL, true); return true; }
   if ((m = q('[data-jrgo]'))) { jrGo(m.dataset.jrgo === '' ? null : +m.dataset.jrgo); return true; }
   if (q('[data-jrh]')) { jrHeartsSheet(); return true; }
-  if (q('[data-buyheart]')) { if (!coinSpend(30)) { toast('Moedas insuficientes'); return true; } const j = store.get('jr', { n: 0, h: 3, t: 0 }); j.h = 3; j.t = 0; store.set('jr', j); closeSheet(); refreshShell(); return true; }
-  if (q('[data-jrb]') || q('[data-jrm]')) { const st = jrState(); sheet('<h2>Trilhas</h2>' + JRB.map((B, i) => optRow('data-jrset="' + i + '"', esc(B.t), i < st.b || st.n >= 40 ? 'Vencida' : i === st.b ? st.s + ' de 8 fileiras' : 'Vença a anterior para abrir', (JB != null ? JB : st.b) === i, '<img class="jth" src="' + mapArt(B.th) + '" alt="">')).join('')); return true; }
-  if ((m = q('[data-jrset]'))) { JB = +m.dataset.jrset; JSEL = null; closeSheet(); renderJornada(); return true; }
+  if (q('[data-buyheart]')) { if (!coinSpend(30)) { toast('Moedas insuficientes'); return true; } const j = jrGet(); j.h = 3; j.t = 0; store.set('road', j); closeSheet(); refreshShell(); return true; }
+  if (q('[data-jrb]') || q('[data-jrm]')) { jrLands(); return true; }
+  if ((m = q('[data-jrset]'))) { const b = +m.dataset.jrset, st = jrState(); closeSheet(); jrPickStep(Math.min(RDEND - 1, b === st.b ? st.n : b * 6)); roadSee(JSEL); roadPaint(); return true; }
   if ((m = q('[data-ms]'))) { mesaAct(m.dataset.ms); return true; }
   if ((m = q('[data-msp]'))) { MS.ply = +m.dataset.msp; mesaDraw(true); return true; }
   if ((m = q('[data-msr]'))) { MS.res = m.dataset.msr; mesaSave(); mesaDraw(false); return true; }
@@ -213,16 +309,16 @@ function shellPlay(t, q) {
   if (q('[data-ckok]')) { const b = Math.max(1, Math.min(300, +$('#ckMin').value || 5)), i = Math.max(0, Math.min(180, +$('#ckInc').value || 0)); store.set('clk2', b * 60 + '+' + i); clkReset(); closeSheet(); clkPaint(); return true; }
   return false;
 }
-document.addEventListener('keydown', e => { const n = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-jn]'); if (n) { e.preventDefault(); JSEL = +n.dataset.jn; renderJornada(); } });
+document.addEventListener('keydown', e => { const n = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-jn]'); if (n) { e.preventDefault(); jrPickStep(+n.dataset.jn); } });
 
 /* ---------- progresso novo na sincronização entre aparelhos ---------- */
-const SHELL_KEYS = ['colMine', 'colRate', 'jr', 'coins', 'inv', 'packs', 'eq', 'dpzOk', 'colOk', 'pouch'];
+const SHELL_KEYS = ['colMine', 'colRate', 'jr', 'road', 'coins', 'inv', 'packs', 'eq', 'dpzOk', 'colOk', 'pouch'];
 function shellSnap() { const o = {}; for (const k of SHELL_KEYS) { const v = store.get(k, null); if (v != null) o[k] = v; } return o; }
 function shellMerge(p) {
   if (!p) return; const u = k => { if (Array.isArray(p[k])) { const L = store.get(k, []); for (const x of p[k]) if (!L.includes(x)) L.push(x); store.set(k, L); } };
   u('colMine'); u('inv'); if (p.colOk) store.set('colOk', Object.assign({}, p.colOk, store.get('colOk', {}))); if (p.dpzOk) store.set('dpzOk', Object.assign({}, p.dpzOk, store.get('dpzOk', {})));
   if (p.colRate) { const R = store.get('colRate', {}); for (const k in p.colRate) if (!R[k] || (p.colRate[k].t || 0) > (R[k].t || 0)) R[k] = p.colRate[k]; store.set('colRate', R); }
-  if (p.jr) { const j = store.get('jr', { n: 0, h: 3, t: 0 }); if ((p.jr.n || 0) > j.n) store.set('jr', p.jr); }
+  if (p.road || p.jr) { const r = p.road || jrConv(p.jr); if ((r.n || 0) > jrGet().n) store.set('road', r); }
   if (p.coins) { const c = store.get('coins', { t: 0, s: 0 }); store.set('coins', { t: Math.max(c.t || 0, p.coins.t || 0), s: Math.max(c.s || 0, p.coins.s || 0) }); }
   if (p.packs != null && store.get('packs', null) == null) store.set('packs', p.packs); if (p.pouch && p.pouch > store.get('pouch', '')) store.set('pouch', p.pouch); if (p.eq && !Object.keys(store.get('eq', {})).length) store.set('eq', p.eq);
 }

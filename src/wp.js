@@ -144,10 +144,10 @@ for (const b of WP.tab) SHOP.push({ id: 'b-wp-' + b.id, k: 'b', b: 'wp-' + b.id,
 for (const p of WP.por) SHOP.push({ id: 'r-wp-' + p.id, k: 'r', w: p.id, t: p.t, d: p.d, r: p.r, p0: p.p || WPP.r[p.r] });
 const isWp = x => x.k === 's' || !!x.wp || !!x.w;
 const KGOLD = x => x.r === 'Grail' ? ' is-gold' : '';
-/* prêmios da jornada: uma peça por torre vencida, e a do Sage no fim de tudo */
-const ROADH = ['woody', 'spark', 'echo', 'frost', 'nyx'];
+/* prêmios da jornada: uma peça por capítulo vencido */
+const ROADH = ['woody', 'spark', 'echo', 'frost', 'nyx', 'sage'];
 function roadGrant(say) {
-  const n = store.get('jr', { n: 0 }).n || 0, inv = store.get('inv', []), got = []; ROADH.forEach((h, i) => { if (n >= (i + 1) * 8) got.push(h); }); if (n >= 40) got.push('sage');
+  const n = jrGet().n || 0, inv = store.get('inv', []), got = []; ROADH.forEach((h, i) => { if (n >= (i + 1) * 24) got.push(h); });
   const add = SHOP.filter(x => x.road && got.includes(x.road) && !inv.includes(x.id)); if (!add.length) return; for (const x of add) inv.push(x.id); store.set('inv', inv); cloudPrefsPush(); if (say) setTimeout(() => itemReveal(add[0], 'Prêmio da jornada'), 1500);
 }
 setTimeout(() => roadGrant(false), 0);
@@ -327,6 +327,6 @@ function wpPlay(t, q, e) {
   if ((m = q('[data-sellok]'))) { const x = SHOP.find(y => y.id === m.dataset.sellok), inv = store.get('inv', []), i = inv.indexOf(x.id), b = coins(); if (i < 0) { kSheetClose(); return true; } unequip(x); inv.splice(i, 1); store.set('inv', inv); coinAdd(sellFor(x)); coinFly(m); KS.pose = 'happy'; KS.line = pickOf(OTTO.sold); KS.bal = b; setTimeout(() => { kSheetClose(); renderLoja(); kbalTo(b); }, calmo() ? 0 : 620); refreshShell(); return true; }
   if ((m = q('[data-equip]'))) { if (m.hasAttribute('data-closem')) closeSheet(); equip(m.dataset.equip); return true; }
   if (q('[data-pack]')) { openPack('s'); return true; }
-  if (q('[data-coinhow]')) { sheet('<h2>Como ganhar moedas</h2>' + [['bandeira', 'Vencer uma fileira da jornada', '20 moedas'], ['torre', 'Vencer a torre no fim da trilha', '80 moedas, um pacote e a peça de quem mora nela'], ['pergaminho', 'Exercício do dia', '10 moedas; três dias seguidos rendem um pacote'], ['loja', 'Saquinho do Otto', '25 moedas por dia, na loja']].map(x => '<div class="mopt st"><span class="mopt-i">' + ic3(x[0], 38) + '</span><span class="mopt-t"><b>' + x[1] + '</b><span>' + x[2] + '</span></span></div>').join('')); return true; }
+  if (q('[data-coinhow]')) { sheet('<h2>Como ganhar moedas</h2>' + [['bandeira', 'Vencer uma fileira da jornada', '10 moedas'], ['torre', 'Vencer a torre no fim de uma terra', '30 moedas'], ['pacote', 'Vencer a última torre de um capítulo', '100 moedas, um pacote e a peça de quem mora nela'], ['pergaminho', 'Exercício do dia', '10 moedas; três dias seguidos rendem um pacote'], ['loja', 'Saquinho do Otto', '25 moedas por dia, na loja']].map(x => '<div class="mopt st"><span class="mopt-i">' + ic3(x[0], 38) + '</span><span class="mopt-t"><b>' + x[1] + '</b><span>' + x[2] + '</span></span></div>').join('')); return true; }
   return false;
 }

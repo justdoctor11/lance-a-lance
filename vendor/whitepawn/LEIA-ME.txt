@@ -10,5 +10,7 @@ institucional entre o Peão Passado e o WhitePawn.
 Estes arquivos não estão sob licença livre e não podem ser redistribuídos a terceiros: para usá-los em outro
 lugar, peça autorização ao WhitePawn.
 
+A pasta jornada traz as terras, pedras, torres, o peão e a dama do Pawn's Road, do aplicativo do WhitePawn.
+
 As coleções de exercícios (colecoes.json) foram montadas por mono424 no WhitePawn e traduzidas. As posições vêm do
 banco aberto do Lichess (CC0). Os exercícios de Zugzwang e Mate abafado foram escolhidos direto desse banco.
