@@ -1,0 +1,880 @@
+@doiscavalos
+Q A provocação | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 | As brancas atacam f7 com duas peças. Qual é a resposta clássica? | ...d5, fechando a diagonal do bispo; ...h6, atacando o cavalo; ...Qe7, defendendo f7 | 4...h6 perde para 5. Nxf7. Com 4...d5 as pretas entregam um peão e ganham tempo.
+P Não retome com o cavalo | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 | Na5 | As brancas tomaram em d5. Qual é o lance principal? | Ataque o bispo. | Nxd5 = Permite 6. Nxf7 ou 6. d4, com ataque perigoso: o Fígado Frito.; Qxd5 = Perde a dama para o bispo. | O bispo gasta um tempo, e as pretas ganham a iniciativa pelo peão.
+P O garfo de peão | e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 | Nxe4 | As brancas desenvolveram o cavalo. Que truque isso permite? | O próximo lance será ...d5. | Bc5 = Bom e calmo: transpõe para uma Italiana.; d6 = Seguro, mas passivo. | Se 5. Nxe4 d5, as pretas recuperam a peça com um centro ótimo.
+P Mamedyarov no ataque | #23b | Rf4 | So x Mamedyarov, 2018. Que peça ganha tempo contra a dama de b4? | A quarta fileira. | Qxh3 = Pega um peão, mas a torre faz mais.; Rg5 = Mira o rei, sem ganhar tempo. | A torre ataca a dama e entra no ataque ao rei.
+I Variante Fritz | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4 {Em vez de atacar o bispo, pula para o centro.} c3 b5 {O peão ataca o bispo e a posição fica selvagem.} Bf1 Nxd5 Ne4 Qh4 {Muitas peças no ataque, um peão a menos.}
+I Contra-ataque Traxler | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 {Ignora a ameaça em f7.} Nxf7 Bxf2+ {O rei branco também sai do lugar.} Kf1 Qe7 Nxh8 d5 {Uma torre a menos por ataque. Contra 5. Bxf7+ as pretas ficam pior: é uma aposta.}
+M As brancas permitem o garfo de peão e depois enfraquecem o próprio roque. Mamedyarov não perdoa.
+4b* O garfo de peão.
+5b*
+7b* Desenvolve e prepara o roque.
+8b*
+9b* Cravada incômoda.
+11w O erro: abre a ala do rei.
+12b Abre a coluna f.
+13b*
+14b* A torre entra.
+16b* Centraliza a dama e ataca o bispo de c5.
+17b*
+19b* As duas torres na coluna f.
+22b* A dama chega.
+23b*
+24b* O cavalo entra no ataque.
+25b*
+27b* Ataca a dama e h3.
+29b* Xeque que ganha tudo.
+30b* Vitória das pretas.
+@morphy
+P Pergunte ao bispo | e4 e5 Nf3 Nc6 Bb5 | a6 | Qual é a resposta mais popular à Espanhola? | O peão de e5 está mesmo em perigo? | Nf6 = A Berlinense: excelente e mais sólida.; d6 = Sólida, mas passiva. | Se 4. Bxc6 dxc6 5. Nxe5, ...Qd4 recupera o peão.
+Q Marshall | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 | O que as pretas recebem pelo peão no ataque Marshall? | Ataque duradouro contra o rei branco; Um peão em troca de dois; A troca de damas | As brancas ainda não desenvolveram a ala da dama. Com ...Bd6 e ...Qh4 o ataque chega antes.
+P Escape da cravada | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 | b5 | Agora as brancas ameaçam mesmo ganhar e5. O que fazer? | Expulse o bispo. | O-O = Perde um peão depois de 6. Bxc6 dxc6 7. Nxe5.; d6 = Defende, mas aceita uma posição mais apertada. | Com a torre em e1, e4 está protegido e a ameaça é real. Por isso ...b5 vem agora.
+P Ding na coluna g | #34b | Rg2 | Carlsen x Ding, 2019. A torre branca ofereceu a troca na coluna g. | Não troque: ocupe. | Qxg1+ = Dá a dama por uma torre, sem mate.; Qh5 = Pressiona h4, mas dá tempo. | A torre em g2, apoiada pelos peões e pelo bispo, fecha o rei no canto.
+I Gambito Schliemann | e4 e5 Nf3 Nc6 Bb5 f5 {Um Gambito do Rei com cores trocadas.} Nc3 fxe4 Nxe4 d5 {Centro em troca de um peão.} Nxe5 dxe4 Nxc6 Qg5 {A dama ataca g2 e b5.}
+I Variante Arkhangelsk | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 {O bispo mira e4 pela grande diagonal.} Re1 Bc5 c3 d6 d4 Bb6 {O centro branco está sob pressão de quatro peças.}
+M Carlsen entrega uma peça para atacar. Ding responde na coluna g e o rei branco fica encurralado.
+3b*
+6b* Retoma abrindo a diagonal do bispo.
+10b* Prepara o cavalo em c5 e e6.
+12b* O cavalo domina f4 e d4.
+14b*
+16b* Trava o centro branco.
+17b*
+18b*
+20b O rei sai andando para a ala da dama.
+22b* Aceita o peão.
+23b Ganha uma torre pelo cavalo.
+26b* Rei em segurança.
+27b* Abre a posição do rei branco.
+28b* Todas as peças na coluna g.
+29b*
+30w O erro decisivo.
+30b Entra com sacrifício.
+31b*
+32b Defende e aponta para g2.
+33b*
+34b* Fecha o rei.
+35b* Vitória das pretas.
+@petrov
+P A ordem importa | e4 e5 Nf3 Nf6 Nxe5 | d6 | As brancas tomaram em e5. Qual lance evita o desastre? | Expulse o cavalo antes de tomar. | Nxe4 = Cedo demais: 4. Qe2 ataca o cavalo, e se ele sair há xeque descoberto com ganho da dama.; Nc6 = O Gambito Stafford: truques, mas um peão a menos. | Primeiro expulse o cavalo; só depois tome em e4.
+Q Simetria com veneno | e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 | O que as brancas jogam agora? | Nc6+ e ganham a dama; Nxf7 e mate; Nd3 e trocam damas | O xeque descoberto pela coluna e: o cavalo sai de e5 para c6 e ataca a dama de d8.
+P O sacrifício Cochrane | e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 | Kxf7 | As brancas sacrificaram em f7. O que fazer? | Conte: a dama e a torre estão atacadas. | Qe7 = Deixa a torre de h8.; Nxe4 = Ignora o ataque à dama. | O rei toma. As brancas têm dois peões pela peça; com ...c5 ou ...g6 as pretas consolidam.
+P Yu Yangyi volta ao jogo | #22b | Nf4 | Carlsen x Yu Yangyi, 2019. A dama branca bloqueia a coluna. Qual salto ataca mais? | Que casas protegem o rei branco? | Bxh2+ = Pega um peão e devolve a iniciativa.; Rg5 = Ataca a dama, mas ela troca de lugar com calma. | O cavalo em f4 mira g2, com a torre em g8 e a dama em c6 na mesma casa.
+I Gambito Stafford | e4 e5 Nf3 Nf6 Nxe5 Nc6 {Entrega um peão por diagonais.} Nxc6 dxc6 d3 Bc5 {Ameaça ...Ng4. Um erro das brancas perde na hora; com defesa correta, elas ficam muito melhores.}
+I Roques opostos | e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Nc6 {Desenvolvimento ativo em vez do roque imediato.} Be3 Be7 Qd2 Be6 O-O-O Qd7 {As pretas também rocam grande e a posição fica equilibrada.}
+M Carlsen tenta o sacrifício Cochrane numa partida relâmpago. Yu Yangyi aceita, devolve nada e vence.
+2b*
+3b*
+4b* Aceita a peça.
+5b* Ataca o centro na hora.
+6b*
+7b* O rei volta e o ataque branco perde força.
+8b* Desenvolve com ataque à dama.
+11b* Oferece a troca do bispo perigoso.
+12b*
+14b* Retoma e abre a coluna g.
+15b* O rei fica seguro no centro.
+16b* Avança contra a dama.
+17b* Bispo ativo.
+18b*
+19b O bispo bloqueia e ataca.
+21b* A torre na coluna g.
+22b*
+23b*
+24b* Rompe a defesa.
+25b* Vitória das pretas.
+@philidor
+Q Sólida, mas apertada | e4 e5 Nf3 d6 | Qual bispo sofre com ...d6? | O de f8, que fica atrás do peão; O de c8, que perde a diagonal; Nenhum | É o preço da solidez. Por isso ele costuma ir para e7 ou, depois de ...g6, para g7.
+P Contra d4 | e4 e5 Nf3 d6 d4 | Nf6 | Qual lance mantém o centro e ataca e4? | Desenvolva com ameaça. | Bg4 = Perde um peão ou o bispo: é a partida da Ópera, de Morphy.; f6 = Enfraquece o rei. | Se 4. dxe5 Nxe4, as pretas recuperam o peão.
+P A cravada falsa | e4 e5 Nf3 d6 Bc4 | Be7 | Qual desenvolvimento evita o mate de Légal e os ataques em f7? | Discreto e seguro. | Bg4 = Perigoso: depois de Nc3 e Nxe5 aparecem golpes em f7.; h6 = Gasta um tempo sem necessidade. | O roque vem logo a seguir. A Philidor pede paciência.
+P Xeque que decide | #27b | Bc3+ | Aronian x Mamedyarov, 2021. O rei branco está em d2. | Uma peça bloqueia a fuga e abre a dama. | Ba3 = Ataca longe do rei.; Nf6 = Defende, mas o ataque já ganhou. | O bispo dá xeque e a dama fica atrás dele. O rei não tem casa boa.
+I Contragambito Philidor | e4 e5 Nf3 d6 d4 f5 {Ataca o centro pelos dois lados. Philidor já defendia a ideia no século XVIII.} Nc3 {A resposta mais forte. Use só como surpresa.} exd4 Qxd4 fxe4
+I Cavalo em e4 e dama em d7 | e4 e5 Nf3 d6 d4 Nf6 dxe5 Nxe4 Qd5 {As brancas caçam o cavalo.} Nc5 Bg5 Qd7 {Parece feio, mas funciona: a dama sai da mira do bispo e o cavalo segura e6 e e4.} exd6 Bxd6 {Desenvolvimento e roque a caminho.}
+M Aronian ataca com tudo na coluna g. Mamedyarov se defende e contra-ataca pela ala da dama.
+2b*
+5b* Desenvolvimento simples.
+7b*
+8b* Ganha um tempo contra a dama.
+9b* Pressiona e4.
+11b* Prepara ...b5.
+12b* Contra-ataque.
+14b* Troca o cavalo forte.
+15b* Ataca a torre e a2.
+18b* Bispo no lugar certo.
+19b Oferece trocas para aliviar.
+21b*
+22b* O rei está protegido e a dama ataca a2.
+23b*
+24w O erro: 24. Rxf6 mantinha chances.
+24b A dama entra.
+25b O rei branco não tem abrigo.
+27b* Vitória das pretas.
+@najdorf
+Q O pequeno lance | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 | Para que serve 5...a6? | Impede peças em b5 e prepara ...e5 ou ...b5; Prepara ...a5; Protege a torre | Com b5 controlada, ...e5 não permite o xeque em b5. É um lance de espera cheio de ideias.
+P Ganhe espaço | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 | e5 | Contra 6. Be2, qual é o lance de Najdorf? | Expulse o cavalo. | e6 = Leva à Scheveningen: também boa.; g6 = Vira um Dragão com ...a6. | As pretas aceitam um buraco em d5 em troca de espaço e jogo ativo.
+P Contra 6. Bg5 | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 | e6 | As brancas querem trocar em f6 e dobrar os peões. Como evitar? | Libere a dama para retomar. | e5 = Agora a troca em f6 deixa d5 nas mãos das brancas.; g6 = Permite a troca em f6 com peões dobrados. | A dama pode retomar em f6, e o centro fica flexível.
+P A segunda fileira | #37b | Rd2 | Ding x Nepomniachtchi, 2019. As brancas gastaram um lance com h3. Ative a peça que falta. | A torre entra no campo adversário. | b6 = Defende um peão e entrega a iniciativa.; b5 = Avança, mas as torres esperam. | Dama em f6 e torre em d2 miram b2 e g2. Quem estava se defendendo passa a atacar.
+I O peão envenenado | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6 {Ataca b2 e o cavalo.} Qd2 Qxb2 {A dama toma e aceita ser caçada.} Rb1 Qa3 {Fischer jogava assim. Exige estudo dos dois lados.}
+I O cavalo em g4 | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 Ng4 {Persegue o bispo.} Bg5 h6 Bh4 g5 Bg3 Bg7 {O bispo de g7 ganha a grande diagonal. A ala do rei fica aberta, mas ativa.}
+M Uma Najdorf tensa, com chances para os dois lados. As brancas sacrificam demais no fim.
+5b*
+6b* O lance de Najdorf.
+8b* Luta por d5.
+10b*
+11b* Troca o cavalo que incomoda.
+12b Prepara ...f5.
+14b* O avanço temático.
+15b* Oferece a troca do bispo ruim.
+17b*
+27b* Reorganiza a defesa.
+29b*
+32b* As pretas seguraram.
+34b* Elimina o peão passado.
+35b*
+37b* A torre invade a segunda fileira.
+38b* Dama e torre contra g2.
+39w O erro: o sacrifício não funciona.
+39b*
+40b
+41b*
+43b Recupera a coordenação.
+44b* Vitória das pretas.
+@dragao
+Q A diagonal | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 | Quais são as duas armas das pretas? | O bispo de g7 e a coluna c; O cavalo de g8 e a coluna h; O roque grande e a coluna d | Bispo e torre se encontram em c3. Muitos sacrifícios do Dragão acontecem nessa casa.
+P Não permita a armadilha | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 | Bg7 | Continue o desenvolvimento sem cair no golpe conhecido. | Uma jogada parece ativa, mas perde. | Ng4 = Perde material: 7. Bb5+ é forte.; e5 = Enfraquece d5 e bloqueia o seu bispo. | Contra o bispo em e3, ...Ng4 cai em Bb5+. Desenvolva primeiro.
+P O golpe no centro | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O | d5 | As brancas rocaram grande sem Bc4. Aproveite. | O lance que o bispo em c4 impediria. | Nxd4 = Jogável, mas menos ativo.; a5 = Lento demais. | O peão abre o centro contra o rei em c1. É o motivo de muitos preferirem 9. Bc4.
+P Carlsen descobre o caminho | #22b | Bxg2 | Svidler x Carlsen, 2010, às cegas. A dama branca foi para e1. O que ficou fraco? | O rei em g1. | Nf3+ = Cedo: o peão de g toma o cavalo.; Nf4 = Forte, mas o bispo primeiro. | Se 23. Kxg2, vem 23...Nf3 com ataque à dama e às casas do rei.
+I Dragão chinês | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rb8 {Em vez da coluna c, prepara ...b5.} Bb3 Na5 {O peão de b vai abrir a coluna contra o rei.}
+I Dragadorf | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 a6 {Mistura Dragão e Najdorf: adia o roque.} f3 b5 Qd2 Nbd7 {Sem rei em g8, o ataque branco com h4 não tem alvo.}
+M Jogada sem ver o tabuleiro. O bispo de g7 e o cavalo de h5 desmontam o rei de Svidler.
+5b*
+6b*
+7b*
+9b* Prepara ...b5.
+10b*
+11b* Bispo na grande diagonal.
+12b*
+13b* Ataca e5.
+14b* Aceita a estrutura feia pela atividade.
+15b*
+16b O cavalo entra no centro.
+17b*
+18b*
+19b*
+20b* Troca de papéis: agora as pretas atacam.
+21b* Ataca a dama e mira f4.
+22b*
+23b* Garfo de ideias: dama e rei.
+24b Tira o rei da toca.
+25b Todas as peças no ataque. Vitória das pretas.
+@scheveningen
+Q O pequeno centro | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 | O que os peões em d6 e e6 fazem? | Controlam d5, e5, c5 e f5 sem se expor; Atacam e4; Preparam ...c4 | É uma mola: as pretas esperam e escolhem entre ...d5, ...e5 e ...b5.
+P Pressione e4 | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 Be7 O-O O-O f4 Nc6 Be3 | a6 | Qual lance útil prepara a ala da dama? | Controle b5. | d5 = Cedo: 10. e5 ganha espaço.; b5 = Perde um peão para o cavalo ou para o bispo. | Com ...a6 e ...Qc7 as pretas ficam prontas para ...b5 ou ...e5.
+P Contra o Keres | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 | h6 | As brancas querem g5. Como frear? | Um peão na frente do outro. | e5 = Deixa f5 para o cavalo branco.; Nc6 = Jogável, mas g5 vem com força. | O avanço g5 agora exige preparo, e as pretas ganham tempo para atacar o centro.
+P Carlsen dá xeque | #24b | Qg5+ | Nakamura x Carlsen, 2020. Qual entrada da dama ganha tempo e protege? | O rei em g1 está sozinho. | Nf3+ = A torre toma o cavalo.; Rxc4 = Troca torre por peça sem necessidade. | A dama entra com xeque e o cavalo de h4 vira atacante.
+I Contra o ataque Perenyi | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be3 a6 g4 e5 {Convida o cavalo para f5.} Nf5 g6 g5 gxf5 exf5 d5 {As pretas têm uma peça a mais; as brancas, ataque. Teoria afiada.}
+I Dama em b6 contra Bc4 | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bc4 Qb6 {Expulsa o cavalo do centro antes de jogar ...e6.} Nb3 e6 O-O Be7 {O ataque branco perde o ritmo.}
+M Nakamura avança os peões do rei. Carlsen responde no centro e na coluna h, e o rei branco fica sem abrigo.
+2b*
+5b*
+8b*
+9b*
+10b* Prepara o bispo em b7.
+11b*
+12b O cavalo busca c5 e e5.
+13b* Mira c4.
+14b*
+15b* O golpe no centro.
+16b*
+17b*
+18b* O cavalo ocupa e5.
+19b*
+20w O erro: 20. Rg4 defendia h4.
+21b*
+22b* Ganha tempo.
+23b Elimina o último bispo escuro.
+24b*
+25b
+26b*
+31b* Traz a torre com xeque.
+32b* A torre fecha o rei. Vitória das pretas.
+@sveshnikov
+Q O buraco | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 | As pretas entregam a casa d5. O que recebem? | Atividade, espaço e expulsam o cavalo de d4; Um peão a mais; O par de torres | É uma troca de estática por dinâmica. As peças pretas ficam ativas em todas as linhas.
+P Impeça Nd6 | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 | d6 | O cavalo ameaça entrar em d6. Responda. | O lance mais natural. | a6 = Permite 7. Nd6+ e as pretas perdem o bispo de casas escuras.; Bc5 = Permite 7. Nd6+ com o rei no centro. | Só depois de ...d6 vem ...a6 para expulsar o cavalo.
+P Expulse de novo | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 | b5 | O cavalo está em a3, fora de jogo. Continue. | Ameace um garfo de peão. | Be7 = Jogável, mas dá tempo para Nc4.; Be6 = Permite Nc4 com pressão em d6. | O peão impede Nc4 e ameaça ...b4, atacando os dois cavalos.
+P Carlsen no desempate | #25b | e4 | Caruana x Carlsen, desempate do Mundial de 2018. Como atacar o cavalo e abrir a casa e5? | Avance. | Rab8 = Lento: o peão de c6 é perigoso.; Qe6 = Defende sem criar jogo. | O peão ganha espaço e prepara ...Ne5, com entrada em d3 e f3.
+I Novosibirsk | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Bxf6 gxf6 Nd5 Bg7 {Bispo primeiro, ...f5 depois.} Bd3 Ne7 {Pergunta logo ao cavalo de d5.} Nxe7 Qxe7
+I O peão em h5 | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Nd5 Nxd5 exd5 Ne7 c4 Ng6 Qa4 Bd7 Qb4 Qb8 h4 h5 {Impede h5 e segura o cavalo em g6. Carlsen usou esta ideia para defender o título em 2018.}
+M O último passo de Carlsen na defesa do título de 2018. Caruana tem um peão passado; Carlsen tem o centro e o rei adversário.
+5b*
+6b*
+7b* Troca o cavalo que entrou em d5.
+8b* O cavalo vai para g6.
+9b*
+10b*
+11b* Defende tudo com um lance estranho.
+12b*
+14b* Ganha espaço.
+15b*
+16b*
+18b* Oferece trocas para enfraquecer casas claras.
+19b*
+20b* A dama se ativa.
+21b* Rei seguro na hora certa.
+24w O erro: Nd5 era a chance.
+24b* Bloqueia o peão passado.
+25b*
+26b* Elimina o peão.
+27b* O cavalo entra em d3 ou f3.
+28b* Vitória das pretas.
+@taimanov
+Q Flexível | e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 | Qual é a vantagem de adiar ...d6? | O bispo de f8 ainda pode ir para b4 ou c5; O peão de d nunca será atacado; O cavalo de g8 pode ir para h6 | Muitas linhas boas das pretas usam ...Bb4 contra o cavalo de c3.
+P A dama ativa | e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 | Qc7 | Qual é a casa ideal da dama na Taimanov? | Ela controla e5 e a coluna c. | Nf6 = Também bom: os Quatro Cavalos da Siciliana.; Bb4 = Cedo: 6. Nb5 incomoda. | Em c7 a dama controla e5, impede Bf4 e pressiona c3.
+P Kan: ganhe espaço | e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Nc3 | b5 | Na Kan, qual avanço aproveita 4...a6? | A ala da dama. | d5 = Abre o centro com o rei em e8.; Nf6 = Permite e5 com ganho de tempo. | O bispo vai para b7 e mira e4.
+P Carlsen encerra | #30b | Bxa2+ | Nepomniachtchi x Carlsen, 2022. O rei branco está em b1. | Xeque que abre a dama. | Qxa2+ = A captura certa é com a outra peça.; Rxd2 = Ganha material, mas há algo melhor. | O bispo toma com xeque e a torre de g2 fica livre para tomar em d2.
+I Cavalos e centro | e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Nf6 Nxc6 bxc6 e5 Nd5 Ne4 {As brancas querem d6.} Qc7 f4 Qb6 {A dama impede o roque branco e pressiona b2.} c4 Bb4+
+I Dama em b6 na Kan | e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Nc3 b5 Bd3 Qb6 {Pergunta ao cavalo de d4.} Nf3 Bb7 {O cavalo recuou e o bispo já trabalha.} O-O Nc6
+M Nepomniachtchi avança na ala do rei, Carlsen abre a diagonal b7-h1 e o ataque troca de lado.
+4b*
+5b* A casa ideal da dama.
+7b* Simplifica e ganha tempo.
+8b*
+9b* A grande diagonal.
+11b* Torre na coluna do rei.
+12b*
+14b* Expulsa o cavalo.
+15b* Abre o centro.
+16b*
+17b*
+18b*
+19b* Abre a diagonal com ganho.
+21b O bispo no centro segura tudo.
+22b* Elimina o cavalo.
+23b* A torre entra na coluna g.
+24b* Invade a segunda fileira.
+26b* A segunda torre também.
+27b Força a abertura.
+28b
+29b A dama mira a2.
+30b* Vitória das pretas.
+@francesa
+P Ataque a base | e4 e6 d4 d5 e5 | c5 | As brancas fecharam o centro. Qual é a resposta temática? | A cadeia tem uma base em d4. | f6 = Ataca a ponta cedo demais: 4. Bd3 com Qh5+ incomoda.; b6 = Prepara ...Ba6, mais lento. | Toda a Francesa gira em torno deste avanço.
+Q O bispo problemático | e4 e6 d4 d5 e5 c5 c3 Qb6 Nf3 Bd7 | Por que as pretas jogam ...Bd7 tão cedo? | Para trocar o bispo ruim com ...Bb5; Para defender c6; Para rocar grande já | Sem este bispo, a estrutura preta fica excelente. É uma ideia simples que resolve o maior defeito da abertura.
+P Winawer | e4 e6 d4 d5 Nc3 | Bb4 | Qual lance crava o defensor de e4? | Bispo ativo. | Nf6 = A clássica: igualmente boa.; dxe4 = A Rubinstein: sólida e mais passiva. | A cravada ameaça e4 e costuma levar a jogo desequilibrado.
+P Ivanchuk abre tudo | #13b | d4 | Carlsen x Ivanchuk, 2011. O rei branco ainda está em e1. | Um peão ataca o cavalo cravado. | Nxe5 = Bom, mas deixa o cavalo de c3 escapar.; Bxc3 = Troca o atacante. | O peão avança sobre a peça cravada e abre a coluna d.
+I Winawer com ...Qc7 | e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 {Deixa g7 e h7 de propósito.} Qxg7 Rg8 Qxh7 cxd4 {As brancas têm peões passados; as pretas, o centro e as colunas abertas.}
+I Trocar o bispo ruim | e4 e6 d4 d5 e5 c5 c3 Qb6 Nf3 Bd7 Be2 Bb5 {A missão da abertura cumprida em seis lances.} O-O Bxe2 Qxe2 {Sem o bispo preso, a Francesa fica confortável.}
+M Carlsen toma dois peões na ala do rei. Ivanchuk responde no centro e termina com mate em g2.
+1b*
+3b* A Winawer.
+4b*
+5b Deixa os peões por tempo.
+6b*
+7b Crava e ataca, em vez de tomar logo em d4.
+8b*
+9b*
+10b* Prepara o roque grande.
+11b* O rei das pretas está seguro; o branco, não.
+12b*
+13b*
+14b*
+15b* O cavalo domina d4 e e3.
+16b* Tira o rei da coluna c.
+18b*
+21b*
+24b O cavalo tira o roque.
+26w O erro: Rxg8 era necessário.
+26b*
+27b* Ameaça mate em g2.
+28b* Mate.
+@carokann
+Q A vantagem sobre a Francesa | e4 c6 d4 d5 | O que ...c6 permite que ...e6 não permite? | O bispo de c8 sair antes de fechar a cadeia; O roque mais rápido; Atacar b2 | É a promessa da Caro-Kann: a solidez da Francesa sem o bispo ruim.
+P Bispo para fora | e4 c6 d4 d5 e5 | Bf5 | As brancas fecharam o centro. Primeiro o quê? | Antes de ...e6. | e6 = Prende o bispo: vira uma Francesa com um tempo a menos.; g6 = Enfraquece as casas escuras. | Bispo fora, depois ...e6 e ...c5.
+P Defenda o bispo | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 | h6 | As brancas ameaçam prender o bispo com h5. Qual é a resposta? | Abra uma casa. | h5 = Possível, mas enfraquece g5.; e6 = Perde o bispo depois de h5. | O bispo recua para h7 e continua na boa diagonal.
+P So salta | #15b | Nd3 | Carlsen x So, 2017. As brancas tomaram em d6. Em vez de retomar, há algo melhor. | Garfo. | Qxd6 = Recupera a peça, mas o salto ganha mais.; Kc7 = Não resolve o ataque. | O cavalo ataca a torre de e1 e o bispo de f4 ao mesmo tempo.
+I Tartakower com ...h5 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6 c3 Bd6 Bd3 O-O Qc2 Re8+ Ne2 h5 {Ideia moderna: o peão ameaça ir a h3.} O-O h4 {Estrutura sólida e jogo ativo na ala do rei.}
+I Ataque imediato em d4 | e4 c6 d4 d5 e5 c5 {Adia o bispo e ataca o centro.} dxc5 e6 {As brancas têm um peão a mais que não conseguem segurar.} Be3 Nd7 Nf3 Bxc5
+M Uma partida relâmpago com sacrifícios de Carlsen. So aceita tudo e conta melhor.
+2b*
+3b*
+4b* Desenvolve e ataca d4.
+5b* Impede Bf4 com conforto.
+7b* Abre o centro.
+8b*
+9b O rei fica no centro, mas as pretas têm peças ativas.
+10b*
+11b*
+12b* Expulsa o bispo.
+13b* Aceita a peça.
+15b*
+16b* Ganha a torre.
+18w O erro: 18. Bh4+ dava vantagem.
+18b*
+19b*
+20b*
+21b Defende as entradas.
+22b* Vitória das pretas.
+@pirc
+Q Deixe vir | e4 d6 d4 Nf6 Nc3 g6 | Qual é a estratégia da Pirc? | Permitir o centro branco e depois atacá-lo com ...c5 ou ...e5; Trocar damas cedo; Ocupar o centro com quatro peões | O bispo de g7 é a peça-chave. Sem a quebra no centro, porém, as pretas ficam espremidas.
+P Ataque e4 | e4 d6 d4 | Nf6 | Qual lance obriga as brancas a se decidirem? | Desenvolva com ameaça. | g6 = A Moderna: também jogável, mais flexível.; e5 = Leva a uma Philidor ou à troca de damas. | As brancas quase sempre respondem Nc3, bloqueando o peão de c.
+P Contra o ataque austríaco | e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 | c5 | As brancas têm três peões no centro. Contra-ataque. | Atinja d4. | Bg4 = Jogável, mas menos direto.; h6 = Perde um tempo num momento crítico. | Se 6. dxc5 Qa5, as pretas recuperam o peão com jogo ativo.
+P Mamedyarov decide | #42b | h4 | Caruana x Mamedyarov, 2018. O final está ganho. Qual peão corre? | O mais distante do rei branco. | Ne3 = Bom, mas o peão ganha tempo.; Kg6 = Traz o rei, mas o peão ganha tempo. | O rei branco está em a4. Ninguém para o peão de h.
+I Defesa tcheca | e4 d6 d4 Nf6 Nc3 c6 {Uma estrutura mais compacta.} f4 Qa5 {Ameaça ...Nxe4 e provoca Bd3.} Bd3 e5 {O golpe no centro com a dama ativa.}
+I Peão por atividade | e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 c5 dxc5 Qa5 {Não retoma na hora: ataca e4.} Bd3 Qxc5 Qe2 {Vira quase uma Siciliana Dragão.} O-O Be3 Qa5
+M Caruana prepara o ataque na ala do rei, mas a ala da dama abre primeiro. No final, o peão de h decide.
+2b*
+3b*
+4b Provoca o bispo.
+6b*
+9b* O contra-ataque.
+12b* Expulsa o cavalo.
+13b* Abre a diagonal do bispo de g7.
+14b* Dama na coluna do rei branco.
+15b*
+16b* Torre na coluna b.
+17b
+19b O cavalo mira c4.
+20b*
+21b*
+23b*
+35w O erro: Nd5 mantinha a vantagem.
+35b*
+36b* Apoia o peão passado.
+37b* Ganha dois peões.
+38b*
+40b* Peça por peça, final ganho.
+41b*
+42b*
+43b* A corrida.
+44b* Vitória das pretas.
+@alekhine
+Q Convide | e4 Nf6 | O que as pretas querem com 1...Nf6? | Atrair os peões brancos para depois atacá-los; Trocar cavalos; Dar xeque em b4 | Cada avanço ganha espaço, mas deixa um peão a mais para defender.
+P Ataque o centro | e4 Nf6 e5 Nd5 d4 | d6 | As brancas avançaram. Qual é o primeiro golpe? | Ataque a ponta. | e6 = Vira algo parecido com uma Francesa.; Nb6 = Ainda não foi atacado. | O peão de e5 precisa de apoio, e as pretas abrem o bispo de c8.
+P Quatro peões | e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 | dxe5 | Contra os quatro peões, como começar? | Abra antes de atacar. | g6 = Jogável, porém mais lento.; Nc6 = Permite que as brancas consolidem com Be3. | Depois de 6. fxe5 Nc6, a base d4 vira alvo.
+P Xiong salta | #10b | Ndb4 | Nepomniachtchi x Xiong, 2020. A dama branca tomou em b7. Castigue. | Os cavalos querem c2. | Nd4 = Tentador, mas a dama escapa por cima.; Rb8 = A dama toma em c6 com xeque. | O cavalo ameaça ...Nxc2+ e a dama branca fica sem volta.
+I O sacrifício em f7 | e4 Nf6 e5 Nd5 d4 d6 Nf3 dxe5 Nxe5 Nd7 {Convida o sacrifício.} Nxf7 Kxf7 Qh5+ Ke6 {O rei anda para o centro com uma peça a mais. As brancas têm pelo menos empate; só para corajosos.}
+I Contra a caçada | e4 Nf6 e5 Nd5 c4 Nb6 c5 Nd5 Bc4 e6 Nc3 d6 {O centro branco esticou demais.} Nxd5 exd5 Bxd5 c6 {As pretas recuperam tudo com desenvolvimento.}
+M Um castigo em 21 lances. A dama branca come em b7 e não volta mais.
+1b*
+2b*
+3b* Ataca a ponta.
+4b*
+5b Prepara o fianqueto.
+7b*
+8b* Troca o cavalo forte.
+9b* Oferece b7.
+10w O erro fatal.
+10b*
+11b* Xeque e torre.
+12b Rei em segurança antes de recolher.
+14b*
+17b*
+18b*
+19b*
+20b* Dama no centro.
+21b* Vitória das pretas.
+@nimzowitsch
+Q Três irmãs | e4 b6 d4 Bb7 | Qual é a ideia comum da Owen e da St. George? | Pressionar e4 com o bispo de b7; Rocar pequeno em quatro lances; Atacar h2 | As pretas cedem o centro e o atacam de longe. As brancas ficam um pouco melhores com jogo correto.
+P Nimzowitsch: reaja | e4 Nc6 d4 | d5 | Qual é o golpe imediato no centro? | Como na Escandinava. | Nf6 = Permite d5 e e5 com ganho de tempo.; g6 = Lento: as brancas dominam o centro. | Com o cavalo em c6, as pretas pressionam d4 logo depois da troca.
+P Não abra a diagonal | e4 b6 d4 Bb7 Bd3 | e6 | Qual lance apoia o plano sem cair na armadilha? | Um dos avanços do peão de f perde. | f5 = Perde: depois de exf5 e Qh5+ há mate por perto.; g6 = Jogável, mas enfraquece as casas escuras. | Depois vêm ...c5 e ...Nf6 para atacar o centro.
+P Carlsen aproveita | #14b | Nc2 | Miroshnichenko x Carlsen, 2018. A dama branca foi para a5. Qual salto ataca? | Dama por dama, e uma torre junto. | Qxa5 = Troca e deixa o material igual.; Nxe4 = Toma um peão e solta a dama. | O cavalo ataca as duas torres, e a troca de damas não resolve o problema.
+I Centro na hora | e4 Nc6 d4 e5 {Escocesa em outra ordem, sem o cavalo em f3.} dxe5 Nxe5 Nf3 {As pretas trocam e se desenvolvem.} Nxf3+ Qxf3 Qf6
+I Bispo em b4 na Owen | e4 b6 d4 Bb7 Nc3 e6 Nf3 Bb4 {Crava o defensor de e4.} Bd3 Nf6 Qe2 d5 {O centro branco precisa se decidir.} exd5 Nxd5
+M Carlsen joga a St. George e vence em 19 lances. A dama branca se perde na ala da dama.
+1b*
+2b*
+3b* O bispo mira e4.
+5b* Ataca o centro.
+6b*
+7b*
+8b*
+9b*
+10b* O cavalo mira d3 e c2.
+11b*
+12b*
+13b* Defende e prepara a armadilha.
+14w O erro: Qd1 era necessário.
+14b*
+15b Troca damas com ganho de material.
+16b*
+17b*
+18b*
+19b* Bispo ativo, material a mais. Vitória das pretas.
+@contragambitos
+Q Risco assumido | e4 e5 Nf3 f5 | Qual é a fraqueza que o Letão cria? | A diagonal e8-h5; A coluna a; A casa b6 | O xeque em h5 aparece em muitas linhas. É uma arma de surpresa, não de confiança.
+P Elefante | e4 e5 Nf3 | d5 | Qual lance inicia o Contragambito Elefante? | Ataque e4 na hora. | f5 = Esse é o Letão.; Qe7 = Defende, mas trava o bispo. | As pretas dão um peão por linhas abertas. O motor prefere as brancas, então use em partidas rápidas.
+P Letão: a dama certa | e4 e5 Nf3 f5 Nxe5 | Qf6 | O cavalo tomou em e5. Qual é a resposta principal? | Ataque o cavalo e guarde h5 de um xeque pior. | fxe4 = Perde para 4. Qh5+.; d6 = Também permite 4. Qh5+. | A dama ataca o cavalo e prepara ...d6 e ...fxe4.
+P Sokolov cobra | #20b | Bxc2+ | Apicella x Sokolov, 1992. O rei branco está em b1. | Um bispo com xeque. | Qh5 = Ataca longe do rei.; Bf6 = Bom plano, mas primeiro o xeque. | O bispo toma com xeque e ataca a torre de d1 em seguida.
+I Elefante com ...e4 | e4 e5 Nf3 d5 exd5 e4 {Expulsa o cavalo em vez de retomar.} Qe2 Nf6 d3 Be7 {As pretas entregam peões por desenvolvimento. As brancas ficam claramente melhor se souberem.}
+I Letão contra Bc4 | e4 e5 Nf3 f5 Bc4 fxe4 Nxe5 d5 {A linha mais selvagem.} Qh5+ g6 Nxg6 hxg6 {A torre de h8 está pendurada e as pretas contam com o centro.} Qxh8 Kf7
+M O Letão num torneio de equipes, com um grande mestre de pretas. As brancas estavam melhor, mas o rei em b1 virou alvo.
+2b*
+3b*
+4b*
+5b* Recupera o peão.
+6b* A dama segura e4.
+7b*
+8b*
+9b* Rei seguro.
+12b* Avança contra o roque grande.
+13b
+15b* O cavalo entra em c5.
+16b Sacrifica a torre pela iniciativa.
+17b* Ataca a dama.
+18w O erro: devolve a vantagem.
+18b*
+19b* Bispo com tempo.
+20b*
+21b* Diagonal contra c3.
+22b*
+23b* Torre na coluna aberta.
+25b
+26b* A dama colhe peões.
+28b*
+29b*
+31b* Oferece a troca de damas com vantagem.
+33b*
+34b*
+35b* Vitória das pretas.
+@gdr
+Q O bispo de c8 | d4 d5 c4 e6 | Qual é o problema que as pretas aceitam? | O bispo de c8 atrás do peão de e6; O peão de h7; A casa g6 | Os planos clássicos resolvem isso com ...b6, com ...dxc4 seguido de ...e5 ou com trocas.
+P Desafogue | d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 | Ne4 | Defesa Lasker: qual lance troca peças para respirar? | O cavalo no centro. | dxc4 = Entrega o centro antes da hora.; g5 = Enfraquece o rei sem motivo. | Cada troca alivia quem tem menos espaço.
+P Armadilha do elefante | d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 | Nxd5 | As brancas acham que o cavalo está cravado. Está? | O que acontece depois de Bxd8? | h6 = Perde a chance e fica com um peão a menos.; Be7 = Defende, mas deixa o peão. | Se 7. Bxd8, o xeque em b4 recupera a dama e sobra uma peça.
+P Kramnik na ala do rei | #21b | Rd8 | Mamedyarov x Kramnik, 2018. A coluna d está aberta. | Ocupe com ganho de tempo. | Qxa2 = Toma um peão e tira a dama do ataque.; b6 = Defende sem ambição. | A torre ataca a dama e entra em d2 no próximo lance.
+I Variante de Viena | d4 d5 c4 e6 Nf3 Nf6 Nc3 dxc4 e4 Bb4 {Ataca e4 em vez de segurar c4.} Bg5 c5 {O centro branco recebe golpes dos dois lados.} Bxc4 cxd4 Nxd4 Bxc3+
+I O cavalo caça o bispo | d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 Nbd7 c5 Nh5 {Pergunta ao bispo de f4.} Bd3 Nxf4 exf4 {As pretas ganham o par de bispos; as brancas, espaço.}
+M Uma luta equilibrada. O final parece empate, até um rei branco andar para a casa errada.
+2b*
+3b*
+4b*
+7b* Ataca o centro.
+8b* Recupera com calma.
+9b*
+12b* O salto da defesa Lasker.
+13b*
+14b*
+15b*
+16b* Xeque que tira o roque.
+17b*
+20b* A dama mira a2.
+21b*
+22b* A torre entra.
+26b*
+31b*
+33b*
+35b*
+38b*
+39b* O cavalo domina.
+40b* Tira a casa g5.
+41w O erro: o rei entra no garfo.
+41b* Se 42. Kg4, vem 42...Ne3+ e cai o bispo de d1. Vitória das pretas.
+@gda
+Q Tomar para quê? | d4 d5 c4 dxc4 | Qual é a ideia moderna do Gambito Aceito? | Dar o centro por desenvolvimento livre e atacar com ...c5 ou ...e5; Ficar com o peão a mais; Trocar damas em três lances | O peão volta. O que as pretas ganham é o bispo de c8 livre e um plano claro.
+P Ataque o centro | d4 d5 c4 dxc4 e4 | e5 | As brancas ocuparam o centro inteiro. Qual é a reação mais direta? | Golpe em d4. | b5 = Segura c4, mas a4 desmonta a ala.; e6 = Sólido, porém passivo. | Se 4. dxe5 Qxd1+, as pretas trocam damas com igualdade.
+P Clássica | d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 | c5 | As brancas recuperaram o peão. Ataque o centro. | O avanço temático. | Bb4+ = Xeque sem objetivo: Bd2 responde bem.; b5 = O bispo ganha um alvo. | Depois de ...a6 e ...b5 as pretas ganham espaço com tempo.
+P Kasparov entra | #30b | Rd1+ | Kramnik x Kasparov, 2001. A torre branca saiu da primeira fileira. | Aproveite. | Rd5 = Ativa, mas o xeque força mais.; Bd6 = Bom plano para o lance seguinte. | O rei sai de g1 e fica na mira do bispo de d6.
+I Segurar com ...b5 | d4 d5 c4 dxc4 e4 b5 {Provoca a quebra.} a4 c6 Nc3 b4 {O cavalo é expulso e c4 ainda está de pé.} Na2 Nf6 {Linha moderna, com risco dos dois lados.}
+I Bispo em g4 | d4 d5 c4 dxc4 Nf3 Nf6 e3 Bg4 {O bispo sai antes de ...e6.} Bxc4 e6 h3 Bh5 Nc3 Nbd7 {Posição sólida, sem bispo ruim.}
+M Partida de cinco minutos entre Kramnik e Kasparov. Troca de dama por torre e peças, e a iniciativa muda de lado.
+2b*
+4b*
+5b* O avanço temático.
+7b*
+8b* Isola o peão de d.
+9b*
+10b*
+11b* Ataca o bispo.
+12b*
+13b* Aceita trocar a dama por torre e peças.
+14b
+15b*
+16b* O cavalo segura o centro.
+17b* Bispo ativo.
+19b*
+21b*
+23b* Avança a ala da dama.
+24b*
+25b*
+26b*
+27b* Expulsa o cavalo.
+30b* Entra na primeira fileira.
+31b* Cravada na diagonal do rei.
+32b*
+33b* A torre volta com ameaça.
+34b* Vitória das pretas.
+@eslava
+Q Defender com c6 | d4 d5 c4 c6 | Qual a diferença para ...e6? | O bispo de c8 continua livre; O cavalo de b8 fica melhor; O peão de d5 fica mais fraco | O preço é ocupar c6, a casa do cavalo. A troca vale a pena para muita gente.
+P Tome na hora certa | d4 d5 c4 c6 Nf3 Nf6 Nc3 | dxc4 | Na Eslava principal, qual lance prepara a saída do bispo? | Capture e ameace ...b5. | Bf5 = Cedo: cxd5 e Qb3 atacam b7 e d5.; g6 = Jogável, mas menos preciso. | As brancas gastam a4 para impedir ...b5, e a casa b4 fica para as pretas.
+P Bispo ativo | d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 | Bf5 | Aproveite a pausa das brancas. | Saia antes de ...e6. | b5 = Perde um peão: axb5 e a torre pressiona.; e6 = Prende o bispo que você queria soltar. | O bispo controla e4, o avanço que as brancas mais desejam.
+P Giri conclui | #31b | Rg3 | So x Giri, 2017. A torre branca em h3 segura tudo. | Ataque o defensor. | c5 = Ataca o centro, mas o ataque ao rei vem antes. | A torre ataca a de h3. Trocas abrem a posição do rei.
+I Winawer | d4 d5 c4 c6 Nc3 e5 {Um gambito dentro da Eslava.} cxd5 cxd5 dxe5 d4 {O peão avança e expulsa o cavalo.} Ne4 Qa5+ {Atividade por um peão.}
+I Chebanenko | d4 d5 c4 c6 Nf3 Nf6 Nc3 a6 {Um lance de espera que prepara ...b5.} e3 b5 c5 g6 {Estrutura fechada e flexível.} Bd3 Bg4
+M As brancas avançam na ala do rei e o rei delas fica no meio. Giri ataca pela coluna f.
+2b*
+3b*
+4b*
+5b* O bispo sai antes de ...e6.
+6b*
+7b* Expulsa o cavalo.
+8b*
+9b* Abre a casa h7 e segura.
+11b*
+13b*
+14b* Rei seguro.
+17b* Contra-ataque na coluna f.
+18b*
+19b*
+20b* Abre a coluna.
+21b
+22b* O cavalo entra em e3.
+24b Sacrifica uma peça por ataque.
+25b*
+26b*
+28b* O cavalo em e3 trava a posição.
+31w O erro: Be2 defendia.
+31b
+32b* Vitória das pretas.
+@semieslava
+Q Fechar para explodir | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 | Por que fechar o bispo de c8 de propósito? | Para jogar ...dxc4, ...b5 e soltar o bispo por b7; Para defender h7; Para rocar grande | A Semi-Eslava prepara um contra-ataque inteiro na ala da dama. O bispo entra por b7 com força.
+P Merano | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 | dxc4 Bxc4 b5 | O bispo já se moveu uma vez. Aproveite. | Tome e ganhe tempo com um peão. | Be7 = Sólido, mas sem o espírito da linha.; Bb4 = Existe, porém menos ativo. | O bispo gasta dois lances e as pretas preparam ...c5.
+P Pergunte ao bispo | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 | h6 | Contra 5. Bg5, qual lance evita as complicações da Botvinnik? | A variante Moscou. | Be7 = Seguro, porém passivo.; Qb6 = Permite a troca em f6 com peões dobrados. | Se as brancas trocarem em f6, as pretas ficam com o par de bispos.
+P A joia de Anand | #23b | Be3 | Aronian x Anand, 2013. Uma das partidas mais famosas da década. | Corte a dama branca de uma casa. | Nf2+ = Xeque tentador, mas a torre toma o cavalo.; Qxh3+ = A dama branca toma. | O bispo tira a dama da defesa de h3 e h2. O mate em h2 não pode ser evitado sem perdas.
+I Variante Botvinnik | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 dxc4 e4 b5 e5 h6 Bh4 g5 {Peças no ar.} Nxg5 hxg5 Bxg5 Nbd7 {Uma das posições mais analisadas do xadrez. Estude antes de usar.}
+I Anti-Moscou | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 h6 Bh4 dxc4 e4 g5 Bg3 b5 {As pretas ficam com um peão a mais; as brancas, com o centro.} Be2 Bb7
+M A partida de Anand contra Aronian em Wijk aan Zee, 2013. Os dois bispos e os cavalos chegam ao rei branco de todos os lados.
+2b*
+4b*
+5b*
+6b* Tira o bispo do lugar.
+7b* Ganha tempo.
+8b* Aponta para h2.
+9b*
+10b*
+11b*
+12w Provoca a tempestade.
+12b Deixa o peão de h7 e ataca d4. O motor preferia tomar em h2 com xeque.
+13b* Contra-ataca h2.
+14b*
+15b* Entrega peças para abrir a diagonal.
+16b Uma peça atacada de três formas, e ela avança. O motor aponta também 16...Bxd4+.
+17b*
+18b*
+19b Não retoma: abre linhas.
+20b*
+21b
+22b* Ameaça h3.
+23b* O golpe. Vitória das pretas.
+@tarrasch
+Q O peão isolado | d4 d5 c4 e6 Nc3 c5 cxd5 exd5 | O que as pretas aceitam na Tarrasch? | Um peão isolado em d5 por peças ativas; Um peão a menos; O rei no centro | É a troca clássica: fraqueza no final, atividade no meio-jogo.
+P Desenvolva sem medo | d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 | Nc6 | Qual lance aumenta a pressão em d4? | Um cavalo. | cxd4 = Alivia a tensão cedo demais.; c4 = Fecha o jogo e perde a pressão. | A pressão em d4 é o que dá vida à abertura.
+P Chigorin | d4 d5 c4 | Nc6 | Qual lance define a defesa Chigorin? | Peças antes de peões. | c6 = Essa é a Eslava.; e6 = Esse é o Recusado. | As pretas pressionam d4 e aceitam trocar bispos por cavalos.
+P Ivanchuk no Mundial | #21b | Rxd5 | Carlsen x Ivanchuk, 2009. O cavalo de d5 ataca tudo. E se ele sumir? | Conte as peças atacadas depois. | Bxe1 = Permite Nxc7.; Qd6 = Defende, mas perde a chance. | Depois de 22. Qxd5 Bxe1, as pretas ganham material, e o cavalo de d3 continua mandando.
+I Gambito com ...d4 | d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O dxc5 d4 {Em vez de retomar, avança.} Na4 Bf5 {O peão de d4 aperta as brancas.} Bf4 Be4
+I Variante sueca | d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 c4 {Troca o peão isolado por uma maioria na ala da dama.} Bg2 Bb4 O-O Nge7 {O cavalo vai a e7 para não ser cravado.}
+M Ivanchuk usa a Chigorin contra Carlsen no Mundial relâmpago. O cavalo em d3 vale mais que uma torre.
+2b* A defesa Chigorin.
+3b*
+5b* Pergunta ao bispo.
+6b* Abre a coluna e.
+7b*
+8b*
+9b* O cavalo se reposiciona.
+10b*
+11b* Ataca a dama.
+12b*
+13b* Segura a4.
+14b*
+15b* Torres no centro.
+16b* Pressiona a torre de e1.
+17b*
+18b* O cavalo entra em d5 e f4.
+19w O erro: 19. Nxd5 mantinha o equilíbrio.
+19b*
+20b* Garfo de torres.
+21b*
+22b*
+23b* Tira o último defensor.
+24b* Vitória das pretas.
+@indiarei
+Q Ceder para atacar | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 | Qual é o plano das pretas na linha principal? | ...e5, e depois do centro fechado, ...f5 com ataque ao rei; Trocar todas as peças; ...b5 e ...a5 na ala da dama | As brancas atacam na ala da dama, as pretas na do rei. Quem chega primeiro vence.
+P O golpe no centro | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 | e5 | A estrutura está pronta. Qual avanço vem agora? | Ataque d4. | Nc6 = Permite d5 com ganho de tempo.; h6 = Perde um tempo. | Se 7. dxe5 dxe5 8. Qxd8 Rxd8 9. Nxe5, ...Nxe4 recupera o peão.
+P Feche e ataque | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 | Ne7 | O cavalo foi atacado. Para onde? | Do lado do rei, pronto para g6. | Nb8 = Jogável, mas lento.; Na5 = Longe do ataque. | De e7 ele apoia ...f5 e vai para g6.
+P Caruana troca certo | #31b | Rxf1+ | Gukesh x Caruana, 2025. Você tem a torre em e2 ativa. Simplifique. | Troque a peça que defende. | Rxg2+ = Ganha um peão, mas perde a torre ativa.; Rf7 = Recua sem necessidade. | Sem a torre branca de f1, os peões de a2 e g2 caem.
+I O sacrifício de Bronstein | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 Qh4+ {Começa uma ideia famosa.} g3 Nxg3 Qf2 Nxf1 Qxh4 Nxe3 {A dama por dois bispos e peões. O motor prefere as brancas, mas a posição preta é fácil de jogar.}
+I Cavalo em a6 | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Na6 {Evita a teoria pesada de ...Nc6.} Re1 c6 {O cavalo vai para c7 ou c5 conforme o centro.} Bf1 Bg4
+M Caruana expulsa o bispo com os peões do rei e entra num final com torre ativa.
+2b*
+3b*
+4b*
+5b*
+6b Provoca o bispo.
+7b*
+8b*
+9b* O golpe no centro.
+10b*
+11b* Pressiona d4.
+12b* Abre a coluna.
+13b*
+16b* Dobra peões e tira o defensor de e4.
+17b
+22b* Oferece a troca de cavalos.
+23b*
+24b*
+25b*
+26b* A torre invade.
+27b*
+28b* Bispo na grande diagonal.
+29b*
+30b*
+31b*
+32b* Um peão cai.
+33b*
+34b* Apoia o peão passado.
+35b
+36b Vitória das pretas.
+@nimzo
+Q Para que a cravada? | d4 Nf6 c4 e6 Nc3 Bb4 | O que o bispo em b4 impede? | O avanço e4 das brancas; O roque branco; O lance a3 | A luta é por e4. As pretas aceitam trocar o bispo pelo cavalo para dobrar os peões de c.
+P Rubinstein | d4 Nf6 c4 e6 Nc3 Bb4 e3 | O-O | Qual lance flexível serve contra quase tudo? | Rei em segurança. | Bxc3+ = Cedo: troque quando for provocado ou quando ganhar algo.; Ne4 = Sai do plano sem apoio. | Depois do roque, escolha entre ...d5, ...c5 e ...b6.
+P Contra a3 | d4 Nf6 c4 e6 Nc3 Bb4 a3 | Bxc3+ | As brancas gastaram um tempo para perguntar. Responda. | É para isso que ele foi a b4. | Be7 = Recua e perde a ideia.; Ba5 = Perde o bispo depois de b4 e c5. | Os peões dobrados em c viram alvo, especialmente c4.
+P Anand no centro | #34b | Qe4 | Carlsen x Anand, 2017. O bispo de b7 e a dama têm uma ideia comum. | A grande diagonal termina em h1. | h6 = Dá ar ao rei e deixa passar a chance.; Qe8 = Defende, mas a dama perde a diagonal. | A dama ameaça mate em g2 e h1. A diagonal decide.
+I Cavalo em e4 | d4 Nf6 c4 e6 Nc3 Bb4 e3 b6 Bd3 Bb7 Nf3 Ne4 {Ocupa a casa que as brancas querem.} O-O f5 {Oferece um peão.} Bxe4 fxe4 Nd2 Bxc3 {Vira uma Holandesa melhorada.}
+I Contra 4. Qc2: jogo ativo | d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O e4 d5 {Ataca o centro antes que ele se firme.} e5 Ne4 Bd3 c5 {O cavalo em e4 e o golpe em c5 dão jogo ativo.}
+M Campeonato mundial rápido de 2017. Anand sacrifica a torre e a dama entra pela diagonal.
+3b*
+4b*
+5b*
+6b* Troca quando provocado.
+7b*
+8b* Ataca o centro.
+9b*
+10b* Prepara o fianqueto.
+11b* A grande diagonal.
+13b*
+14b*
+17b* O cavalo em e4.
+18b*
+19b*
+20b* Um peão passado.
+21b*
+22b*
+23b*
+24b*
+25b* Fecha o bispo branco.
+26b*
+27b* Ataca a torre.
+28b*
+30b* A torre entra no centro.
+31b
+32b* Oferece as damas.
+33w O erro: Nf4 segurava.
+33b Elimina o cavalo.
+34b* Ameaça mate na diagonal. Vitória das pretas.
+@indiadama
+Q e4 outra vez | d4 Nf6 c4 e6 Nf3 b6 | O que o bispo de b7 vai controlar? | A casa e4; A casa h2; A casa c4 | Como na Nimzo, a luta é por e4, só que com o bispo de casas claras.
+P Provoque uma fraqueza | d4 Nf6 c4 e6 Nf3 b6 g3 | Ba6 | Qual lance ataca c4 e obriga as brancas a se decidirem? | O bispo não precisa ir a b7. | c5 = Permite d5 com espaço.; g6 = Dois fianquetos: lento. | As brancas jogam b3 ou Qa4, e as pretas ganham ideias com ...Bb4+ e ...d5.
+P Bogo | d4 Nf6 c4 e6 Nf3 | Bb4+ | Qual xeque simplifica o jogo? | Sem cavalo em c3, ainda há uma cravada possível. | d6 = Passivo.; g6 = Vira uma Índia do Rei com ...e6. | As trocas ajudam quem tem menos espaço.
+P Karjakin avança | #28b | d4 | Aronian x Karjakin, 2013. A torre está em f2 e o cavalo em c3. | Um peão cravando e atacando. | Bc8 = Recua, e o bispo já estava na melhor diagonal.; Bc5 = Crava, mas o peão faz isso melhor. | O peão ataca o cavalo, abre a diagonal de b7 e mantém a cravada em f2.
+I Bispo que volta | d4 Nf6 c4 e6 Nf3 b6 a3 Ba6 Qc2 Bb7 {Fez as brancas jogarem Qc2 e só então voltou.} Nc3 c5 e4 cxd4 Nxd4 Nc6 {Parece perder tempo, mas a dama em c2 está pior.}
+I g5 na Nimzo-Índia da Dama | d4 Nf6 c4 e6 Nf3 b6 Nc3 Bb4 Bg5 h6 Bh4 g5 {Persegue o bispo.} Bg3 Ne4 {O cavalo ocupa e4 e ameaça dobrar peões.} Qc2 Bb7
+M Karjakin vence um torneio de elite com esta defesa. O peão de d5 vira um peão passado que ninguém para.
+3b*
+4b* Ataca c4.
+5b*
+6b*
+7b*
+8b* Prepara ...d5.
+9b* O golpe no centro.
+10b*
+11b*
+12b*
+13b* O cavalo pressiona c4.
+16b* A casa e4.
+17b
+18b*
+19b*
+20b*
+21b* Sustenta o cavalo.
+22b*
+23b*
+24b*
+25b* O cavalo encontra c4.
+26b*
+27w O erro: 27. Nc5 mantinha a luta.
+27b*
+28b* O peão avança.
+29b* A torre apoia.
+30b* E avança de novo.
+31b*
+32b
+33b*
+34b
+35b*
+36b
+37b
+38b Vitória das pretas.
+@grunfeld
+Q Centro como alvo | d4 Nf6 c4 g6 Nc3 d5 | Qual é a filosofia da Grünfeld? | Deixar as brancas ocuparem o centro e destruí-lo com ...c5 e o bispo de g7; Manter um peão em d5 para sempre; Rocar grande e atacar | O peão de d4 recebe pressão de quatro lados.
+P Troque os cavalos | d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 | Nxc3 | O cavalo foi atacado. Qual é o lance principal? | Dê às brancas um centro para defender. | Nb6 = Jogável, porém mais passivo.; Nf6 = Permite e5 com espaço. | O peão em c3 apoia d4, e ...c5 ataca os dois.
+P Golpe temático | d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 | c5 | Pressione. | Toda Grünfeld tem este avanço. | b6 = Lento.; Nd7 = Atrapalha a pressão da dama em d4. | Bispo, peão, cavalo em c6 e dama em a5: todos contra d4 e c3.
+P Leko fecha o rei | #47b | Rf4+ | Kasparov x Leko, 2000. O rei branco está em f6. | Xeque de torre que ganha mais. | Rd4 = Centraliza, mas o xeque vem antes.; Kd7 = Tira o rei, sem ameaça. | O rei branco é empurrado para longe e o peão de d corre.
+I Contra Bc4: segundo fianqueto | d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 O-O Ne2 Nc6 {Adia ...c5.} O-O b6 {O outro bispo também mira o centro.} Be3 Bb7
+I Contra a Russa: cavalo em c6 | d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 Nc6 {Pressão direta em d4.} Be2 e5 {Um peão por jogo de peças.} d5 Nd4 {O cavalo no centro é incômodo.}
+M Leko supera Kasparov num final. O rei branco entra demais no campo preto e não acha a saída.
+2b*
+3b*
+4b*
+5b*
+6b*
+7b* Prepara ...b5 e ...c5.
+8b*
+10b*
+12b* Recupera o peão.
+14b*
+15b* Expulsa o cavalo.
+16b*
+17b*
+18b*
+21b* Ataca e4.
+25b*
+27b*
+28b* Bispo no centro.
+31b*
+32b*
+33b* Abre a coluna f.
+34b*
+35b*
+36b* O cavalo ataca f3.
+37w O erro: Be4 mantinha a igualdade.
+37b*
+39b* Xeque que prende.
+45b* O rei apoia o peão passado.
+46b* Garfo.
+47b* Vitória das pretas.
+@benoni
+Q Maiorias | d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 | Onde fica a maioria de peões das pretas? | Na ala da dama; No centro; Na ala do rei | As pretas jogam ...b5 e ...c4; as brancas, e4 e e5. O bispo de g7 e a torre em e8 seguram o centro.
+P Benko | d4 Nf6 c4 c5 d5 | b5 | Qual lance oferece um peão por colunas abertas? | Ala da dama. | e6 = A Benoni moderna: outra boa escolha.; d6 = Passivo: as brancas ganham espaço. | As torres vão para a8 e b8, e a pressão dura até o final.
+P Recuse retomar | d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 | g6 | Precisa tomar em a6 agora? | Desenvolva o bispo mais importante. | Nxd5 = Perde o cavalo.; e6 = Também é jogado e bom; aqui treinamos o desenvolvimento clássico. | O peão de a6 não foge. ...Bxa6 vem na hora em que trocar bispos tira o roque branco.
+P Carlsen apanha material | #9b | Nxd5 | Gelfand x Carlsen, 2014. Uma peça sozinha defende tudo. Qual é o golpe? | O bispo de g7 e a dama de a5 miram c3. | Bxa6 = Recupera o peão com calma e perde a chance.; d6 = Sólido demais. | Depois de 10. exd5 Bxc3+ 11. bxc3 Qxc3+, a dama ganha a torre de a1.
+I Blumenfeld | d4 Nf6 c4 c5 d5 e6 Nf3 b5 {O gambito Benko com o centro em jogo.} dxe6 fxe6 cxb5 d5 {Dois peões centrais por um da ala.}
+I Benko com ...e6 | d4 Nf6 c4 c5 d5 b5 cxb5 a6 b6 e6 {Contra 5. b6, abre o centro em vez de retomar logo.} Nc3 Nxd5 Nxd5 exd5 Qxd5 Nc6 {Desenvolvimento rápido por um peão.}
+M Carlsen joga o Benko e pune um lance natural das brancas. A dama entra em c3 e não sai mais.
+2b*
+3b* O gambito Benko.
+4b*
+5b* Não tem pressa de tomar.
+6b*
+7b* Rei seguro.
+8b* Mira c3.
+9w O erro: 9. a7 era melhor.
+9b*
+10b*
+11b*
+12b*
+13b* Recupera o peão e solta o bispo.
+14b*
+15b A dama continua ativa.
+16b*
+17b Fecha a diagonal perigosa.
+18b
+19b*
+20b*
+21b*
+22b* Elimina o cavalo.
+23b Vitória das pretas.
+@holandesa
+Q Controle | d4 f5 | O que ...f5 controla, e o que enfraquece? | Controla e4 e enfraquece a diagonal e8-h5; Controla d5 e enfraquece a7; Controla g4 e enfraquece c7 | A Holandesa quer atacar o rei. O próprio rei, porém, fica um pouco mais exposto.
+P Stonewall | d4 f5 g3 Nf6 Bg2 e6 Nf3 | d5 | Qual lance ergue o muro? | Trave e4. | b6 = O bispo de g2 já domina a diagonal.; g6 = Mistura dois sistemas. | Peões em d5, e6 e f5: e4 vira a casa do cavalo.
+P Leningrado | d4 f5 g3 Nf6 Bg2 | g6 | Qual lance leva ao esquema mais dinâmico? | Fianqueto contra fianqueto. | e5 = Perde um peão.; h6 = Sem motivo. | Com ...Bg7, ...d6 e ...Qe8 as pretas preparam ...e5.
+P Van Wely aproveita | #38b | Bd4+ | Aronian x Van Wely, 2014. A diagonal g1-a7 abriu. | Bispo com xeque. | h5 = Dá ar ao rei, mas perde o momento. | O bispo entra com xeque e a dama de g6 chega em g2 ou g3.
+I Aceite o gambito em g4 | d4 f5 g4 fxg4 h3 {As brancas querem a coluna h.} d5 {Não tenha pressa de tomar em h3: ocupe o centro.} hxg4 Bxg4 Qd3 Nc6 {Um peão a mais com desenvolvimento.}
+I O bispo que dá a volta | d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 O-O Bb2 Bd7 {O bispo ruim começa uma viagem.} Nbd2 Be8 Ne5 Bh5 {Chegou: fora da cadeia e ativo.}
+M Van Wely ataca o rei de Aronian com ...g5 e ...g4. A partida oscila, mas o rei branco nunca fica seguro.
+1b*
+2b*
+3b*
+4b Prepara ...g5.
+5b* Ganha espaço contra o bispo.
+6b*
+7b*
+8b*
+12b* Abre a coluna g.
+13b*
+16b* O golpe no centro.
+17b*
+18b* O cavalo segura c5 e f4.
+23b* Abre a coluna f.
+24b*
+25b
+31b*
+33b Troca o defensor.
+37b* Resiste a tudo.
+38w O erro: 38. Ne1 segurava.
+38b* Vitória das pretas.
+@budapeste
+Q O cavalo em g4 | d4 Nf6 c4 e5 dxe5 Ng4 | Como as pretas recuperam o peão? | Com ...Nc6 e ...Nxe5, às vezes depois de ...Qe7; Com ...Nxf2; Com ...f6 | Se as brancas tentarem segurar e5, aparecem armadilhas como o mate em d3.
+P Desenvolva com ameaça | d4 Nf6 c4 e5 dxe5 Ng4 Nf3 | Bc5 | Qual bispo sai atacando? | f2 está sensível. | Nxe5 = Recupera o peão, mas troca a peça ativa.; d6 = Oferece mais um peão sem necessidade. | As brancas precisam jogar e3 e fecham o próprio bispo.
+P O mate de Kieninger | d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 Ngxe5 axb4 | Nd3# | As brancas aceitaram o bispo. Termine. | O peão de e2 está cravado. | Nxf3+ = Recupera a peça e perde a chance.; Nxb4 = Recupera material, mas há mate. | O rei não tem casas, e o peão de e2 não pode tomar por causa da dama em e7.
+P Firouzja entra | #18b | Qxh2+ | Cori x Firouzja, 2019. As brancas avançaram f3. O que ficou aberto? | Com xeque. | Bd7 = Também é forte; a dama entra de forma mais direta.; Rg6 = Bom depois, não agora. | A torre em h6 apoia a dama. O rei branco sai para f2.
+I A torre em a6 | d4 Nf6 c4 e5 dxe5 Ng4 Nf3 Bc5 e3 Nc6 Be2 O-O O-O Re8 Nc3 Ngxe5 b3 a5 {Não é ataque na ala da dama: é caminho para a torre.} Bb2 Nxf3+ Bxf3 Ne5 Be2 Ra6 {A torre vai para h6 ou g6. Uma ideia que só esta abertura tem.}
+I Fajarowicz | d4 Nf6 c4 e5 dxe5 Ne4 {Em vez de g4, o centro.} a3 Nc6 Nf3 d6 {Oferece o peão por atividade e linhas abertas para os bispos.}
+M A manobra ...Ra6-h6 em ação. Firouzja traz a torre para o ataque pelo caminho mais longo.
+2b*
+3b*
+4b* Ataca f2.
+5b*
+6b*
+7b*
+8b* Recupera o peão.
+9b*
+10b* Prepara a torre.
+11b* A torre sai por a6.
+12b* Protege o bispo.
+13b* Chegou.
+14b* Fecha a volta da dama branca.
+15b*
+16b* Ameaça h2.
+17b*
+18b*
+19b
+22b* Ataca o cavalo.
+24b* A torre volta para defender e atacar.
+25b*
+26b*
+27w O erro.
+27b*
+28b*
+29b* Expulsa qualquer defensor.
+30b
+31b* Uma peça a mais.
+32b Vitória das pretas.
+@contrasistemas
+Q Não deixe jogar sozinho | d4 d5 Bf4 | Qual é o princípio contra os sistemas? | Atacar cedo o centro com ...c5 e o ponto b2 com ...Qb6; Copiar os lances das brancas; Esperar com ...a6 e ...h6 | Quem joga um sistema quer sempre a mesma posição. Obrigue-o a pensar no terceiro lance.
+P Contra o Londres | d4 d5 Bf4 | c5 | Qual lance ataca o centro na hora? | O golpe temático. | h6 = Não incomoda ninguém.; Bf5 = Sólido, mas sem pressão. | Com ...Nc6 e ...Qb6 a seguir, as brancas precisam defender d4 e b2.
+P Contra a Trompowsky | d4 Nf6 Bg5 | e6 | Qual resposta evita os peões dobrados? | Libere a dama. | g6 = Permite a troca com peões dobrados.; h6 = Convida a troca imediata. | Se 3. e4 h6 4. Bxf6 Qxf6, as pretas ficam com o par de bispos.
+P Korobov não tem pressa | #19b | Rab8 | Carlsen x Korobov, 2016. A torre de h1 está atacada, mas as brancas têm ameaças. Qual lance mantém tudo sob controle? | Ameace o rei em c1. | Bxh1 = Ganha a torre e perde a partida: a outra torre assume a coluna h com ataque de mate.; Qxf2 = Bom, mas as brancas ganham tempo com Qg4.; Rfd8 = Tira a defesa de f7 e perde na hora. | A torre cria uma ameaça em b2. As brancas precisam responder, e só depois as pretas colhem o material.
+I Persiga o bispo | d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 Nh5 {Vai trocar o bispo que define o sistema.} Bg3 g6 {Sem pressa: ...Bg7 e ...e5 vêm depois.} Ngf3 Bg7
+I Trompowsky com ...c5 | d4 Nf6 Bg5 c5 {Ataca o centro e abre a dama.} Bxf6 gxf6 {Aceita os peões dobrados pelo par de bispos.} d5 Qb6 {b2 está sob ataque e o bispo de g7 virá com força.}
+M Carlsen joga o Londres com as brancas e perde em 23 lances. O segredo foi trocar o bispo e abrir a grande diagonal.
+2b* O golpe temático.
+3b*
+4b*
+5b*
+6b* Oferece a troca do bispo.
+7b*
+8b* Evita os peões dobrados.
+9b* Prepara a grande diagonal.
+10b*
+11b*
+12b*
+13b* Um peão por atividade.
+14b*
+15b* Ganha espaço.
+16b*
+17b*
+18w O erro: era preciso rocar.
+18b* O bispo entra em g2.
+19b*
+20b
+21b* Torre na coluna do rei.
+22b
+23b* Vitória das pretas.
