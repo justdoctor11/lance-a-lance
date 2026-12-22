@@ -41,13 +41,14 @@ const NATIVE = window.native ? window.native : (window.Capacitor && window.Capac
 if (NATIVE) document.documentElement.classList.add('native', 'native-' + NATIVE.platform);
 
 /* ---------- dados ---------- */
-const SEED_GAMES = JSON.parse($('#seed-games').textContent);
-const SEED_AGG = JSON.parse($('#seed-agg').textContent);
+const SEEDX = window.__SEED || {}, seedJ = k => { const e = $('#seed-' + k), t = SEEDX[k] || (e && e.textContent); SEEDX[k] = ''; return t ? JSON.parse(t) : null; }; // até a 1.4.5 vinham dentro da página
+const SEED_GAMES = seedJ('games') || [];
+const SEED_AGG = seedJ('agg');
 const SEED_OWNER = ($('#seed-owner') && $('#seed-owner').textContent.trim()) || 'alvess_ma';
-const SEED_REP = $('#seed-rep') ? JSON.parse($('#seed-rep').textContent) : null;
+const SEED_REP = seedJ('rep');
 let AGG = SEED_AGG;
 const PLAT = { chesscom: 'Chess.com', lichess: 'Lichess' };
-const SEED_AN = JSON.parse($('#seed-an').textContent);
+const SEED_AN = seedJ('an') || {};
 const S = { me: store.get('me', SEED_OWNER), plat: store.get('plat', 'chesscom'), games: [], an: {}, view: 'inicio', gid: null, ply: 0, flip: null, filter: 'all', puz: 0, src: store.get('plat', 'chesscom') };
 const acctKey = () => S.plat + ':' + S.me.toLowerCase();
 const isSeed = () => S.plat === 'chesscom' && S.me.toLowerCase() === SEED_OWNER;
@@ -829,7 +830,7 @@ function buildTraining() {
       if (isMateFor(ea, other(me)) && !isMateFor(eb, other(me))) tags.allowMate++;
       const tf = factsOk(P) && P.facts.tr[i] != null ? P.facts.tr[i] : trFact(P.fens, P.moves, P.evs, i, me);
       if (tf & 1) tags.hang++; if (tf & 2) tags.tactic++;
-      if (c.k !== 'inacc' && eb && eb.best) puzzles.push({ key: g.id + ':' + i, gid: g.id, ply: i, k: c.k, loss: c.loss, side: me, best: eb.best, played: m.san, mate: isMateFor(eb, me) ? Math.abs(eb.mate) : 0 });
+      if (c.k !== 'inacc' && eb && eb.best) puzzles.push({ a: gAreas(P, i), key: g.id + ':' + i, gid: g.id, ply: i, k: c.k, loss: c.loss, side: me, best: eb.best, played: m.san, mate: isMateFor(eb, me) ? Math.abs(eb.mate) : 0 });
     }
   }
   puzzles.sort((a, b) => b.loss - a.loss);
@@ -853,7 +854,7 @@ const LESSONS = {
 };
 
 /* ---------- navegação ---------- */
-const VIEWS = ['inicio', 'ficha', 'todos', 'descobrir', 'colecao', 'treinador', 'perfil', 'loja', 'ajustes', 'jornada', 'mesa', 'relogio', 'painel', 'partidas', 'analise', 'treino', 'arena', 'stats', 'conquistas', 'academia', 'repertorio', 'biblioteca'];
+const VIEWS = ['inicio', 'guia', 'ficha', 'todos', 'descobrir', 'colecao', 'treinador', 'perfil', 'loja', 'ajustes', 'jornada', 'mesa', 'relogio', 'painel', 'partidas', 'analise', 'treino', 'arena', 'stats', 'conquistas', 'academia', 'repertorio', 'biblioteca'];
 function route() {
   let h = (location.hash || '').replace('#', ''); try { h = decodeURIComponent(h); } catch (e) { /* endereço quebrado */ }
   const [name, ...rest] = h.split('/'), v = VIEWS.includes(name) ? name : 'inicio', arg = v === name ? rest.join('/') : '', same = arg === (S.arg || ''); S.arg = arg;
@@ -1110,6 +1111,8 @@ function setPly(n) {
   if (S.guess) { S.guess = null; S.ply = n; showPly(P, n, false); return; }
   if (S.vx || S.vxSetup) { S.vx = null; S.vxSetup = null; $('#vxBar').hidden = true; S.ply = n; showPly(P, n, false); return; }
   if (n === S.ply) return; const step = Math.abs(n - S.ply) === 1; S.ply = n; showPly(P, n, step);
+  // rever uma partida analisada também mantém a ofensiva: conta ao passar por 8 lances
+  if (P.cls && S.rvC !== S.gid) { if (!S.rvN || S.rvN.g !== S.gid) S.rvN = { g: S.gid, s: new Set() }; S.rvN.s.add(n); if (S.rvN.s.size >= 8) { S.rvC = S.gid; act('revisao'); } }
 }
 function showPly(P, n, animate) {
   rvMode(P, n);
@@ -1981,24 +1984,29 @@ var OWNSETS = [];
 /*@CHESSCOM@*/
 const PCODES = ['wp', 'wn', 'wb', 'wr', 'wq', 'wk', 'bp', 'bn', 'bb', 'br', 'bq', 'bk'];
 const unb64 = t => Uint8Array.from(atob(t), x => x.charCodeAt(0));
+// artes e sons: arquivos soltos ao lado do app (www/arte); quando vieram numa atualização, estão em __ARTB
+const ARTU = {}, ARTM = { webp: 'image/webp', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', mp3: 'audio/mpeg', wav: 'audio/wav' }, artB = n => window.__ARTB && window.__ARTB[n];
+const arteUrl = n => ARTU[n] || (ARTU[n] = artB(n) ? URL.createObjectURL(new Blob([unb64(artB(n))], { type: ARTM[n.split('.').pop()] })) : new URL('arte/' + n, document.baseURI).href);
+const arteBuf = async n => { if (artB(n)) return unb64(artB(n)).buffer; const r = await fetch('arte/' + n); if (!r.ok) throw new Error('http_' + r.status); return r.arrayBuffer(); };
 // Imagens montadas só quando um conjunto é usado ou aparece na lista. Peças mais altas que largas (conjuntos 3D):
 // mesma escala para todas, apoiadas na base da casa.
-function pieceSet(id, t, p) {
+function pieceSet(id, t, p, dm) {
   const u = {}; let D = null;
-  const dims = () => { if (!D) { D = {}; for (const c of PCODES) { const v = new DataView(unb64(p[c].slice(0, 44)).buffer); D[c] = [v.getUint32(16), v.getUint32(20)]; } D.H = Math.max(...PCODES.map(c => Math.max(...D[c]))); } return D; };
-  return { id, t, urls: u, u: c => u[c] || (u[c] = URL.createObjectURL(new Blob([unb64(p[c])], { type: 'image/png' }))),
+  const dims = () => { if (!D) { D = {}; for (const c of PCODES) { if (dm) { D[c] = dm[c]; continue; } const v = new DataView(unb64(p[c].slice(0, 44)).buffer); D[c] = [v.getUint32(16), v.getUint32(20)]; } D.H = Math.max(...PCODES.map(c => Math.max(...D[c]))); } return D; };
+  return { id, t, urls: u, u: c => u[c] || (u[c] = dm ? arteUrl(p[c]) : URL.createObjectURL(new Blob([unb64(p[c])], { type: 'image/png' }))),
     z: c => { const d = dims(), [w, h] = d[c]; return w === d.H && h === d.H ? '' : ';background-size:' + (w / d.H * 100).toFixed(2) + '% ' + (h / d.H * 100).toFixed(2) + '%;background-position:50% 100%'; } };
 }
 // tabuleiros do Chess.com: a textura só vira arquivo na memória quando aparece na tela
-const CCBOARDS = CC.tab.map(x => ({ id: 'cc-' + x.id, t: x.t, d: x.d, l: x.l, h: x.h, u: () => x.u || (x.u = URL.createObjectURL(new Blob([unb64(x.b)], { type: x.x === 'png' ? 'image/png' : 'image/jpeg' }))) }));
-const CCSETS = CC.sets.map(s => pieceSet('cc-' + s.id, s.t, s.p));
+const CCBOARDS = CC.tab.map(x => ({ id: 'cc-' + x.id, t: x.t, d: x.d, l: x.l, h: x.h, u: () => arteUrl(x.b) }));
+const CCSETS = CC.sets.map(s => pieceSet('cc-' + s.id, s.t, s.p, s.dm));
 // arquivos do WhitePawn: viram um endereço na memória na primeira vez que aparecem
-const WPU = {}, WPT = { webp: 'image/webp', svg: 'image/svg+xml', png: 'image/png', mp3: 'audio/mpeg', wav: 'audio/wav' }, wpHas = p => !!WP.a[p];
-const wpi = p => WPU[p] || (WPU[p] = WP.a[p] ? URL.createObjectURL(new Blob([unb64(WP.a[p])], { type: WPT[p.split('.').pop()] })) : '');
+const WPU = {}, WPT = { webp: 'image/webp', svg: 'image/svg+xml', png: 'image/png', mp3: 'audio/mpeg', wav: 'audio/wav' }, wpHas = p => !!(WP.a[p] || WP.u[p]);
+const wpBuf = p => WP.u[p] ? arteBuf(WP.u[p]) : Promise.resolve(unb64(WP.a[p]).buffer);
+const wpi = p => WPU[p] || (WPU[p] = WP.u[p] ? arteUrl(WP.u[p]) : WP.a[p] ? URL.createObjectURL(new Blob([unb64(WP.a[p])], { type: WPT[p.split('.').pop()] })) : '');
 const WPSETS = [['mallow', 'Mallow'], ['classic', 'Classic']].map(([id, t]) => ({ id: 'wp-' + id, t, u: c => wpi('pecas/' + id + '/' + c + '.svg'), z: () => '' }));
 const WPBOARDS = WP.tab.map(x => ({ id: 'wp-' + x.id, t: x.t, l: x.l, d: x.e, hl: 'rgba(155,199,0,.41)', u: () => wpi('tabuleiros/' + x.id + '.webp'), s: x.s ? x.id : '' }));
 const WPBS = {}; // sons próprios de dois tabuleiros
-function wpBoardSnd(id) { const b = WPBOARDS.find(x => x.id === id && x.s); if (!b || WPBS[b.s]) return; const o = WPBS[b.s] = {}; for (const k of ['move', 'capture', 'castle', 'check', 'mate']) sndDecode(unb64(WP.a['sons/' + b.s + '/' + k + '.mp3']).buffer).then(x => { o[k] = x; }, () => { /* fica o som comum */ }); }
+function wpBoardSnd(id) { const b = WPBOARDS.find(x => x.id === id && x.s); if (!b || WPBS[b.s]) return; const o = WPBS[b.s] = {}; for (const k of ['move', 'capture', 'castle', 'check', 'mate']) wpBuf('sons/' + b.s + '/' + k + '.mp3').then(sndDecode).then(x => { o[k] = x; }, () => { /* fica o som comum */ }); }
 const extraSet = id => WPSETS.find(x => x.id === id) || (OWNSETS || []).find(x => x.id === id) || CCSETS.find(x => x.id === id || x.id === String(id).replace(/^my-/, 'cc-')) || null;
 async function packLoad() {
   const o = await kv.get('mypk', null), old = OWNSETS; OWNSETS = [];
@@ -2007,7 +2015,7 @@ async function packLoad() {
   const os = $('#ownSet'); if (os) delete os.dataset.k;
   applyPrefs(); setTimeout(() => old.forEach(s => Object.values(s.urls).forEach(x => URL.revokeObjectURL(x))), 1000);
 }
-(async () => { for (const k in CC.sons) try { SNDCC[k] = await sndDecode(unb64(CC.sons[k]).buffer); } catch (e) { /* fica o som gerado */ } })();
+(async () => { for (const k in CC.sons) try { SNDCC[k] = await sndDecode(await arteBuf(CC.sons[k])); } catch (e) { /* fica o som gerado */ } })();
 async function packImport(f) {
   let o = null; try { if (f.size > 2e7) throw 0; o = JSON.parse(await f.text()); } catch (e) { return null; }
   if (!o || o.tipo !== 'peao-pacote') return null;
@@ -2109,11 +2117,15 @@ let PB = null, PZ = null, TIMER = null;
 const GOAL = 10;
 const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 function dailyCount() { return store.get('daily', {})[dayKey(new Date())] || 0; }
-function bumpDaily() { const d = store.get('daily', {}), k = dayKey(new Date()); d[k] = (d[k] || 0) + 1; store.set('daily', d); cloudPrefsPush(); }
+function bumpDaily() { const was = streakOn(), d = store.get('daily', {}), k = dayKey(new Date()); d[k] = (d[k] || 0) + 1; store.set('daily', d); cloudPrefsPush(); if (!was) streakLit(); }
+/* ofensiva: o dia conta com 1 exercício, 1 revisão ou qualquer treino. A meta de 10 é só um extra */
+function dayOn(k, d, a) { d = d || store.get('daily', {}); a = a || store.get('act', {}); return (d[k] || 0) > 0 || Object.values(a[k] || {}).some(n => n > 0); }
+const streakOn = () => dayOn(dayKey(new Date()));
+function streakLit() { const n = streakDays(); setTimeout(() => toast(n > 1 ? 'Ofensiva mantida: ' + n + ' dias seguidos' : 'Ofensiva acesa! Volte amanhã para manter'), 500); }
 function streakDays() {
-  const d = store.get('daily', {}); let n = 0; const dt = new Date();
-  if ((d[dayKey(dt)] || 0) < GOAL) dt.setDate(dt.getDate() - 1);
-  while ((d[dayKey(dt)] || 0) >= GOAL) { n++; dt.setDate(dt.getDate() - 1); }
+  const d = store.get('daily', {}), a = store.get('act', {}); let n = 0; const dt = new Date();
+  if (!dayOn(dayKey(dt), d, a)) dt.setDate(dt.getDate() - 1);
+  while (dayOn(dayKey(dt), d, a)) { n++; dt.setDate(dt.getDate() - 1); }
   return n;
 }
 const SRS_DAYS = [1, 3, 7, 21, 60];
@@ -2142,7 +2154,10 @@ function setPzMode(mode, arg) {
   else if (mode === 'crit') { const q = critQueue(); S.pzQueue = q.filter(p => !solved[p.key]).concat(q.filter(p => solved[p.key])); }
   else if (mode === 'punish') { const q = punishQueue(); S.pzQueue = q.filter(p => !solved[p.key]).concat(q.filter(p => solved[p.key])); }
   else if (mode === 'timed') { S.pzQueue = rushQueue(T); S.tm = { ok: 0, miss: 0, lives: 3, combo: 0, top: 0, bonus: 0, end: Date.now() + 180000, over: false }; startTimer(); }
-  else S.pzQueue = T.puzzles.filter(p => !solved[p.key]).concat(T.puzzles.filter(p => solved[p.key]));
+  else if (mode === 'area') { const q = T.puzzles.filter(p => p.a.includes(S.pzArea)); S.pzQueue = q.filter(p => !solved[p.key]).concat(q.filter(p => solved[p.key])); }
+  else S.pzQueue = guiaSort(T.puzzles.filter(p => !solved[p.key])).concat(T.puzzles.filter(p => solved[p.key]));
+  // vindo do guia, o tabuleiro aparece direto, sem a lista de coleções por cima
+  const mn = $('#trMine'); if (mn) mn.hidden = mode === 'area';
   renderPzModes(); loadPuzzle();
 }
 function startTimer() { stopTimer(); TIMER = setInterval(rushTick, 250); }
@@ -2157,6 +2172,7 @@ function renderPzModes() {
   if (Object.keys(CRIT).length) modes.splice(2, 0, ['crit', 'Lance único']);
   if (REPORT && (REPORT.errors.length || REPORT.against.length)) modes.splice(2, 0, ['theory', 'Teoria']);
   if (S.pzMode === 'review') modes.push(['review', 'Revisão da partida']);
+  if (S.pzMode === 'area') modes.unshift(['area', GUIA[S.pzArea].t]);
   if (S.pzMode === 'warm') modes.push(['warm', 'Aquecimento']);
   $('#pzModes').innerHTML = modes.map(([k, t]) => '<button class="chip" type="button" data-pz="' + k + '" aria-pressed="' + (S.pzMode === k) + '">' + t + '</button>').join('');
   const bv = store.get('blind', 'off'); const pb = $('#pzBlind'); if (pb) pb.innerHTML = [['off', 'Normal'], ['p', 'Sem peões'], ['all', 'Às cegas']].map(([k, t]) => '<button type="button" data-blind="' + k + '" aria-pressed="' + (bv === k) + '">' + t + '</button>').join('');
@@ -2286,7 +2302,7 @@ async function tryPuzzleMove(from, to) {
   if (good) {
     PZ.done = true; blindReveal(); PB.setMarks({ last: [m.from, m.to], ok: m.to });
     const solved = store.get('solved', {}); solved[PZ.p.key] = 1; store.set('solved', solved);
-    if (PZ.first) srsRecord(PZ.p.key, true); bumpDaily(); renderGoal(); haptic('ok');
+    if (PZ.first) srsRecord(PZ.p.key, true); bumpDaily(); if (S.pzMode === 'area') guiaMark(S.pzArea, 'mine'); renderGoal(); haptic('ok');
     if (PZ.p.kind === 'punish') act('punish'); else if (PZ.p.fen) act('theory'); if (store.get('blind', 'off') !== 'off') act('blind');
     fb.className = 'fb ok'; fb.textContent = (good === 'alt' ? fig(m.san) + ' também funciona: o motor avalia quase igual ao melhor lance. ' : 'Isso! ' + fig(m.san) + ' é o lance do motor. ') + explainBest() + (S.pzMode === 'review' ? ' ' + reviewNote() : '');
     // fora da Corrida: segue a linha do motor até o mate, o ganho de material ou 3 lances seus

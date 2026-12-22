@@ -105,7 +105,7 @@ jobs:
         run: |
           cd update
           git init -q -b updates
-          git add app.json
+          git add app.json leve.json versao.json arte
           git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Atualização ${BUILD_NUMBER}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" updates
 

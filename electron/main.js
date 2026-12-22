@@ -6,9 +6,9 @@ const { pathToFileURL } = require('url');
 
 const WWW = path.join(__dirname, '..', 'www');
 const ALLOWED = ['api.chess.com', 'lichess.org', 'raw.githubusercontent.com', 'tablebase.lichess.ovh'];
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.json': 'application/json', '.css': 'text/css' };
+const TYPES = { '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.json': 'application/json', '.css': 'text/css' };
 
-protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } }]);
+protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, codeCache: true } }]);
 
 if (!app.requestSingleInstanceLock()) app.quit();
 // O nome "Peão Passado" entra no User-Agent padrão; o "ã" quebrava o protocolo app:// (cabeçalho fora de ASCII)

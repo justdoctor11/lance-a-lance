@@ -26,7 +26,7 @@
 }
 
 .in4{order:2}.in5{order:3}.in7{order:5}.in3{order:4}
-@media (max-width:899px){#v-inicio .in6{order:6}}
+@media (max-width:899px){#v-inicio .in6{order:6}#v-inicio .in3{order:1}}
 .casah .quote.slim{grid-column:1/-1}.casah .plan{box-shadow:none}.casah .plan-list{padding:0}.crat>div+.rmini{border-top:0}
 .tcs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.tcs .chip{min-height:42px}
 #v-inicio{--accent:#bc6470;--accent-ink:color-mix(in srgb,#bc6470 72%,var(--ink))}

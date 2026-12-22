@@ -151,10 +151,10 @@ const BADGES = [
   { id: 'sessao', cat: 'partidas', t: 'Sessão maratona', ic: 'cafe', lv: [15, 30, 50, 75, 100], d: n => 'Jogue ' + n + ' partidas num só dia', v: X => X.dayMax },
   { id: 'madrugador', cat: 'habito', t: 'Madrugador', ic: 'sol', lv: [5, 25, 75, 150, 300], d: n => 'Vença ' + n + ' partidas entre 5 e 8 da manhã', v: X => X.morningW },
   // hábito
-  { id: 'disciplina', cat: 'habito', t: 'Disciplina de ferro', ic: 'chama', lv: [3, 7, 21, 60, 180], d: n => 'Bata a meta diária ' + n + ' dias seguidos', v: X => X.streak },
+  { id: 'disciplina', cat: 'habito', t: 'Disciplina de ferro', ic: 'chama', lv: [3, 7, 21, 60, 180], d: n => 'Treine ' + n + ' dias seguidos (1 exercício ou revisão já conta)', v: X => X.streak },
   { id: 'analista', cat: 'habito', t: 'Analista', ic: 'lupa', lv: [25, 100, 300, 750, 1500], d: n => 'Analise ' + n + ' partidas com o motor', v: X => X.analyzed },
   { id: 'clube', cat: 'habito', t: 'Sócio do clube', ic: 'calendario', lv: [5, 20, 60, 150, 365], d: n => 'Treine em ' + n + ' dias diferentes', v: X => X.daysActive },
-  { id: 'meta', cat: 'habito', t: 'Meta batida', ic: 'meta', lv: [3, 15, 50, 120, 300], d: n => 'Bata a meta diária em ' + n + ' dias', v: X => X.goalDays },
+  { id: 'meta', cat: 'habito', t: 'Meta batida', ic: 'meta', lv: [3, 15, 50, 120, 300], d: n => 'Faça 10 exercícios no dia, em ' + n + ' dias', v: X => X.goalDays },
   // raridades
   { id: 'enpassant', cat: 'raras', rare: true, t: 'En passant', ic: 'ep', d: () => 'Capture en passant numa partida analisada', v: X => X.ep },
   { id: 'subpromocao', cat: 'raras', rare: true, t: 'Subpromoção', ic: 'p:knight', d: () => 'Promova um peão a cavalo, bispo ou torre', v: X => X.underpromo },
@@ -300,7 +300,7 @@ function badgeGameStats() {
   BGAME = X; BGKEY = key; return X;
 }
 function maxStreak() {
-  const d = store.get('daily', {}), days = Object.keys(d).filter(k => d[k] >= GOAL).sort(); let best = 0, run = 0, prev = null;
+  const d = store.get('daily', {}), a = store.get('act', {}), days = [...new Set(Object.keys(d).concat(Object.keys(a)))].filter(k => dayOn(k, d, a)).sort(); let best = 0, run = 0, prev = null;
   for (const k of days) { const t = new Date(k + 'T12:00:00').getTime(); run = prev != null && Math.round((t - prev) / 864e5) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = t; }
   return Math.max(best, streakDays());
 }
@@ -524,7 +524,7 @@ const WK_POOL = [
   { id: 'castigo', cat: 'treino', ic: 'martelo', goal: () => 8, t: n => 'Puna ' + n + ' erros no modo Puna o erro', v: C => C.punish, go: 'data-pz="punish"' },
   { id: 'detetive', cat: 'treino', ic: 'detetive', goal: () => 2, t: n => 'Complete ' + n + ' rodadas de Ache o erro', v: C => C.spot, go: 'data-ar="open:spot"' },
   { id: 'repertorio', cat: 'treino', ic: 'livro', goal: () => 20, t: n => 'Revise ' + n + ' posições do repertório', v: C => C.rep, go: 'data-ar="open:rep"' },
-  { id: 'meta', cat: 'habito', ic: 'calendario', goal: () => 4, t: n => 'Bata a meta diária em ' + n + ' dias', v: C => C.goalDays, go: 'data-pz="mine"' },
+  { id: 'meta', cat: 'habito', ic: 'calendario', goal: () => 4, t: n => 'Faça 10 exercícios no dia, em ' + n + ' dias', v: C => C.goalDays, go: 'data-pz="mine"' },
   { id: 'voceprimeiro', cat: 'habito', ic: 'olho', goal: () => 2, t: n => 'Faça o Você primeiro em ' + n + ' partidas', v: C => C.self, go: 'data-ar="open:self"' },
   { id: 'analise', cat: 'habito', ic: 'lupa', goal: () => 3, t: n => 'Analise ' + n + ' partidas desta semana', v: C => C.analyzed, go: 'href="#partidas"' }
 ];

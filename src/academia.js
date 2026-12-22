@@ -457,7 +457,7 @@ ARX.lib = {
   },
   solved() {
     const A = S.arena; A.done = true; AR.setLive(null); AR.setMarks(A.last ? { last: A.last, ok: A.last[1] } : {});
-    if (!A.fail) { this.rate(1); A.ok++; A.run++; haptic('ok'); act('lib'); if (A.run && A.run % 5 === 0) sparkle($('#arPanel')); } else A.run = 0;
+    if (!A.fail) { this.rate(1); A.ok++; A.run++; haptic('ok'); act('lib'); if (A.run && A.run % 5 === 0) sparkle($('#arPanel')); } else { A.run = 0; act('feito'); }
     A.n++; A.msg = ''; this.panel();
   },
   async solution() {

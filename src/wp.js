@@ -133,7 +133,7 @@ document.addEventListener('pointermove', e => { const w = e.pointerType !== 'tou
 const WPSB = {}; let WPSN = [];
 async function wpSound(p, vol) {
   if (!store.get('snd', true) || !wpHas(p)) return;
-  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); const b = WPSB[p] || (WPSB[p] = await AC.decodeAudioData(unb64(WP.a[p]).buffer)), s = AC.createBufferSource(), g = AC.createGain(); g.gain.value = vol || .8; s.buffer = b; s.connect(g); g.connect(AC.destination); s.start(); WPSN.push(s); s.onended = () => { WPSN = WPSN.filter(x => x !== s); }; } catch (e) { /* sem áudio */ }
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); const b = WPSB[p] || (WPSB[p] = await AC.decodeAudioData(await wpBuf(p))), s = AC.createBufferSource(), g = AC.createGain(); g.gain.value = vol || .8; s.buffer = b; s.connect(g); g.connect(AC.destination); s.start(); WPSN.push(s); s.onended = () => { WPSN = WPSN.filter(x => x !== s); }; } catch (e) { /* sem áudio */ }
 }
 const wpHush = () => { for (const s of WPSN) try { s.stop(); } catch (e) { /* já parou */ } WPSN = []; };
 

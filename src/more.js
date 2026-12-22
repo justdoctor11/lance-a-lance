@@ -21,8 +21,9 @@ function evSide(e, side) {
 const curFen = A => A.fens[A.fens.length - 1];
 const bareKing = (fen, color) => !parseBoard(fen).some(p => p && p.c === color && p.t !== 'k');
 function act(kind, n) {
+  const was = streakOn();
   const a = store.get('act', {}), k = dayKey(new Date()); const d = a[k] = a[k] || {};
-  d[kind] = (d[kind] || 0) + (n || 1); store.set('act', a); cloudPrefsPush();
+  d[kind] = (d[kind] || 0) + (n || 1); store.set('act', a); cloudPrefsPush(); if (!was) streakLit();
 }
 const actOn = (day, kind) => ((store.get('act', {})[dayKey(day)] || {})[kind]) || 0;
 const done = () => store.get('arena', {});
@@ -153,7 +154,7 @@ function renderArena() {
   if (A.lobby) renderLobby(); else if (A.kind === 'cand') candRedraw(); else if (A.kind === 'self') selfDraw(); else arDraw(false);
 }
 function arHead(title, sub) {
-  $('#arHead').innerHTML = '<div class="stack" style="gap:3px;min-width:0"><span class="label">' + esc(S.arena.fi ? (S.arena.fo ? 'Foco da semana' : 'Treino de hoje') : KIND_LAB[S.arena.kind] || 'Treino') + '</span><span class="who">' + esc(title) + '</span>' + (sub ? '<span class="muted" style="font-size:13.5px">' + esc(sub) + '</span>' : '') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap">' + (S.arena.lobby ? '' : (ARX[S.arena.kind] && ARX[S.arena.kind].noLobby ? '' : S.arena.kind === 'bot' ? '' : '<button class="btn small" type="button" data-ar="lobby">Outras posições</button>')) + (ARX[S.arena.kind] ? (ARX[S.arena.kind].back ? '<a class="btn small" href="' + ARX[S.arena.kind].back()[0] + '">' + ARX[S.arena.kind].back()[1] + '</a>' : '<a class="btn small" href="#academia">Voltar à Academia</a>') : S.arena.kind === 'rep' ? '<a class="btn small" href="#repertorio">Voltar ao repertório</a>' : S.arena.kind === 'bot' && S.arena.jr == null ? '<a class="btn small" href="#inicio">Voltar ao início</a>' : (S.arena.kind === 'bot' || (S.jr && S.jr.key === S.arena.key)) ? '<a class="btn small" href="#jornada">Voltar à jornada</a>' : '<a class="btn small" href="#treino">Voltar ao treino</a>') + '</div>';
+  $('#arHead').innerHTML = '<div class="stack" style="gap:3px;min-width:0"><span class="label">' + esc(S.arena.fi ? (S.arena.ga ? 'Guia de treino' : S.arena.fo ? 'Foco da semana' : 'Treino de hoje') : KIND_LAB[S.arena.kind] || 'Treino') + '</span><span class="who">' + esc(title) + '</span>' + (sub ? '<span class="muted" style="font-size:13.5px">' + esc(sub) + '</span>' : '') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap">' + (S.arena.lobby ? '' : (ARX[S.arena.kind] && ARX[S.arena.kind].noLobby ? '' : S.arena.kind === 'bot' ? '' : '<button class="btn small" type="button" data-ar="lobby">Outras posições</button>')) + (ARX[S.arena.kind] ? (ARX[S.arena.kind].back ? '<a class="btn small" href="' + ARX[S.arena.kind].back()[0] + '">' + ARX[S.arena.kind].back()[1] + '</a>' : '<a class="btn small" href="#academia">Voltar à Academia</a>') : S.arena.kind === 'rep' ? '<a class="btn small" href="#repertorio">Voltar ao repertório</a>' : S.arena.kind === 'bot' && S.arena.jr == null ? '<a class="btn small" href="#inicio">Voltar ao início</a>' : (S.arena.kind === 'bot' || (S.jr && S.jr.key === S.arena.key)) ? '<a class="btn small" href="#jornada">Voltar à jornada</a>' : '<a class="btn small" href="#treino">Voltar ao treino</a>') + '</div>';
 }
 function eloSeg() { const v = store.get('arElo', 1600); return '<div class="stack" style="gap:6px"><span class="label">Força do adversário (motor)</span><div class="seg" role="group">' + AR_ELOS.map(([e, t]) => '<button type="button" data-ar="elo:' + e + '" aria-pressed="' + (v === e) + '">' + t + '</button>').join('') + '</div></div>'; }
 function itemRow(x, i, extra) {

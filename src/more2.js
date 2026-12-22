@@ -596,8 +596,9 @@ function quoteTimer() { if (QT) clearInterval(QT); QT = setInterval(() => { if (
 quoteTimer();
 // plano de hoje: a meta de exercícios num anel e as tarefas que mais rendem agora
 function planHtml(casa) {
-  const n = dailyCount(), st = streakDays(), f = Math.min(1, n / GOAL), tasks = [];
-  tasks.push({ done: n >= GOAL, t: 'Resolva ' + GOAL + ' exercícios', d: n >= GOAL ? 'meta de hoje batida' : 'faltam ' + (GOAL - n), a: n >= GOAL || casa ? '' : '<button class="btn small" type="button" data-pz="mine">Treinar</button>' });
+  const n = dailyCount(), st = streakDays(), on = streakOn(), O = guiaOrdem(), gk = O.find(a => !guiaFeito(a)) || O[0], tasks = [];
+  tasks.push({ done: on, t: 'Mantenha a ofensiva', d: on ? 'garantida hoje' : 'basta 1 exercício ou 1 revisão', a: on || casa ? '' : '<button class="btn small" type="button" data-gi="">Treinar</button>' });
+  if (gk) tasks.push({ done: guiaFeito(gk), t: 'Treine ' + GUIA[gk].t.toLowerCase(), d: gk === O[0] ? 'o que mais te custa pontos' : 'o próximo do seu guia', a: guiaFeito(gk) || casa ? '' : '<button class="btn small" type="button" data-gi="' + gk + '">Treinar</button>' });
   const due = repReady() ? repDue() : null;
   if (due != null) tasks.push({ done: due === 0, t: due ? 'Revise o repertório' : 'Repertório em dia', d: due ? due + (due === 1 ? ' posição pendente' : ' posições pendentes') : 'nada pendente hoje', a: due ? '<button class="btn small" type="button" data-ar="open:rep">Revisar</button>' : '' });
   const g = S.games[0];
@@ -605,9 +606,9 @@ function planHtml(casa) {
     if (!S.an[g.id]) tasks.push({ done: false, t: 'Analise a última partida', d: 'vs ' + esc(g.opp), a: '<button class="btn small" type="button" data-analyze="' + g.id + '">Analisar</button>' });
     else { const did = store.get('self', {})[g.id]; tasks.push({ done: !!did, t: 'Você primeiro na última partida', d: did ? 'autocrítica de ' + did.s + '%' : 'ache seus erros antes do motor', a: did ? '' : '<button class="btn small" type="button" data-self-game="' + g.id + '">Começar</button>' }); }
   }
-  const ok = tasks.filter(x => x.done).length;
-  return '<div class="plan-head"><svg class="plan-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="32" cy="32" r="27" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + (f * 169.6).toFixed(1) + ' 169.6" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle">' + n + '</text></svg>' +
-    '<div class="stack" style="gap:2px;min-width:0"><span class="label">Plano de hoje</span><b>' + ok + ' de ' + tasks.length + ' feitos</b><span class="muted" style="font-size:12.5px">' + n + ' de ' + GOAL + ' exercícios' + (st > 1 ? ' · ' + st + ' dias seguidos' : '') + '</span></div></div>' +
+  const ok = tasks.filter(x => x.done).length, f = ok / tasks.length;
+  return '<div class="plan-head"><svg class="plan-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="32" cy="32" r="27" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + (f * 169.6).toFixed(1) + ' 169.6" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle">' + ok + '</text></svg>' +
+    '<div class="stack" style="gap:2px;min-width:0"><span class="label">Plano de hoje</span><b>' + ok + ' de ' + tasks.length + ' feitos</b><span class="muted" style="font-size:12.5px">' + plN(n, 'exercício', 'exercícios') + ' hoje' + (st > 1 ? ' · ' + st + ' dias de ofensiva' : '') + '</span></div></div>' +
     '<ul class="plan-list">' + tasks.map(x => '<li class="' + (x.done ? 'done' : '') + '"><span class="ck" aria-hidden="true"></span><span class="stack" style="gap:1px;min-width:0;flex:1"><b>' + x.t + '</b><span class="muted">' + x.d + '</span></span>' + x.a + '</li>').join('') + '</ul>';
 }
 // saudação e resumo do dia: usados pelo Painel e pelo Início

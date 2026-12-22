@@ -57,21 +57,22 @@ function treinarAgora() {
   const F = fichaFalta(), left = F.filter(x => x[1]);
   if (left.length) return fichaGo(left);
   if (F.length) return fichaGo(F.map(([k]) => [k, Math.min(5, ficha().n)]), { sub0: 'Rodada extra' });
+  if (guiaTop()) return guiaGo();
   if (focoNow()) return focoGo();
   fichaGo([['mateIn1', 3], ['hangingPiece', 4], ['fork', 3]], { title: 'Treino do dia', mix: 1 });
 }
 function fichaMark(A) {
-  const k = A.p.tema, d = fichaDia(); if (!A.fo) { d.c[k] = (d.c[k] || 0) + 1; if (!A.fail) d.ok[k] = (d.ok[k] || 0) + 1; store.set('fichaD', d); }
+  const k = A.p.tema, d = fichaDia(); if (!A.fo && !A.ga) { d.c[k] = (d.c[k] || 0) + 1; if (!A.fail) d.ok[k] = (d.ok[k] || 0) + 1; store.set('fichaD', d); }
   const s = store.get('temaSc', {}), v = s[k] = s[k] || [0, 0]; v[1]++; if (!A.fail) v[0]++; store.set('temaSc', s);
   A.tf[k] = (A.tf[k] || 0) + 1; if (!A.fail) A.tp[k] = (A.tp[k] || 0) + 1;
-  if (!A.fail) bumpDaily(); if (A.fo) focoMark();
+  if (!A.fail) bumpDaily(); if (A.fo) focoMark(); if (A.ga) guiaMark(A.ga, 'th');
 }
 /* quem pula ou vê a solução ganha outro do mesmo tema no lugar, para a série fechar */
 function fichaRepoe(A) { const k = A.p && A.p.tema, p = k && temaPick(k, A.used); if (!p) return; let i = A.qi; while (i < A.q.length && A.q[i].tema === k) i++; A.q.splice(i, 0, p); }
 {
   const C = ARX.col, solved = C.solved, panel = C.panel, act0 = C.action, nav = C.nav, back = C.back, end = C.endPanel, start = C.start;
-  C.nav = () => S.arena && S.arena.fi ? 'ficha' : nav();
-  C.back = () => S.arena && S.arena.fi ? (S.arena.fo ? ['#inicio', 'Voltar ao início'] : ['#ficha', 'Voltar à ficha']) : back();
+  C.nav = () => S.arena && S.arena.ga ? 'guia' : S.arena && S.arena.fi ? 'ficha' : nav();
+  C.back = () => S.arena && S.arena.fi ? (S.arena.ga ? ['#guia', 'Voltar ao guia'] : S.arena.fo ? ['#inicio', 'Voltar ao início'] : ['#ficha', 'Voltar à ficha']) : back();
   C.start = function () { const A = S.arena; if (A && A.fi) { A.tf = {}; A.tp = {}; } return start.call(this); };
   C.solved = function () { const A = S.arena; if (A.fi && !A.done) fichaMark(A); solved.call(this); };
   C.panel = function () { const A = S.arena; if (!A || !A.fi || A.end) return panel.call(this); if (A.kind === 'col') acPanel(fichaPanel(A)); };
@@ -87,10 +88,11 @@ function fichaPanel(A) {
   return h + '<div class="flist">' + A.tk.map(k => fRow(k, A.tf[k] || 0, A.tn[k], '', !A.mix && !A.done && A.p && A.p.tema === k)).join('') + '</div><p class="muted" style="font-size:12.5px">Seu rating de exercícios: <b class="mono" style="color:var(--ink)">' + libRating() + '</b>' + (A.d != null ? ' (' + (A.d >= 0 ? '+' : '−') + Math.abs(A.d) + ')' : '') + '</p>';
 }
 function fichaFim(A) {
+  const gx = A.ga && (guiaPasso(A.ga) ? A.ga : guiaOrdem().find(a => !guiaFeito(a))), gp = gx && guiaPasso(gx);
   const sum = o => A.tk.reduce((s, k) => s + (o[k] || 0), 0), worst = A.tk.filter(k => A.tf[k] >= 3).sort((a, b) => (A.tp[a] || 0) / A.tf[a] - (A.tp[b] || 0) / A.tf[b])[0];
-  return '<div class="qend">' + ic3('medalha', 76) + '<b>' + (A.fo ? 'Treino do foco feito' : 'Treino completo') + '</b><span class="muted">' + sum(A.tp) + ' de ' + sum(A.tf) + ' de primeira</span></div><div class="flist">' + A.tk.map(k => '<div class="frow ok"><span class="fbox">' + li('check', 14, 2.4) + '</span><b>' + esc(temaNome(k)) + '</b><em>' + (A.tp[k] || 0) + ' de ' + (A.tf[k] || 0) + '</em></div>').join('') + '</div>' +
+  return '<div class="qend">' + ic3('medalha', 76) + '<b>' + (A.fo && !A.ga ? 'Treino do foco feito' : 'Treino completo') + '</b><span class="muted">' + sum(A.tp) + ' de ' + sum(A.tf) + ' de primeira</span></div><div class="flist">' + A.tk.map(k => '<div class="frow ok"><span class="fbox">' + li('check', 14, 2.4) + '</span><b>' + esc(temaNome(k)) + '</b><em>' + (A.tp[k] || 0) + ' de ' + (A.tf[k] || 0) + '</em></div>').join('') + '</div>' +
     (worst && (A.tp[worst] || 0) / A.tf[worst] < .6 ? '<p class="muted" style="font-size:13.5px">' + esc(temaNome(worst)) + ' foi o mais difícil hoje. Vale repetir amanhã.</p>' : '') +
-    '<div class="vxacts" style="justify-content:center"><a class="btn primary" href="#' + (A.fo ? 'inicio' : 'ficha') + '">' + (A.fo ? 'Voltar ao início' : 'Voltar à ficha') + '</a><button class="btn" type="button" data-fmais="' + (A.fo ? 'foco' : 'ficha') + '">Mais uma rodada</button></div>';
+    (A.ga ? (gp ? '<p class="muted" style="text-align:center">Próximo passo em ' + GUIA[gx].t + ': ' + esc(gp.d) + '.</p>' : '') + '<div class="vxacts" style="justify-content:center">' + (gp ? '<button class="btn primary" type="button" data-gis="' + gx + ':' + gp.id + '">' + gp.t + '</button>' : '') + '<a class="btn' + (gp ? '' : ' primary') + '" href="#guia">Voltar ao guia</a></div>' : '') + (A.ga ? '' : '<div class="vxacts" style="justify-content:center"><a class="btn primary" href="#' + (A.fo ? 'inicio' : 'ficha') + '">' + (A.fo ? 'Voltar ao início' : 'Voltar à ficha') + '</a><button class="btn" type="button" data-fmais="' + (A.fo ? 'foco' : 'ficha') + '">Mais uma rodada</button></div>');
 }
 
 /* ---------- buscar mais no Lichess (sem conta) ---------- */
@@ -204,7 +206,7 @@ function treinoCard() {
 function renderTodos() {
   const row = (ic, t, d, a) => '<' + (a[0] === 'h' ? 'a' : 'button type="button"') + ' class="prow" ' + a + '><span class="pic">' + ic + '</span><span class="prow-t"><b>' + t + '</b><span>' + d + '</span></span>' + li('seta', 22) + '</' + (a[0] === 'h' ? 'a' : 'button') + '>', sec = (t, L) => '<section><h2 class="sec2">' + t + '</h2><div class="plist card2">' + L.map(x => row(...x)).join('') + '</div></section>';
   $('#tdMain').innerHTML = '<div class="pghead"><button class="rback" type="button" data-back aria-label="Voltar">' + li('volta', 22) + '</button><h1>Todos os treinos</h1></div><div class="tdg">' +
-    sec('Exercícios', [[li('quebra', 24), 'Ficha de treino', 'Escolha os temas e treine só eles', 'href="#ficha"'], [li('alvo', 24), 'Seus erros, de novo', 'Posições das suas partidas', 'data-pz="mine"'], [li('bussola', 24), 'Coleções', 'Prontas ou criadas por você', 'href="#descobrir"'], [li('capelo', 24), 'Academia', 'Aulas, finais e visão de tabuleiro', 'href="#academia"'], [li('livro', 24), 'Biblioteca', 'Livros e estudos com revisão', 'href="#biblioteca"'], [li('rep', 24), 'Repertório', 'As suas aberturas', 'href="#repertorio"'], [li('grade', 24), 'Outros modos', 'Plano da semana, desafio e mais', 'href="#treino"']]) +
+    sec('Exercícios', [[li('alvo', 24), 'Guia de treino', 'O que treinar, com base nos seus erros', 'href="#guia"'], [li('quebra', 24), 'Ficha de treino', 'Escolha os temas e treine só eles', 'href="#ficha"'], [li('rep', 24), 'Seus erros, de novo', 'Posições das suas partidas', 'data-pz="mine"'], [li('bussola', 24), 'Coleções', 'Prontas ou criadas por você', 'href="#descobrir"'], [li('capelo', 24), 'Academia', 'Aulas, finais e visão de tabuleiro', 'href="#academia"'], [li('livro', 24), 'Biblioteca', 'Livros e estudos com revisão', 'href="#biblioteca"'], [li('rep', 24), 'Repertório', 'As suas aberturas', 'href="#repertorio"'], [li('grade', 24), 'Outros modos', 'Plano da semana, desafio e mais', 'href="#treino"']]) +
     sec('Jogar', [[li('cerebro', 24), 'Contra o computador', 'Stockfish ou Maia, no nível que quiser', 'data-playset="sf"'], [li('formas', 24), 'Com um amigo', 'Os dois neste aparelho', 'href="#mesa/amigo"'], [li('relogio', 24), 'Treino de relógio', 'Com meta de tempo', 'data-ar="open:clock"'], [li('trofeu', 24), 'Vitórias que escaparam', 'Recomece das suas partidas', 'data-ar="open:convert"'], [li('bandeira', 24), 'Jornada', 'O caminho do peão, terra por terra', 'href="#jornada"']]) +
     sec('Partidas e ferramentas', [[li('busca', 24), 'Revisar uma partida', 'Precisão, símbolos e o treinador', 'href="#analise"'], [li('mais', 24), 'Gravador', 'Anote uma partida lance a lance', 'href="#mesa/gravador"'], [li('relogio', 24), 'Relógio de xadrez', 'Para jogar no tabuleiro de verdade', 'href="#relogio"'], [li('estrela', 24), 'Compartilhar', 'Cartão da última partida analisada', 'data-sharelast']]) +
     '<section><h2 class="sec2">Hoje</h2>' + hojeHtml(S.games[0]) + '</section><section>' + conqHtml() + '</section></div>';

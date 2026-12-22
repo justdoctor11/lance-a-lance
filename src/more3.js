@@ -74,7 +74,7 @@ function repRecord(key, ok) {
   else { e.err++; e.b = 0; e.d = Date.now() + 10 * 60000; }
   s[key] = e; store.set('rep', s);
   if (isNew) { const nw = store.get('repNew', {}), dk = dayKey(new Date()); nw[dk] = (nw[dk] || 0) + 1; store.set('repNew', nw); }
-  act('rep');
+  act('rep'); if (S.arena && S.arena.mode === 'linha') guiaMark('furo', 'linha');
 }
 var repNewLeft = () => Math.max(0, REP_NEW - (store.get('repNew', {})[dayKey(new Date())] || 0));
 function repPool(col) { return REPT ? REPT.cards.filter(x => col === 'all' || x.c === col) : []; }
@@ -127,12 +127,13 @@ function repLobby() {
 }
 async function repStart(mode) {
   await repBuild(); const col = store.get('repCol', 'all');
-  const q = mode === 'weak' ? repWeak(col).map(x => x.key) : repQueue(col);
-  if (!q.length) { toast('Nada para revisar agora'); return; }
+  const F = S.repLine, lin = x => { const a = x.path.join(' ') + ' ', b = F.path.join(' ') + ' '; return x.c === F.c && x.path.length && (a.startsWith(b) || b.startsWith(a)); };
+  const q = mode === 'linha' ? repPool('all').filter(lin).slice(0, 12).map(x => x.key) : mode === 'weak' ? repWeak(col).map(x => x.key) : repQueue(col);
+  if (!q.length) { if (mode !== 'linha') toast('Nada para revisar agora'); return false; }
   stopArenaTimers();
-  S.arena = { kind: 'rep', lobby: false, q, i: 0, ok: 0, miss: 0, ans: null, retried: {}, mode, title: 'Repertório', sub: mode === 'weak' ? 'As posições que mais escapam' : 'Revisão de hoje' };
+  S.arena = { kind: 'rep', lobby: false, q, i: 0, ok: 0, miss: 0, ans: null, retried: {}, mode, title: 'Repertório', sub: mode === 'linha' ? 'A linha que mais escapa' : mode === 'weak' ? 'As posições que mais escapam' : 'Revisão de hoje' };
   arBoard(); AR.setArrows([]); $('#arClkTop').innerHTML = ''; $('#arClkBot').innerHTML = '';
-  repDraw();
+  repDraw(); return true;
 }
 var repCard = () => { const A = S.arena; return A && REPT ? REPT.byKey.get(A.q[A.i]) : null; };
 function repDraw() {
@@ -529,15 +530,15 @@ async function gsAction(a) {
 }
 
 /* ---------- lembrete do dia (Android) e widget na tela inicial ---------- */
-function todayDone() { return dailyCount() >= GOAL; }
+function todayDone() { return streakOn(); }
 function remText(first) {
-  const sk = streakDays(), due = repToday(), left = Math.max(0, GOAL - dailyCount());
+  const sk = streakDays(), due = repToday();
   const bits = [];
   if (first) {
     if (sk > 0) bits.push((todayDone() ? 'Sequência de ' : 'Sua sequência de ') + sk + ' dia' + (sk > 1 ? 's' : '') + (todayDone() ? '' : ' continua se você treinar hoje'));
-    bits.push(left + ' exercício' + (left === 1 ? '' : 's') + ' para a meta do dia');
+    if (!todayDone()) bits.push('1 exercício ou 1 revisão já basta');
     if (due) bits.push(due + ' posiç' + (due > 1 ? 'ões' : 'ão') + ' do repertório para treinar');
-  } else bits.push('Hora do treino: a meta do dia e as revisões do repertório levam uns 15 minutos');
+  } else bits.push('Hora do treino: 1 exercício ou 1 revisão já mantém a sua ofensiva');
   return bits.join(' · ') + '.';
 }
 var REMT = 0;
