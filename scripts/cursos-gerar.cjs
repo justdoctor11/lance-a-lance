@@ -3,7 +3,7 @@
 // Uso: node scripts/cursos-gerar.cjs <pasta com arvore.json, eco.json, erros.json, exerc.json>
 const fs = require('fs'), path = require('path'), W = path.resolve(process.argv[2]), R = path.resolve(__dirname, '..');
 globalThis.window = globalThis; const { Chess } = require(path.join(W, 'chess.cjs')), J = f => JSON.parse(fs.readFileSync(path.join(W, f), 'utf8'));
-const T = J('arvore.json'), ECO = J('eco.json'), ERR = J('erros.json'), EX = J('exerc.json'), LIN = J('linhas.json'), C = require('./cursos-ler.cjs')(path.join(R, 'data/aberturas'));
+const T = J('arvore.json'), ECO = J('eco.json'), ERR = J('erros.json'), EX = J('exerc.json'), LIN = J('linhas.json'), AEV = J('aulas.json'), AULAS = require('../data/aulas-abertura.cjs'), { lances } = require('./cursos-ler.cjs'), C = require('./cursos-ler.cjs')(path.join(R, 'data/aberturas'));
 const K = f => f.split(' ').slice(0, 3).join(' '), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const nf = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.'), pc = x => x.toFixed(x < 10 && x % 1 ? 1 : 0).replace('.', ',');
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
@@ -57,6 +57,18 @@ for (const c of C) {
   if (o.n >= 100 && top.length) ch1.push({ id: id('pratica'), k: 'c', title: 'O que se joga na prática', fen, ar: top.slice(0, 3).map((x, i) => arr(p, x[0], 'gby'[i])),
     html: '<p>' + nf(o.n) + ' partidas desta posição na amostra: as brancas fizeram <b>' + pc(wr) + '%</b> dos pontos e as pretas, <b>' + pc(100 - wr) + '%</b>. O que as ' + SD[turn] + ' escolhem agora:</p><table class="ab-tb"><thead><tr><th>Lance</th><th>Jogado</th><th>Pontos das ' + SD[turn] + '</th></tr></thead><tbody>' + top.map(([m, h]) => { const s = (h[1] + h[2] / 2) / h[0] * 100, v = turn === 'w' ? s : 100 - s, e = est(m); return '<tr><td><b>' + esc(num(c.m.length, br(m))) + '</b>' + (e ? '<small>' + esc(e) + '</small>' : '') + '</td><td>' + pc(h[0] / o.n * 100) + '%</td><td><i style="--v:' + v.toFixed(0) + '%"></i>' + pc(v) + '%</td></tr>'; }).join('') + '</tbody></table>' });
   const ch = [{ id: 'ideia', title: 'A ideia da abertura', it: ch1 }, { id: 'linhas', title: 'Linhas principais', it: c.L.map(l => Object.assign({ id: id('l-' + slug(l.t)), title: l.t }, lin(l))) }];
+  // aulas interativas escritas para o app (data/aulas-abertura.cjs), com avaliação do motor em aulas.json
+  const AU = AULAS[c.id];
+  if (AU) {
+    const cap = AU.t.map(q => { const L = q.de.split(' '), p = play(L), f = p.fen(); if (q.k === 'Q') { const s = parseInt(hash(q.t), 36) % 3, o = [0, 1, 2].map(i => q.o[(i + s) % 3]); return { id: id('q-' + slug(q.t)), k: 'q', title: q.t, fen: f, flip: c.side === 'b' ? 1 : 0, q: txt(q.q), opts: o.map(txt), a: o.indexOf(q.o[0]), why: txt(q.w) }; }
+      const w = {}; for (const k in q.no) w[k] = txt(q.no[k]); return { id: id('d-' + slug(q.t)), k: 'p', title: q.t, fen: f, pre: q.pre, sol: q.sol.split(' ').map(s => ({ s })), goal: txt(q.q), hint: txt(q.d), wrong: w, idea: txt(q.i) }; });
+    ch.push({ id: 'treinador', title: 'Desafios do treinador', lead: 'Uma pergunta por vez, com dica e a explicação de cada erro comum.', it: cap });
+    ch.push({ id: 'criativas', title: 'Ideias criativas', lead: 'Planos menos conhecidos, conferidos no Stockfish 19. Os que pedem mais cuidado estão avisados.', it: AU.i.map(q => { const mv = lances(q.mv); let k = 0; const p = new Chess(), s0 = mv.map(m => m.s); for (const m of mv) { p.move(m.s); if (m.c) m.c = txt(m.c); }
+      const cp = AEV[s0.join(' ')], a = cp / 100 * (c.side === 'w' ? 1 : -1), L = mv[mv.length - 1]; let e = Math.abs(a) < .25 ? 'O motor dá posição igual.' : 'O motor dá ' + (a > 0 ? '+' : '−') + Math.abs(a).toFixed(1).replace('.', ',') + (a > 0 ? ' para você.' : a < -.9 ? ' contra você: arriscado, melhor em partidas rápidas.' : ' contra você: jogável, mas exige precisão.');
+      const o = pos.get(K(p.fen())); if (o && o.n >= 40) { const x = (o.w + o.d / 2) / o.n * 100; e += ' Na amostra de partidas reais, o seu lado fez ' + pc(Math.round(c.side === 'w' ? x : 100 - x)) + '% dos pontos em ' + nf(o.n) + ' partidas.'; } L.c = (L.c ? L.c + ' ' : '') + e;
+      return { id: id('i-' + slug(q.t)), k: 'l', title: txt(q.t), side: c.side, ask: 'all', mv }; }) });
+    ch.push({ id: 'modelo', title: 'Partidas-modelo', lead: 'Partidas reais comentadas. Nos lances-chave, você joga no lugar do mestre.', it: AU.m.map(q => ({ id: id('m-' + slug(q.t)), k: 'l', title: q.t, who: q.who, tx: txt(q.tx), side: q.side, ask: 'key', mv: lances(q.mv).map(m => { const o = { s: m.s.replace('^', '') }; if (m.s.includes('^')) o.key = 1; if (m.c) o.c = txt(m.c); return o; }) })) });
+  }
   // respostas mais comuns nas partidas reais, com a escolha conferida no motor (linhas.json)
   const vt = new Set(), pr = (LIN[c.id] || []).filter(x => x.cp > -130 || c.id === 'englund').map(x => {
     const g = new Chess(); let nm = '', k0 = K(fen); x.mv.forEach((m, i) => { g.move(m); const e = i >= x.i && ECON.get(K(g.fen())); if (e) nm = e; });

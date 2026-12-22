@@ -93,6 +93,7 @@ Como funciona: cada envio ao ramo `main` gera o pacote do app no ramo `updates`.
 ## Cursos de abertura, revisão FSRS, ginásio de finais e Stockfish 19
 
 - **61 cursos de abertura** (Biblioteca → Aberturas): ideia, planos, linhas principais, o que você vai enfrentar, armadilhas, erros reais e todas as variantes com nome. Os textos estão em `data/aberturas/*.txt` e são próprios. As porcentagens vêm do banco aberto do Lichess (CC0), entre 1200 e 2400. `node scripts/cursos-gerar.cjs <pasta>` monta `data/aberturas.json`.
+- **Aulas interativas** (Escocesa, contra a Escandinava, Escandinava, Englund e Albin): desafios do treinador, ideias criativas e partidas-modelo. Os textos são próprios (`data/aulas-abertura.cjs`); as partidas vêm do banco de mestres do Lichess e as avaliações, do Stockfish 19.
 - **Enciclopédia**: 3.865 linhas com nome, com busca por nome, código ou lances.
 - **Revisão FSRS**: erros, repertório e cursos usam o mesmo agendador (`src/revisoes.js`). O progresso antigo é aproveitado na primeira revisão de cada item. Em **Ajustes → Revisões** dá para escolher mais leve ou mais firme.
 - **Ginásio de finais** (Descobrir → Finais): posições geradas por `scripts/finais-gerar.cjs` e conferidas uma a uma na tabela de finais do Lichess.

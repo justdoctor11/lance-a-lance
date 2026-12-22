@@ -18,3 +18,4 @@ module.exports = function ler(dir) {
   }
   return C;
 };
+module.exports.lances = lances;

@@ -982,7 +982,7 @@ BRUN.q = s => {
   const R = {
     start() {
       bpCtrls([]); const B = bpB();
-      if (it.fen) { B.setFlip(it.fen.split(' ')[1] === 'b'); bpShow(it.fen, { ar: it.ar }); }
+      if (it.fen) { B.setFlip(it.flip != null ? !!it.flip : it.fen.split(' ')[1] === 'b'); bpShow(it.fen, { ar: it.ar }); }
       this.panel();
     },
     panel() {
