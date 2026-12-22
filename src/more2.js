@@ -311,6 +311,7 @@ async function maiaMove(fen, elo) {
 }
 function maiaUi() {
   const el = $('#maiaBox'); if (el) el.innerHTML = maiaBoxHtml();
+  const gh = $('#giHum'); if (gh) gh.innerHTML = guiaHumHtml(); if (maiaReady()) guiaHumGo();
   const ab = $('#maiaAn'); if (ab && S.view === 'analise') ab.innerHTML = maiaAnHtml();
 }
 function maiaBoxHtml() {

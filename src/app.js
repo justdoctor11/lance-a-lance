@@ -727,7 +727,7 @@ function arrowPts(x1, y1, x2, y2) {
 }
 
 /* ---------- motor no navegador ---------- */
-const Engine = {
+const mkEngine = () => ({
   w: null, ready: null, busy: Promise.resolve(), h: null, elo: 0,
   init() {
     if (!this.ready) this.ready = this.start('engine/sf.js').catch(() => this.start('engine/sf-asm.js'));
@@ -761,19 +761,54 @@ const Engine = {
       this.w.postMessage('position fen ' + fen); this.w.postMessage('go movetime ' + ms);
     });
     const p = this.busy.then(run); this.busy = p.catch(() => {}); return p;
+  },
+  quit() { if (this.w) this.w.terminate(); this.w = null; this.ready = null; this.h = null; }
+});
+const Engine = mkEngine();
+/* análise em paralelo: no computador, até três motores dividem as posições de uma partida e o principal
+   fica livre para jogar; no celular segue um só, pela bateria. Cada posição recebe o mesmo tempo de sempre. */
+const EPOOL = { L: null, use: 0, t: 0 };
+function epoolN() {
+  if (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) return 1;
+  const c = navigator.hardwareConcurrency || 2, m = navigator.deviceMemory || 8; return m < 4 || c < 4 ? 1 : c < 8 ? 2 : 3;
+}
+async function epoolGet() {
+  const n = epoolN(); if (n < 2) { await Engine.init(); return [Engine]; }
+  if (!EPOOL.L) EPOOL.L = Promise.all(Array.from({ length: n }, async () => { const e = mkEngine(); try { await e.init(); return e; } catch (x) { return null; } })).then(L => L.filter(Boolean));
+  const L = (await EPOOL.L).filter(e => e.w); if (L.length) return L;
+  EPOOL.L = null; await Engine.init(); return [Engine];
+}
+/* avalia várias posições: job(j) devolve o FEN (ou null para pular); done(j, r) recebe cada resultado */
+async function epoolRun(n, ms, job, done) {
+  EPOOL.use++; clearTimeout(EPOOL.t);
+  try {
+    const L = await epoolGet(), volta = []; let next = 0;
+    const um = async (e, k) => {
+      for (;;) {
+        while (k && S.view === 'arena') await sleep(400); // jogando: só um motor trabalha por trás
+        const j = volta.length ? volta.pop() : next < n ? next++ : -1; if (j < 0) return;
+        const fen = job(j); if (!fen) { done(j, null); continue; }
+        const r = await Promise.race([e.go(fen, ms), sleep(ms * 6 + 10000)]);
+        if (!r) { volta.push(j); if (e !== Engine) e.quit(); throw new Error('motor parado'); }
+        done(j, r);
+      }
+    };
+    const R = await Promise.allSettled(L.map(um)); if (R.every(x => x.status === 'rejected')) throw R[0].reason;
+    if (volta.length) { await Engine.init(); await um(Engine, 0); }
+  } finally {
+    if (!--EPOOL.use) EPOOL.t = setTimeout(async () => { const L = EPOOL.L; if (!L || EPOOL.use) return; EPOOL.L = null; (await L).forEach(e => e.quit()); }, 45000);
   }
-};
+}
 const ANALYZING = new Map();
 async function analyzeGame(g, onProg) {
   if (ANALYZING.has(g.id)) return ANALYZING.get(g.id);
   const job = (async () => {
-    await Engine.init(); const P = prep(g); const evs = [];
-    for (let i = 0; i < P.fens.length; i++) {
+    const P = prep(g), N = P.fens.length, evs = new Array(N); let feitas = 0;
+    await epoolRun(N, 220, i => {
       let c; try { c = new Chess(P.fens[i]); } catch (e) { c = null; }
-      if (c && c.isGameOver()) evs.push(c.isCheckmate() ? [null, 0, null, '', c.turn()] : [0, null, null, '', null]);
-      else { const r = await Engine.go(P.fens[i], 220); evs.push([r.cp, r.mate, r.best, r.pv.join(' '), null]); }
-      if (onProg) onProg((i + 1) / P.fens.length * .8);
-    }
+      if (c && c.isGameOver()) { evs[i] = c.isCheckmate() ? [null, 0, null, '', c.turn()] : [0, null, null, '', null]; return null; }
+      return P.fens[i];
+    }, (i, r) => { if (r) evs[i] = [r.cp, r.mate, r.best, r.pv.join(' '), null]; if (onProg) onProg(++feitas / N * .8); });
     S.an[g.id] = evs;
     MEM.an = MEM.an || {}; MEM.an[g.id] = evs; kv.set('an', MEM.an); setTimeout(cloudPushLocalAn, 0); gsSchedule();
     attachAnalysis(P); TRAIN = null; gpTouch(g);
@@ -2154,7 +2189,7 @@ function setPzMode(mode, arg) {
   else if (mode === 'crit') { const q = critQueue(); S.pzQueue = q.filter(p => !solved[p.key]).concat(q.filter(p => solved[p.key])); }
   else if (mode === 'punish') { const q = punishQueue(); S.pzQueue = q.filter(p => !solved[p.key]).concat(q.filter(p => solved[p.key])); }
   else if (mode === 'timed') { S.pzQueue = rushQueue(T); S.tm = { ok: 0, miss: 0, lives: 3, combo: 0, top: 0, bonus: 0, end: Date.now() + 180000, over: false }; startTimer(); }
-  else if (mode === 'area') { const q = T.puzzles.filter(p => p.a.includes(S.pzArea)); S.pzQueue = q.filter(p => !solved[p.key]).concat(q.filter(p => solved[p.key])); }
+  else if (mode === 'area') { const q = T.puzzles.filter(p => p.a.includes(S.pzArea)).map((p, i) => [guiaNivel(p.gid, p.ply, p.best), i, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]); S.pzQueue = q.filter(p => !solved[p.key]).concat(q.filter(p => solved[p.key])); }
   else S.pzQueue = guiaSort(T.puzzles.filter(p => !solved[p.key])).concat(T.puzzles.filter(p => solved[p.key]));
   // vindo do guia, o tabuleiro aparece direto, sem a lista de coleções por cima
   const mn = $('#trMine'); if (mn) mn.hidden = mode === 'area';
@@ -2304,7 +2339,7 @@ async function tryPuzzleMove(from, to) {
     const solved = store.get('solved', {}); solved[PZ.p.key] = 1; store.set('solved', solved);
     if (PZ.first) srsRecord(PZ.p.key, true); bumpDaily(); if (S.pzMode === 'area') guiaMark(S.pzArea, 'mine'); renderGoal(); haptic('ok');
     if (PZ.p.kind === 'punish') act('punish'); else if (PZ.p.fen) act('theory'); if (store.get('blind', 'off') !== 'off') act('blind');
-    fb.className = 'fb ok'; fb.textContent = (good === 'alt' ? fig(m.san) + ' também funciona: o motor avalia quase igual ao melhor lance. ' : 'Isso! ' + fig(m.san) + ' é o lance do motor. ') + explainBest() + (S.pzMode === 'review' ? ' ' + reviewNote() : '');
+    fb.className = 'fb ok'; fb.textContent = (good === 'alt' ? fig(m.san) + ' também funciona: o motor avalia quase igual ao melhor lance. ' : 'Isso! ' + fig(m.san) + ' é o lance do motor. ') + explainBest() + guiaHumTxt(PZ.p) + (S.pzMode === 'review' ? ' ' + reviewNote() : '');
     // fora da Corrida: segue a linha do motor até o mate, o ganho de material ou 3 lances seus
     if (S.pzMode !== 'timed') { const eb = pzEv(), rest = good === 'best' ? (eb.pv || []).slice(1) : (cur.altPv || []); if (lineStart(cur, c.fen(), rest, m)) { renderPzCount(); return; } }
     if (S.pzMode === 'timed') { rushHit(); setTimeout(() => { if (!S.tm.over && PZ === cur) { S.puz++; loadPuzzle(); } }, 450); }
@@ -2401,7 +2436,7 @@ async function puzzleSolution() {
   PZ.done = true; blindReveal(); PB.setLive(null);
   if (S.pzMode === 'timed' && S.tm && !S.tm.over) { rushMiss(); if (S.tm.over) return; }
   const eb = pzEv(); const l = lineSan(PZ.fen, eb.pv.length ? eb.pv : [eb.best], 6);
-  const fb = $('#pzFb'); fb.className = 'fb hint'; fb.textContent = 'Solução: ' + explainBest() + (S.pzMode === 'review' ? ' ' + reviewNote() : '');
+  const fb = $('#pzFb'); fb.className = 'fb hint'; fb.textContent = 'Solução: ' + explainBest() + guiaHumTxt(PZ.p) + (S.pzMode === 'review' ? ' ' + reviewNote() : '');
   PB.setPosition(PZ.fen, false); renderPzCount();
   const key = PZ.p.key;
   for (const x of l) { await sleep(650); if (!PZ || PZ.p.key !== key) return; PB.setPosition(x.m.after, true); PB.setMarks({ last: [x.m.from, x.m.to] }); }

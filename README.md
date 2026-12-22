@@ -112,6 +112,9 @@ Chegam pela atualização automática, sem reinstalar.
 - **Lances candidatos**: em posições difíceis das suas partidas, você lista de 2 a 3 lances no tabuleiro, escolhe um e o motor revela as melhores linhas. Treina o hábito de comparar opções antes de jogar.
 - **Você primeiro**: antes de abrir o motor, você percorre a partida, marca onde acha que errou e escreve o que aprendeu. O app compara com o motor e dá uma nota à sua autocrítica.
 - **Guia de treino**: lê os erros das suas últimas 40 partidas analisadas (fundamentos, táticas, mates, aberturas, furos no repertório, estratégia, finais e relógio), mostra o que mais custou pontos e monta os passos: refazer os seus erros, treinar o tema e ler a aula.
+- **Nome dos golpes**: o guia diz se o que mais custa é peça pendurada, garfo, cravada, desvio e outros temas. O acerto das regras contra os exercícios do app sai com `node scripts/confere-temas.mjs`.
+- **Erros do seu nível**: com o Maia baixado (58 MB, opcional), os erros que jogadores do seu rating costumam evitar vêm primeiro no treino.
+- **Análise em paralelo**: no computador, até três motores dividem as posições de cada partida. No celular segue um só.
 - **Ofensiva**: 1 exercício ou 1 revisão no dia já conta.
 - **Abertura rápida** (aplicativo 1.4.6): artes e sons ficam em arquivos separados e só carregam quando aparecem.
 - **Painel reorganizado**: só o que fazer agora, em cerca de 3 telas: saudação, o plano de hoje (meta de exercícios num anel e as tarefas do dia), Desafios da semana, a última partida, as 3 prioridades de treino, o rating compacto e o prestígio. As estatísticas foram para a aba Números, agrupadas por tema.

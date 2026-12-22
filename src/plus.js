@@ -23,15 +23,11 @@ async function deepVerify(g, onProg) {
     const raw = S.an[g.id]; if (!raw || deepDone(raw)) return 0;
     const P = prep(g); if (!P.cls) return 0;
     const before = P.cls.map(c => c.k), pos = deepPositions(P), out = raw.slice();
-    await Engine.init();
     let k = 0;
-    for (const j of pos) {
-      let c; try { c = new Chess(P.fens[j]); } catch (e) { continue; }
-      if (c.isGameOver()) continue;
-      const r = await Engine.go(P.fens[j], DEEP_MS);
-      if (r && (r.cp != null || r.mate != null)) out[j] = [r.cp, r.mate, r.best, r.pv.join(' '), null, 1];
+    await epoolRun(pos.length, DEEP_MS, x => { let c; try { c = new Chess(P.fens[pos[x]]); } catch (e) { return null; } return c.isGameOver() ? null : P.fens[pos[x]]; }, (x, r) => {
+      if (r && (r.cp != null || r.mate != null)) out[pos[x]] = [r.cp, r.mate, r.best, r.pv.join(' '), null, 1];
       k++; if (onProg) onProg(k / pos.length);
-    }
+    });
     out[0] = (out[0] || [0, null, null, '', null]).slice(0, 5).concat([2]);
     if (S.an[g.id] !== raw) return 0; // outra análise substituiu esta no meio do caminho
     S.an[g.id] = out; MEM.an = MEM.an || {}; MEM.an[g.id] = out; kv.set('an', MEM.an); setTimeout(cloudPushLocalAn, 0);
