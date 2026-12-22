@@ -558,4 +558,4 @@ function weeklyHtml() {
       (x.done ? '<span class="wk-ok" aria-label="Feito">✓</span>' : x.go ? (x.go.startsWith('href') ? '<a class="btn small" ' + x.go + '>Ir</a>' : '<button class="btn small" type="button" ' + x.go + '>Ir</button>') : '') + '</div>').join('') + '</div>';
 }
 
-function refreshWeekly() { const w = $('#pnWeekly'); if (w && S.view === 'painel') w.innerHTML = weeklyHtml(); }
+function refreshWeekly() { const c = $('#inWeekly'); if (c && S.view === 'inicio') c.innerHTML = weeklyHtml(); const w = $('#pnWeekly'); if (w && S.view === 'painel') w.innerHTML = weeklyHtml(); }

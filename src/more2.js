@@ -579,19 +579,25 @@ const QUOTES = [
   ['Alguns acham que, se o adversário joga uma partida bonita, tudo bem perder. Eu não. É preciso ser implacável.', 'Magnus Carlsen']
 ];
 let QI = null, QT = 0;
-function showQuote(step) {
-  const el = $('#pnQuote'); if (!el) return;
+function quoteHtml() {
   if (QI == null) { const d = new Date(); QI = (d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate()) % QUOTES.length; }
-  else QI = (QI + (step || 1) + QUOTES.length) % QUOTES.length;
   const [t, a] = QUOTES[QI];
-  el.innerHTML = '<blockquote class="qtext">' + esc(t) + '</blockquote><figcaption><span>' + esc(a) + '</span><span class="qnav"><button type="button" data-quote="-1" aria-label="Frase anterior">‹</button><button type="button" data-quote="1" aria-label="Próxima frase">›</button></span></figcaption>';
-  if (el.animate) for (const c of el.querySelectorAll('.qtext,figcaption>span:first-child')) c.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  return '<blockquote class="qtext">' + esc(t) + '</blockquote><figcaption><span>' + esc(a) + '</span><span class="qnav"><button type="button" data-quote="-1" aria-label="Frase anterior">‹</button><button type="button" data-quote="1" aria-label="Próxima frase">›</button></span></figcaption>';
 }
-function quoteTimer() { if (QT) clearInterval(QT); QT = setInterval(() => { if (S.view === 'painel' && !document.hidden) showQuote(1); }, 11000); }
+function showQuote(step) {
+  if (QI != null) QI = (QI + (step == null ? 1 : step) + QUOTES.length) % QUOTES.length;
+  const h = quoteHtml();
+  for (const el of [$('#pnQuote'), $('#inQuote')]) if (el) {
+    el.innerHTML = h;
+    if (el.animate) for (const c of el.querySelectorAll('.qtext,figcaption>span:first-child')) c.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+}
+function quoteTimer() { if (QT) clearInterval(QT); QT = setInterval(() => { if ((S.view === 'painel' || S.view === 'inicio') && !document.hidden) showQuote(1); }, 11000); }
+quoteTimer();
 // plano de hoje: a meta de exercícios num anel e as tarefas que mais rendem agora
-function planHtml() {
+function planHtml(casa) {
   const n = dailyCount(), st = streakDays(), f = Math.min(1, n / GOAL), tasks = [];
-  tasks.push({ done: n >= GOAL, t: 'Resolva ' + GOAL + ' exercícios', d: n >= GOAL ? 'meta de hoje batida' : 'faltam ' + (GOAL - n), a: n >= GOAL ? '' : '<button class="btn small" type="button" data-pz="mine">Treinar</button>' });
+  tasks.push({ done: n >= GOAL, t: 'Resolva ' + GOAL + ' exercícios', d: n >= GOAL ? 'meta de hoje batida' : 'faltam ' + (GOAL - n), a: n >= GOAL || casa ? '' : '<button class="btn small" type="button" data-pz="mine">Treinar</button>' });
   const due = repReady() ? repDue() : null;
   if (due != null) tasks.push({ done: due === 0, t: due ? 'Revise o repertório' : 'Repertório em dia', d: due ? due + (due === 1 ? ' posição pendente' : ' posições pendentes') : 'nada pendente hoje', a: due ? '<button class="btn small" type="button" data-ar="open:rep">Revisar</button>' : '' });
   const g = S.games[0];
@@ -604,13 +610,12 @@ function planHtml() {
     '<div class="stack" style="gap:2px;min-width:0"><span class="label">Plano de hoje</span><b>' + ok + ' de ' + tasks.length + ' feitos</b><span class="muted" style="font-size:12.5px">' + n + ' de ' + GOAL + ' exercícios' + (st > 1 ? ' · ' + st + ' dias seguidos' : '') + '</span></div></div>' +
     '<ul class="plan-list">' + tasks.map(x => '<li class="' + (x.done ? 'done' : '') + '"><span class="ck" aria-hidden="true"></span><span class="stack" style="gap:1px;min-width:0;flex:1"><b>' + x.t + '</b><span class="muted">' + x.d + '</span></span>' + x.a + '</li>').join('') + '</ul>';
 }
-function renderHero() {
+// saudação e resumo do dia: usados pelo Painel e pelo Início
+function heroInfo() {
   const h = new Date().getHours(), G = S.games;
   const hi = h < 5 ? 'Boa madrugada' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
-  $('#h-painel').textContent = hi + ', ' + (S.me || 'enxadrista') + '!';
-  $('#pnWhen').textContent = cap(new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }));
-  if (!$('#pnQuote').innerHTML) { showQuote(0); quoteTimer(); }
-  if (!G.length) { $('#pnToday').innerHTML = '<p class="hero-line">Sincronize sua conta e eu te conto como foram as partidas do dia.</p>'; $('#pnPlan').innerHTML = ''; return; }
+  const R = { hi, me: S.me || 'enxadrista', when: cap(new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })), T: [], mood: '', games: '' };
+  if (!G.length) return Object.assign(R, { line: 'Sincronize sua conta e eu te conto como foram as partidas do dia.' });
   const H = habits(), T = H.today.slice().sort((a, b) => a.end - b.end);
   const W = T.filter(g => rk(g) === 'W').length, D = T.filter(g => rk(g) === 'D').length, L = T.length - W - D;
   let line, mood = '';
@@ -625,8 +630,16 @@ function renderHero() {
     if (dl.length) line += ' Rating de hoje: ' + dl.join(', ') + '.';
     mood = H.lossRun >= 2 ? H.lossRun + ' derrotas seguidas: uma pausa curta agora costuma valer mais que a próxima partida.' : W >= 3 && W > L * 2 ? 'Dia inspirado. Aproveite, mas sem pressa nos lances.' : L > W ? 'Dia difícil até aqui. Revise uma das derrotas antes de continuar.' : 'Bora para a próxima? Olhe xeques, capturas e ameaças antes de cada lance.';
   }
-  let html = '<p class="hero-line">' + line + '</p><p class="muted">' + esc(mood) + '</p>';
-  if (T.length) html += '<div class="todayg">' + T.slice(-8).map(g => { const P = S.an[g.id] ? prepIf(g) : null, acc = P && P.acc ? pct(P.acc[g.c]) : ''; return '<button type="button" class="tg ' + rk(g) + '" data-openply="' + g.id + ':0"><b>' + ({ W: 'V', D: 'E', L: 'D' }[rk(g)]) + '</b><span>vs ' + esc(g.opp) + '</span>' + (acc ? '<i class="mono">' + acc + '</i>' : '') + '</button>'; }).join('') + '</div>';
+  const games = !T.length ? '' : '<div class="todayg">' + T.slice(-8).map(g => { const P = S.an[g.id] ? prepIf(g) : null, acc = P && P.acc ? pct(P.acc[g.c]) : ''; return '<button type="button" class="tg ' + rk(g) + '" data-openply="' + g.id + ':0"><b>' + ({ W: 'V', D: 'E', L: 'D' }[rk(g)]) + '</b><span>vs ' + esc(g.opp) + '</span>' + (acc ? '<i class="mono">' + acc + '</i>' : '') + '</button>'; }).join('') + '</div>';
+  return Object.assign(R, { T, line, mood, games });
+}
+function renderHero() {
+  const I = heroInfo(), T = I.T;
+  $('#h-painel').textContent = I.hi + ', ' + I.me + '!';
+  $('#pnWhen').textContent = I.when;
+  if (!$('#pnQuote').innerHTML) $('#pnQuote').innerHTML = quoteHtml();
+  if (!S.games.length) { $('#pnToday').innerHTML = '<p class="hero-line">' + I.line + '</p>'; $('#pnPlan').innerHTML = ''; return; }
+  let html = '<p class="hero-line">' + I.line + '</p><p class="muted">' + esc(I.mood) + '</p>' + I.games;
   html += '<div class="vxacts">' + (T.length ? '<button class="btn small primary" type="button" data-today>Treino de hoje</button><button class="btn small" type="button" data-queue="today">Revisar as partidas de hoje</button>' : '<button class="btn small primary" type="button" data-today>Começar o treino de hoje</button><button class="btn small" type="button" data-pz="warm">Só aquecer (3 exercícios)</button>') + '</div>';
   $('#pnToday').innerHTML = html;
   $('#pnPlan').innerHTML = planHtml();

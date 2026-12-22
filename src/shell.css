@@ -76,7 +76,7 @@ main.wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
   .rail a svg{width:20px;height:20px}
   .rail a:hover{background:var(--lift);color:var(--ink)}
   .rail a[aria-current="page"]{background:var(--navon);color:var(--ink)}
-  .rail .raillogo{margin-bottom:8px}.rail .raillogo svg{width:24px;height:24px}
+  .rail .raillogo{margin-bottom:8px}.rail .raillogo img{width:28px;height:28px}
   .rsp{flex:1}
   .rail a[data-tip]:hover::after,.rail a[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:44px;top:50%;transform:translateY(-50%);padding:6px 10px;border-radius:7px;background:var(--ink);color:var(--bg);font:500 12px var(--f-body);white-space:nowrap;pointer-events:none}
   .frame{display:block;position:fixed;z-index:55;inset:8px 8px 8px 50px;border-radius:10px;border:1px solid var(--hair);box-shadow:0 0 0 64px var(--rail);pointer-events:none}

@@ -25,7 +25,7 @@
 .fdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.fdays i{display:flex;align-items:center;justify-content:center;height:30px;border-radius:8px;background:var(--surface-2);color:var(--muted);font-style:normal;font-size:12.5px}.fdays u{text-decoration:none}
 .fdays .on{background:#4db884;color:#fff}.fdays .mid{background:color-mix(in srgb,#4db884 32%,var(--surface-2));color:var(--ink)}.fdays .now{outline:2px solid color-mix(in srgb,var(--ink) 40%,transparent);outline-offset:-2px}
 .inall{display:flex;flex-direction:column}
-.inA2,.inB2{display:contents}.in1{order:1}.in2{order:2}.in3{order:3}.in4{order:4}.in5{order:5}.in6{order:6}
+.inA2,.inB2{display:contents}.in1{order:1}.in2{order:2}.in3{order:3}.in4{order:4}.in5{order:5}.in6{order:6}.in7{order:7}
 @media (min-width:900px){
   .incols.two{display:grid;grid-template-areas:none;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
   .incols.two .inA2,.incols.two .inB2{display:flex;flex-direction:column;gap:20px;min-width:0}
