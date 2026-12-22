@@ -384,7 +384,9 @@ function myOpenings() {
 function openingsHtml() {
   const L = myOpenings();
   if (!L.length) return emptyHtml('tree', 'Ainda sem aberturas repetidas', 'Quando uma abertura aparecer em 8 partidas ou mais, ela ganha uma página aqui com as ideias, os planos e os erros que você comete nela.');
-  return '<div class="ops-list">' + L.map((o, k) => {
+  if (!ABR.d) abLoad().then(() => { const el = $('#opList'); if (el && S.view === 'repertorio') el.innerHTML = openingsHtml(); }).catch(() => {});
+  return '<button type="button" class="card ab-encb" style="margin-bottom:12px" data-abgo=""><span class="ab-eic">' + li('livro', 30) + '</span><span class="stack" style="gap:3px;min-width:0;flex:1"><b>Cursos de abertura</b><span class="muted">Ideias, linhas completas, armadilhas e todas as variantes com nome</span></span>' + li('seta', 20) + '</button><div class="ops-list">' + L.map((o, k) => {
+    const cur = abDe(o);
     const sc = Math.round(o.pts / o.n * 100), rs = o.recentScore != null ? Math.round(o.recentScore * 100) : null;
     const tr = rs == null ? '' : rs - sc >= 8 ? '<span class="up">subindo</span>' : sc - rs >= 8 ? '<span class="down">caindo</span>' : '';
     let h = '<details class="op-card"' + (k === 0 ? ' open' : '') + '><summary><span class="stack" style="gap:2px;min-width:0"><b>' + esc(o.name) + '</b><span class="muted">você de ' + SIDE[o.c] + ' · ' + o.n + ' partidas · ' + sc + '% dos pontos ' + tr + '</span></span><span class="op-chev" aria-hidden="true">›</span></summary><div class="stack" style="gap:12px">';
@@ -392,7 +394,7 @@ function openingsHtml() {
     else h += '<p class="muted">Ainda não tenho um texto de ideias para esta abertura. Os números e os seus erros abaixo valem do mesmo jeito.</p>';
     if (o.an) h += '<p style="font-size:14px"><b>Nas suas partidas:</b> ' + (o.early ? o.early + ' erro' + (o.early > 1 ? 's' : '') + ' grave' + (o.early > 1 ? 's' : '') + ' nos primeiros 15 lances, em ' + o.an + ' partidas analisadas.' : 'nenhum erro grave nos primeiros 15 lances em ' + o.an + ' partidas analisadas.') + '</p>';
     if (o.errs.length) h += '<div class="moments">' + o.errs.slice(0, 4).map(e => { const P = prep(e.g); return '<button type="button" data-openply="' + e.g.id + ':' + (e.i + 1) + '"><span class="kb k-' + P.cls[e.i].k + '">' + cci(P.cls[e.i].k, 20) + '</span><span class="mono">' + esc(moveNum(e.i) + fig(P.moves[e.i].san)) + '</span><span class="muted">vs ' + esc(e.g.opp) + '</span></button>'; }).join('') + '</div>';
-    h += '<div class="vxacts">' + (o.errs.length ? '<button class="btn small primary" type="button" data-opdrill="' + esc(o.k) + '">Treinar os erros desta abertura</button>' : '') + '<button class="btn small" type="button" data-opstats="' + esc(o.k) + '">Ver na árvore</button></div>';
+    h += '<div class="vxacts">' + (cur ? '<button class="btn small' + (o.errs.length ? '' : ' primary') + '" type="button" data-abgo="' + cur.id + '">Curso: ' + esc(cur.title) + '</button>' : '') + (o.errs.length ? '<button class="btn small primary" type="button" data-opdrill="' + esc(o.k) + '">Treinar os erros desta abertura</button>' : '') + '<button class="btn small" type="button" data-opstats="' + esc(o.k) + '">Ver na árvore</button></div>';
     return h + '</div></details>';
   }).join('') + '</div><p class="muted" style="font-size:12.5px">Os textos de ideias foram escritos para o Peão Passado a partir de princípios conhecidos de cada abertura; os números e os erros vêm das suas partidas.</p>';
 }

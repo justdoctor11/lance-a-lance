@@ -1,0 +1,228 @@
+@doiscavalos|Defesa dos Dois Cavalos|b|Italian Game: Two Knights Defense|310|bn|2|/lessons/learn-the-two-knights-defense
+M e4 e5 Nf3 Nc6 Bc4 Nf6
+>A resposta ativa à Italiana: as pretas dão um peão por iniciativa.
+=As pretas atacam e4 em vez de copiar. Se as brancas vão com Ng5 sobre f7, vem ...d5 e, depois, ...Na5, com ataque ao bispo e desenvolvimento rápido em troca de um peão.
+W Ng5 e exd5 para ganhar um peão;Ou d3, calmo
+B ...d5 e ...Na5, nunca ...Nxd5 sem estudo;Ganhar tempos sobre o bispo e o cavalo de g5
+L Linha principal: 5...Na5
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 {Ataca f7.} d5 {Bloqueia o bispo.} exd5 Na5! {O lance certo: ataca o bispo.} Bb5+ c6 {Oferece um peão por tempo.} dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Bd6 d4 exd3 Nxd3 Qc7 {As pretas têm peças ativas e ameaça em h2.}
+L Calma: 4. d3
+e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 a4 Na5 {Troca o melhor bispo das brancas.} Ba2 c5 {Espaço no flanco da dama.} c3 Nc6 {Volta com tudo no lugar.}
+L Contra 4. d4
+e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Nxe4 {Aceita.} Re1 d5 Bxd5 Qxd5 Nc3 Qa5 Nxe4 Be6 {Devolve um peão e completa o desenvolvimento.} Neg5 O-O-O {Posição equilibrada.}
+L Contra 4. Nc3: o garfo de peão
+e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4! {Sacrifício temporário.} Nxe4 d5 {O garfo de peão recupera a peça.} Bd3 dxe4 Bxe4 Bd6 {As pretas saem sem problemas: centro livre e peças fáceis de tirar.}
+T Fígado Frito: a armadilha que você evita|w
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5? {O lance natural perde a paz. Jogue 5...Na5.} Nxf7! {O sacrifício do Fígado Frito.} Kxf7 Qf3+ Ke6 {Única forma de manter o cavalo.} Nc3 {O rei preto está no meio do tabuleiro, com todas as linhas abertas.}
+@morphy|Defesa contra a Espanhola (Morphy, Berlim e Marshall)|b|Ruy Lopez: Morphy Defense;Ruy Lopez: Berlin Defense;Ruy Lopez: Closed;Ruy Lopez: Marshall Attack;Ruy Lopez: Open|265|bk|3|
+M e4 e5 Nf3 Nc6 Bb5 a6
+>Três maneiras de enfrentar 3. Bb5: a muralha de Berlim, a fechada e o ataque Marshall.
+=Contra a Espanhola as pretas precisam de paciência. ...a6 e ...b5 expulsam o bispo; depois, ...c5 e ...d5 disputam o centro. O Marshall dá um peão por um ataque que ainda assusta grandes mestres.
+W c3 e d4 com vantagem de espaço
+B ...Na5 e ...c5;Marshall: ...d5 com ataque ao rei;Berlim: final sólido sem damas
+L Fechada, Chigorin
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 {Agora ...Nxe4 é ameaça real.} Re1 b5 {Expulsa antes de Bxc6.} Bb3 d6 c3 O-O h3 Na5 {Pergunta ao bispo.} Bc2 c5 {Espaço.} d4 Qc7 {Defende e5 e prepara ...cxd4.}
+L Ataque Marshall
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 {O gambito.} exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 {Firma d5 e abre d6 para o bispo.} d4 Bd6 Re1 Qh4 {Começa o ataque.} g3 Qh3 {Com ...Bg4 e ...Rae8, as pretas têm compensação total.}
+L Muralha de Berlim
+e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 {Ataca o bispo.} Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 {O famoso final: o rei preto não roca, mas os dois bispos compensam.} Nc3 Ke8 {Rei seguro e posição sólida.}
+T Capturar em e5 cedo|b
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 Nc3 b5 Bb3 Be7 Nxb5? axb5 Bxf7+? Kxf7 {As brancas não têm ataque suficiente: as pretas ficam com duas peças a mais.}
+
+@petrov|Defesa Petrov|b|Petrov's Defense|185|bn|1|
+M e4 e5 Nf3 Nf6
+>Contra-ataque simétrico: sólida, simples e com poucas linhas para decorar.
+=Em vez de defender e5, as pretas atacam e4. O ponto que você precisa saber: depois de 3. Nxe5, jogue ...d6 primeiro e só depois capture em e4.
+W Pressionar o cavalo de e4;Abrir a coluna e
+B ...d6 antes de ...Nxe4;Segurar o cavalo em e4 com ...d5;Desenvolver rápido
+L Clássica: 3. Nxe5
+e4 e5 Nf3 Nf6 Nxe5 d6 {Sempre primeiro.} Nf3 Nxe4 d4 d5 {Apoia o cavalo.} Bd3 Nc6 O-O Be7 c4 Nb4 {Ataca o bispo.} Be2 O-O Nc3 Bf5 {Peças ativas e posição sólida.}
+L Nimzowitsch: 5. Nc3
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O Nf6 {Defende h7 e fica pronto para ...c5.} Bd3 c5 {Roques opostos: contra-ataque.}
+L Contra 3. d4
+e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 d5 Nxe5 Nd7 {Desafia o cavalo central.} Nxd7 Bxd7 O-O Bd6 c4 c6 {Posição equilibrada e fácil.}
+T O xeque descoberto: por que ...d6 vem antes|w
+e4 e5 Nf3 Nf6 Nxe5 Nxe4? {O erro número um da Petrov.} Qe2 Nf6?? {Tirar o cavalo perde a dama.} Nc6+ {Xeque descoberto com ataque à dama.}
+
+@philidor|Defesa Philidor|b|Philidor Defense|150|bp|1|/lessons/learn-the-philidor-defense
+M e4 e5 Nf3 d6
+>Sólida e pouco teórica. Muito comum entre jogadores de clube.
+=As pretas sustentam e5 com d6. Ficam um pouco passivas, porque o bispo de f8 está preso, mas a estrutura quase não tem fraquezas. O esquema Hanham com ...Nd7 e ...c6 é uma fortaleza.
+W Espaço central com d4;Bc4 e Ng5 contra f7
+B ...Nf6, ...Nbd7, ...Be7, ...c6;Expansão com ...b5;Ou ...exd4 e fianqueto
+L Hanham
+e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 {Sustenta e5.} Bc4 Be7 O-O O-O Re1 c6 {Prepara ...b5 e controla d5.} a4 b6 {Rumo a ...Bb7 e ...a6.} b3 Bb7 Bb2 {Muralha pronta para o meio-jogo.}
+L Troca: 3...exd4
+e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2 Nc6 {Desafia o cavalo de d4.} O-O-O Nxd4 Qxd4 Be6 {Desenvolvimento simples.}
+T Mate de Légal: não caia|w
+e4 e5 Nf3 d6 Bc4 Bg4? {Crava cedo demais.} Nc3 Nc6? h3 Bh5? Nxe5! Bxd1 Bxf7+ Ke7 Nd5# {O padrão que você precisa reconhecer dos dois lados.}
+T A partida da Ópera|w
+e4 e5 Nf3 d6 d4 Bg4? {Morphy mostrou o problema em 1858.} dxe5 Bxf3 Qxf3 dxe5 Bc4 {Ameaça mate em f7.} Nf6 Qb3 {Ataque duplo: f7 e b7.} Qe7 Nc3 {As brancas estão muito melhores.}
+
+@najdorf|Siciliana Najdorf|b|Sicilian Defense: Najdorf Variation|1|bn|3|
+M e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6
+>A defesa de Fischer e Kasparov: flexível e ambiciosa.
+=O pequeno ...a6 impede peças em b5 e prepara ...e5 ou ...b5. As pretas aceitam uma posição afiada para jogar pela vitória com a coluna c e a maioria central.
+W Be3, f3 e g4 ou Bg5 e f4
+B ...e5 ganhando tempo;...b5-b4 e coluna c;Sacrifício em c3
+L Ataque inglês: 6. Be3 e5
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 {Expulsa o cavalo.} Nb3 Be6 {Vigia d5.} f3 Be7 Qd2 O-O O-O-O Nbd7 g4 b5 {Contra-ataque imediato.} g5 b4 {Quem chega primeiro?}
+L 6. Bg5
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7 g4 b5 {Expansão.} Bxf6 Nxf6 g5 Nd7 {O cavalo vai para c5. Posição muito teórica e equilibrada.}
+L 6. Be2 (calma)
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O Be3 Be6 Qd2 Nbd7 {Desenvolvimento harmonioso.} a4 Rc8 {A coluna c é sua.}
+
+@dragao|Siciliana Dragão|b|Sicilian Defense: Dragon Variation;Sicilian Defense: Accelerated Dragon|355|bb|2|
+M e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6
+>Bispo em g7 cuspindo fogo na diagonal longa.
+=O bispo de g7 é a alma do Dragão: mira d4, c3 e b2. Contra o roque grande, as pretas atacam pela coluna c, muitas vezes com o sacrifício ...Rxc3.
+W Be3, f3, Qd2, O-O-O, h4-h5
+B ...Rc8 e ...Ne5-c4;Sacrifício em c3;Ruptura ...d5
+L Iugoslavo com ...d5
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O d5 {A ruptura que resolve tudo.} exd5 Nxd5 Nxc6 bxc6 Bd4 {A melhor resposta.} e5 Bc5 Be6 {Oferece a torre: o bispo de g7 vale mais.}
+L Iugoslavo com 9. Bc4
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5 h4 h5 {Freia o ataque.} Bg5 Rc5 {Defende e pressiona.}
+L Clássica
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Be3 Nc6 Nb3 Be6 f4 Na5 {Rumo a c4.} f5 Bc4 {Troca e alivia.}
+L Dragão acelerado
+e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 {Sem ...d6, para jogar ...d5 de uma vez.} Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3 d6 f3 Bd7 Qd2 Nxd4 Bxd4 b5 {Contra-ataque rápido.}
+
+@scheveningen|Siciliana Scheveningen e Clássica|b|Sicilian Defense: Scheveningen Variation;Sicilian Defense: Classical Variation|340|bp|2|
+M e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6
+>O pequeno centro d6-e6: elástico e difícil de quebrar.
+=Peões em d6 e e6 controlam d5 e e5. As pretas esperam, completam o desenvolvimento e contra-atacam com ...b5 ou ...d5.
+W Ataque Keres com g4;f4 e Qf3
+B ...a6, ...Qc7, ...b5;...d5 quando as brancas atacam no flanco
+L Clássica com Be2
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 Be7 O-O O-O f4 Nc6 Be3 a6 a4 {Impede ...b5.} Qc7 Kh1 Re8 {Prepara ...Bf8 e ...e5.}
+L Ataque Keres
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 h6 {Freia g5.} h4 Nc6 Rg1 d5 {Ataque no flanco se responde no centro.} Bb5 Bd7 {As pretas completam o desenvolvimento com o centro aberto.}
+L Clássica com 6. Bg5 (Richter-Rauzer)
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 a6 O-O-O Bd7 f4 b5 {Espaço e contra-ataque.} Bxf6 gxf6 {Peões dobrados, mas o centro é sólido e os bispos são bons.}
+
+@sveshnikov|Siciliana Sveshnikov|b|Sicilian Defense: Lasker-Pelikan Variation;Sicilian Defense: Open|322|bn|3|
+M e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5
+>A arma de Carlsen no Mundial de 2018: fraqueza em d5 por atividade.
+=As pretas entregam a casa d5 em troca de tempo, par de bispos e a ruptura ...f5. É uma das defesas mais dinâmicas do xadrez moderno.
+W Ocupar d5 com o cavalo;c3 e Nc2 para trocar peças em d5
+B ...f5 rápido;Par de bispos;...Bg5 e ...Ne7
+L Linha principal com 9. Bxf6
+e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 {Expulsa o cavalo da borda.} Bxf6 gxf6 Nd5 f5 {A ruptura.} Bd3 Be6 O-O Bg7 {O bispo ganha vida.} Qh5 {Jogo muito rico.}
+L Linha posicional: 9. Nd5
+e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 {O cavalo volta por c2.} O-O Nc2 Bg5 {Troca o bispo passivo.} a4 bxa4 Rxa4 a5 {Segura a estrutura.}
+T Cavalo em d6|w
+e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 a6?? {Esquece a casa d6.} Nd6+ Bxd6 Qxd6 {As brancas dominam as casas escuras e o rei preto não roca bem.}
+
+@taimanov|Siciliana Taimanov e Kan|b|Sicilian Defense: Taimanov Variation;Sicilian Defense: Paulsen Variation;Sicilian Defense: Kan Variation;Sicilian Defense: Four Knights Variation|335|bq|2|
+M e4 c5 Nf3 e6 d4 cxd4 Nxd4
+>Flexível e com menos teoria do que a Najdorf.
+=As pretas mantêm o peão de d em casa para que o bispo de f8 tenha saída por b4, c5 ou d6. A dama em c7 e os peões em a6 e b5 completam o esquema.
+W Be3, Qd2 e roque grande;c4 contra a Kan (Maroczy)
+B ...Qc7, ...a6, ...b5, ...Bb7;Pressão em e4 com ...Bb4
+L Taimanov
+e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Bd3 Nf6 O-O Ne5 {Ataca o bispo.} h3 Bc5 Qe2 d6 {Peças ativas e centro firme.}
+L Kan
+e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Bc5 {Provoca o cavalo.} Nb3 Be7 O-O d6 c4 Nf6 Nc3 b6 {Esquema ouriço: aperta, espera e rompe com ...b5 ou ...d5.}
+
+@francesa|Defesa Francesa|b|French Defense|220|bp|1|/lessons/learn-the-french-defense-with-3-nc3
+M e4 e6 d4 d5
+>Sólida e combativa: deixe o centro avançar e depois derrube.
+=As pretas aceitam menos espaço e um bispo de c8 travado. Em troca, têm um plano claro: atacar a cadeia com ...c5 e ...f6 e pressionar d4 sem parar.
+W Espaço e ataque no flanco do rei
+B ...c5, ...Nc6, ...Qb6 contra d4;...f6 contra e5;Trocar o bispo ruim por a6 ou b5
+L Avanço
+e4 e6 d4 d5 e5 c5 {Ataque à base.} c3 Nc6 Nf3 Qb6 {Pressiona d4 e b2.} Be2 cxd4 cxd4 Nge7 Na3 Nf5 {Terceiro ataque a d4.} Nc2 Bb4+ {Desenvolve com ganho de tempo.} Kf1 Be7 {O rei branco perdeu o roque.}
+L Winawer
+e4 e6 d4 d5 Nc3 Bb4 {Crava e ataca e4.} e5 c5 a3 Bxc3+ bxc3 Ne7 {Deixa espaço para ...Qc7 e ...Nbc6.} Nf3 Nbc6 Bd3 Qa5 {Ataca c3.} Bd2 c4 {Fecha o jogo.} Bf1 Bd7 {Plano: ...O-O-O e ...f6.}
+L Tarrasch com ...c5
+e4 e6 d4 d5 Nd2 c5 {Abre o centro de uma vez.} exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4 Nxd4 a6 {Sem fraquezas, com jogo equilibrado.}
+L Troca
+e4 e6 d4 d5 exd5 exd5 {O bispo de c8 fica livre.} Nf3 Nf6 Bd3 c5 {Quebra a simetria e joga para vencer.} O-O c4 Be2 Nc6 {Espaço no flanco da dama.}
+T Ganhando a dama no avanço: cuidado|w
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4? {Só depois de ...Bd7.} Nxd4 Qxd4 Bb5+ {A dama cai.}
+
+@carokann|Defesa Caro-Kann|b|Caro-Kann Defense|195|bp|1|/lessons/learn-the-caro-kann-defense
+M e4 c6 d4 d5
+>A mais sólida das respostas a 1. e4, com estrutura saudável até o final.
+=As pretas apoiam ...d5 com c6 e tiram o bispo de c8 antes de jogar ...e6. A posição tem poucas fraquezas e os finais costumam ser agradáveis.
+W Espaço com e5 ou h4-h5;Panov com c4
+B ...Bf5 ou ...Bg4 antes de ...e6;Ruptura ...c5;Finais com melhor estrutura
+L Clássica
+e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 {O bispo sai.} Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Ngf6 O-O-O Be7 {Pronto para o roque pequeno e ...c5.}
+L Avanço
+e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7 O-O Ne7 {Deixa a casa g6 para o bispo ou cavalo.} Nbd2 h6 Nb3 Bh7 {Bispo seguro.} Bd2 {O próximo passo é ...c5 ou ...Nf5.}
+L Panov
+e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Bg5 e6 Nf3 dxc4 Bxc4 Be7 O-O O-O {Bloqueie d5 e jogue contra o peão isolado.}
+L Fantasia
+e4 c6 d4 d5 f3 e6 {A forma mais calma.} Nc3 Bb4 {Crava.} Bf4 Ne7 Qd3 b6 {Prepara ...Ba6 para trocar o bispo ruim.}
+L Dois cavalos
+e4 c6 Nc3 d5 Nf3 Bg4 {Crava antes de fechar.} h3 Bxf3 Qxf3 e6 d4 Nf6 Bd3 dxe4 Nxe4 Nxe4 Qxe4 Nd7 {Sólido como sempre.}
+T Mate sufocado em d6: não caia|w
+e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6?? {Jogue ...e6 ou ...Ndf6.} Nd6# {O peão de e7 está cravado.}
+
+@escandinava|Defesa Escandinava|b|Scandinavian Defense|180|bq|1|/lessons/learn-the-scandinavian-defense
+M e4 d5 exd5
+>Quase sempre a mesma estrutura. Ótima para jogar 1. e4 sem decorar vinte aberturas.
+=As pretas abrem o centro no primeiro lance. A dama sai cedo, mas a estrutura c6-e6 é a da Caro-Kann, com o bispo de c8 já ativo.
+W Ganhar tempo sobre a dama;Desenvolver mais rápido
+B ...c6, ...Bf5, ...e6, ...Nf6;Deixar uma saída para a dama em d8
+L 3...Qa5
+e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 {Abre a saída da dama por c7 e d8.} Bc4 Bf5 Bd2 e6 Nd5 Qd8 Nxf6+ gxf6 {Coluna g aberta e centro firme.}
+L 3...Qd6
+e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 {Tira b5 do cavalo e abre saída para a dama.} Ne5 Nbd7 {Desafia o cavalo central.} Bf4 Nd5 {Bloqueia a diagonal com ganho de tempo.} Nxd5 Qxd5 {Troca feita: a posição preta é sólida.}
+L Moderna: 2...Nf6
+e4 d5 exd5 Nf6 {Recupera com o cavalo e não expõe a dama.} d4 Nxd5 Nf3 g6 c4 Nb6 Nc3 Bg7 Be3 O-O Be2 Nc6 {Pressiona d4 com todas as peças.}
+T Gambito Tennison: cuidado|w
+e4 d5 Nf3 dxe4 Ng5 Nf6 d3 exd3 Bxd3 h6? {Ataca o cavalo e perde a dama.} Nxf7! Kxf7 Bg6+ {Xeque descoberto pelo bispo: a dama de d8 cai.}
+
+@pirc|Defesa Pirc e Moderna|b|Pirc Defense;Modern Defense;Lion Defense;Czech Defense;Rat Defense|145|bb|2|/lessons/learn-the-pirc-defense-and-the-modern-defense
+M e4 d6 d4 Nf6 Nc3 g6
+>Deixe o adversário construir o centro e ataque-o de longe.
+=As pretas fazem o esquema da Índia do Rei contra 1. e4. O bispo de g7 pressiona d4 e as rupturas são ...c5 e ...e5.
+W f4 ou Be3 com Qd2 e Bh6
+B ...c5 ou ...e5 contra d4;...b5 contra o roque grande
+L Ataque austríaco
+e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3 Na6 {O cavalo apoia ...c5.} O-O c5 {Ataca o centro.} d5 Rb8 {Prepara ...b5 com contra-jogo.}
+L Clássica
+e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O Bg4 {Troca o defensor de d4.} Be3 Nc6 Qd2 e5 {Força uma decisão.} d5 Ne7 {Plano: ...Nd7 e ...f5.}
+L Ataque com Be3 e Qd2
+e4 d6 d4 Nf6 Nc3 g6 Be3 c6 {Espera para rocar e prepara ...b5.} Qd2 b5 Bd3 Nbd7 Nf3 e5 {Centro contestado; o rei ainda está seguro no meio.}
+
+@alekhine|Defesa Alekhine|b|Alekhine Defense|125|bn|2|/lessons/learn-the-alekhines-defense
+M e4 Nf6 e5 Nd5
+>Provocação pura: faça os peões brancos avançarem e depois os derrube.
+=O cavalo convida e5, c4, d4 e f4. Quanto mais as brancas avançam, mais alvos as pretas têm. Exige precisão: se o centro ficar firme, falta espaço.
+W Centro largo com apoio;Nf3 e Be2 com calma
+B ...d6 contra e5;...Bg4 contra o defensor de d4;...c5 para quebrar tudo
+L Moderna
+e4 Nf6 e5 Nd5 d4 d6 Nf3 dxe5 Nxe5 c6 {Sólida: apoia o cavalo.} Be2 Bf5 O-O Nd7 Nf3 e6 {Estrutura de Caro-Kann com peças ativas.}
+L Quatro peões
+e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Nc6 Be3 Bf5 Nc3 e6 Nf3 Be7 Be2 O-O O-O f6 {Derruba o centro gigante.}
+L Troca
+e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6 {Maioria central.} Nc3 g6 Be3 Bg7 h3 O-O Rc1 Nc6 Nf3 e5 {Contra-ataque central.}
+
+@nimzowitsch|Defesas Nimzowitsch, Owen e St. George|b|Nimzowitsch Defense;Owen Defense;St. George Defense;English Defense;Mikenas Defense;Horwitz Defense|290|bb|2|
+M e4 Nc6 d4 d5
+>Respostas de surpresa a 1. e4, com ideias próprias.
+=Boas para tirar o adversário do livro. A Nimzowitsch luta por d5 com ajuda do cavalo; a Owen fianqueta em b7 e pressiona e4; a St. George ganha espaço com ...a6 e ...b5.
+W Ocupar o centro e desenvolver com calma
+B Nimzowitsch: ...d5;Owen: ...Bb7, ...e6, ...c5;St. George: ...b5 e ...Bb7
+L Nimzowitsch
+e4 Nc6 d4 d5 Nc3 dxe4 d5 Nb8 {O cavalo volta, mas o centro branco fica exposto.} Bf4 Nf6 Bc4 a6 {Prepara ...b5 para expulsar o bispo.} a4 g6 {As brancas têm espaço; as pretas, um peão central a mais por enquanto.}
+L Owen
+e4 b6 d4 Bb7 Bd3 e6 Nf3 c5 {Ataca o centro.} c3 Nf6 Qe2 Be7 O-O Nc6 {Pressão em d4. As brancas têm mais espaço, e isso é o preço da abertura.}
+L St. George
+e4 a6 d4 b5 Nf3 Bb7 Bd3 e6 O-O c5 c3 Nf6 Re1 {A abertura com que Miles venceu o campeão mundial Karpov em 1980.} Be7 {As pretas estão um pouco pior, mas jogáveis.}
+T Mate na Owen: não caia|w
+e4 b6 d4 Bb7 Bd3 f5? {Ataca e4 e abre o próprio rei.} exf5! Bxg2 Qh5+ g6 fxg6 Nf6?? gxh7+ {Descoberto!} Nxh5 Bg6# {Mate.}
+
+@contragambitos|Elefante, Letão e outros contragambitos|b|Elephant Gambit;Latvian Gambit;Latvian Gambit Accepted;Duras Gambit;Borg Defense|10|bp|2|/lessons/gambit-buffet
+M e4 e5 Nf3 d5
+>Contragambitos para quem gosta de confusão. Objetivamente duvidosos, muito perigosos em blitz.
+=Aqui as pretas entregam um peão por iniciativa desde o segundo lance. Aprenda também a versão correta das brancas: ela mostra por que grandes mestres evitam estas linhas.
+W Aceitar e devolver no momento certo
+B Desenvolver com ameaças;Rei branco no centro
+L Elefante
+e4 e5 Nf3 d5 exd5 Bd6 {Mantém e5 e prepara ...f5.} d4 e4 Ne5 Nf6 Nc3 O-O Bc4 {As brancas têm vantagem, mas a posição é viva.}
+L Letão
+e4 e5 Nf3 f5 Nxe5 {A melhor.} Qf6 d4 d6 Nc4 fxe4 Nc3 Qg6 {Jogo aberto, com peão recuperado.} f3 exf3 Qxf3 {As brancas estão melhor desenvolvidas.}

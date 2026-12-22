@@ -2166,8 +2166,8 @@ function streakDays() {
 const SRS_DAYS = [1, 3, 7, 21, 60];
 function srsRecord(key, ok) {
   const s = store.get('srs', {}); const e = s[key] || { b: 0 };
-  e.b = ok ? Math.min(e.b + 1, SRS_DAYS.length) : 0;
-  e.d = Date.now() + (ok ? SRS_DAYS[e.b - 1] * 86400000 : 10 * 60000);
+  const iv = rvAgenda(e, ok, e.b ? SRS_DAYS[e.b - 1] * 864e5 : 0, 10 * 60000);
+  e.b = ok ? Math.max(1, SRS_DAYS.filter(x => x <= iv + .5).length) : 0; // nível pelo intervalo que já foi alcançado
   s[key] = e; store.set('srs', s); cloudPrefsPush();
 }
 function dueList() { const s = store.get('srs', {}), now = Date.now(); return buildTraining().puzzles.concat(theoryQueue(), punishQueue()).filter(p => s[p.key] && s[p.key].d <= now); }

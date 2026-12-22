@@ -1,0 +1,205 @@
+@gdr|Gambito da Dama Recusado|b|Queen's Gambit Declined|48|bp|1|
+M d4 d5 c4 e6
+>A defesa clássica: centro firme e desenvolvimento natural.
+=As pretas sustentam d5 com e6. O bispo de c8 demora a sair, mas não há fraquezas. O alívio vem com ...dxc4 e ...c5, ou com trocas de peças.
+W Ataque de minoria;Pressão na coluna c
+B ...c5 no momento certo;Manobra ...Ne4 ou ...Nd5 para trocar;Bispo em b7 com ...b6
+L Lasker: trocar para respirar
+d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 {A ideia de Lasker.} Bxe7 Qxe7 cxd5 Nxc3 bxc3 exd5 {Posição simples e sólida.} Qb3 Rd8 {Tudo defendido.}
+L Tartakower
+d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 {O bispo sai por b7.} cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1 Be6 {Prepara ...c5.} Qa4 c5 {A ruptura.}
+L Contra 5. Bf4
+d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 {Reação imediata.} dxc5 Bxc5 Qc2 Nc6 a3 Qa5 {Ativa a dama e pressiona.}
+L Troca
+d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 Nbd7 Qc2 Nh5 {Troca o bispo de casas escuras.} Bxe7 Qxe7 {As pretas ficam sem o bispo passivo.}
+T Armadilha do elefante|b
+d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 {Parece perder um peão.} cxd5 exd5 Nxd5? Nxd5! Bxd8 Bb4+ Qd2 Kxd8 {Uma peça a mais.}
+
+@gda|Gambito da Dama Aceito|b|Queen's Gambit Accepted|42|bq|1|
+M d4 d5 c4 dxc4
+>Tome o peão, devolva-o e desenvolva-se com liberdade.
+=As pretas não querem segurar c4: querem tempo para ...c5 e ...b5. O bispo de c8 fica livre, ao contrário do Gambito Recusado.
+W Centro com e3 ou e4;Jogar com peão isolado
+B ...c5 e ...a6 com ...b5;Bloquear d5
+L Clássica
+d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 {Prepara ...b5.} Bb3 Nc6 Nc3 cxd4 exd4 Be7 {Agora bloqueie d5.} Re1 O-O {Jogo contra o peão isolado.}
+L Contra 3. e4
+d4 d5 c4 dxc4 e4 e5 {Contra-golpe no centro.} Nf3 exd4 Bxc4 Nc6 O-O Be6 {Propõe a troca do bispo perigoso.} Bxe6 fxe6 Qb3 Qd7 {Tudo defendido, com peão a mais.}
+L Contra 3. Nc3
+d4 d5 c4 dxc4 Nc3 e5 {De novo, reação central.} e3 exd4 exd4 Nf6 Bxc4 Be7 Nf3 O-O O-O Nbd7 {O cavalo vai a b6 e controla d5, na frente do peão isolado.}
+T Não segure o peão|w
+d4 d5 c4 dxc4 e3 b5? a4 c6? axb5 cxb5 Qf3 {A torre de a8 está perdida.}
+
+@eslava|Defesa Eslava|b|Slav Defense;Slav Indian|305|bp|2|/lessons/learn-the-openings
+M d4 d5 c4 c6
+>Sólida como o Gambito Recusado, mas com o bispo de c8 livre.
+=O peão em c6 apoia d5 sem trancar o bispo. As pretas podem capturar em c4 e segurar o peão com ...b5, o que obriga as brancas a jogar a4.
+W a4 contra ...b5;e4 com centro largo
+B ...dxc4 e ...Bf5;...e6 e ...Bb4;...c5 ou ...e5
+L Principal
+d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 {Controla e4.} e3 e6 Bxc4 Bb4 O-O Nbd7 Qe2 Bg6 e4 O-O {Posição firme.} Bd3 Bh5 {Pressiona f3.}
+L Troca
+d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5 {Simétrico e tranquilo.} Nf3 e6 Qb3 Bb4 Bb5 O-O {Sem problemas.}
+L Com 4. e3
+d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 {O bispo sai antes de ...e6.} Nc3 e6 Nh4 Bg6 Nxg6 hxg6 {Coluna h aberta e estrutura sólida.} Bd3 Bd6 {Pronto para jogar.}
+
+@semieslava|Defesa Semi-Eslava|b|Semi-Slav Defense|315|bp|3|
+M d4 d5 c4 c6 Nf3 Nf6 Nc3 e6
+>Merano e Botvinnik: das linhas mais complexas do xadrez.
+=As pretas juntam c6 e e6. Parece passivo, mas o plano ...dxc4, ...b5, ...Bb7 e ...c5 abre tudo de uma vez.
+W Merano: e4-e5;Anti-Merano: Qc2;Botvinnik: Bg5
+B ...dxc4, ...b5 e ...c5;Bispo em b7
+L Merano
+d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 {Só depois que o bispo se moveu.} Bxc4 b5 Bd3 a6 {Prepara ...c5.} e4 c5 e5 cxd4 Nxb5 axb5 exf6 gxf6 {Posição explosiva e equilibrada.}
+L Anti-Merano
+d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Qc2 Bd6 Bd3 O-O O-O dxc4 Bxc4 b5 Be2 Bb7 {O esquema ideal.} e4 e5 {Contesta o centro.}
+L Moscou: 5. Bg5 h6
+d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 h6 Bxf6 Qxf6 e3 Nd7 Bd3 dxc4 Bxc4 g6 O-O Bg7 {Par de bispos.}
+
+@tarrasch|Defesa Tarrasch e Chigorin|b|Tarrasch Defense;Queen's Gambit Declined: Chigorin Defense|275|bn|2|
+M d4 d5 c4 e6 Nc3 c5
+>Atividade em troca de um peão isolado.
+=Tarrasch dizia que quem tem medo do peão isolado deveria desistir do xadrez. As peças pretas saem todas com naturalidade. A Chigorin (2...Nc6) segue o mesmo espírito.
+W Bloquear d4 e atacar d5
+B Peças ativas;Avanço ...d4;Pressão nas colunas c e e
+L Principal
+d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O Bg5 cxd4 Nxd4 h6 Be3 Re8 {Peças ativas pelo peão isolado.}
+L Chigorin
+d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6 e4 Bg4 Be3 e6 Bxc4 Bb4 {Pressiona e4 e d4 com todas as peças.} Qd3 {Jogo equilibrado e original.}
+L Gambito Hennig-Schara
+d4 d5 c4 e6 Nc3 c5 cxd5 cxd4 {O gambito.} Qxd4 Nc6 Qd1 exd5 Qxd5 Bd7 {Muito desenvolvimento por um peão.} Nf3 Nf6 Qd1 Bc5 {As pretas têm iniciativa.}
+
+@indiarei|Índia do Rei|b|King's Indian Defense;East Indian Defense;Old Indian Defense|270|bk|2|/lessons/learn-the-old-indian-defense
+M d4 Nf6 c4 g6 Nc3 Bg7
+>Deixe o centro, depois ataque o rei. A defesa de quem joga para vencer.
+=As pretas rocam rápido e atacam o centro com ...e5. Quando ele se fecha, cada lado ataca um flanco: as brancas no da dama, as pretas no do rei com ...f5-f4 e ...g5.
+W c5 e ataque no flanco da dama
+B ...e5, ...Ne7, ...Nd7, ...f5-f4, ...g5-g4;Sacrifício em h3 ou g2
+L Clássica, Mar del Plata
+d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 {Centro fechado: cada um ataca de um lado.} Ne1 Nd7 {Abre caminho para o peão de f.} Nd3 f5 Bd2 Nf6 f3 f4 {Agora ...g5 e ataque ao rei.}
+L Sämisch
+d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 {Gambito posicional.} Nge2 Nc6 Qd2 a6 O-O-O Qa5 {Contra-ataque no flanco da dama.}
+L Fianqueto
+d4 Nf6 c4 g6 Nc3 Bg7 Nf3 O-O g3 d6 Bg2 Nbd7 O-O e5 e4 c6 h3 Qb6 {Pressiona d4 e b2.}
+L Quatro peões
+d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 {Ataca antes que o centro avance.} d5 e6 Be2 exd5 cxd5 Re8 {Pressão sobre e4.}
+L Troca em e5: por que não temer
+d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 dxe5 dxe5 Qxd8 Rxd8 Nxe5 {Pega o peão de graça?} Nxe4! {O bispo de g7 entra em cena.} Nxe4 Bxe5 {Peão recuperado e jogo igual, com um bispo muito ativo.}
+
+@nimzo|Defesa Nimzo-Índia|b|Nimzo-Indian Defense|260|bb|2|/lessons/learn-the-indian-defenses-and-the-black-knights-tango
+M d4 Nf6 c4 e6 Nc3 Bb4
+>Uma das defesas mais respeitadas contra 1. d4.
+=O bispo crava o cavalo e impede e4. As pretas aceitam trocar o bispo pelo cavalo para dobrar peões brancos e jogar contra c4.
+W Par de bispos e centro com e4
+B Bloqueio com ...c5 e ...d6;Pressão em c4 com ...b6 e ...Ba6;Controle de e4
+L Rubinstein: 4. e3
+d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7 {Prepara ...e5.} Bd3 e5 {A ruptura libertadora.}
+L Clássica: 4. Qc2
+d4 Nf6 c4 e6 Nc3 Bb4 Qc2 {Evita peões dobrados.} O-O a3 Bxc3+ Qxc3 b6 {Controla e4 com o bispo.} Bg5 Bb7 e3 d6 f3 Nbd7 {Posição harmoniosa.}
+L Sämisch: 4. a3
+d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 b6 Bd3 Bb7 f3 Nc6 Ne2 O-O O-O Na5 {Alvo: o peão de c4.}
+L Huebner: 4. e3 c5
+d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6 Nf3 Bxc3+ bxc3 d6 {Trava os peões.} e4 e5 d5 Ne7 {Os bispos brancos ficam sem linhas.}
+
+@indiadama|Índia da Dama e Bogo-Índia|b|Queen's Indian Defense;Bogo-Indian Defense;Pseudo Queen's Indian Defense;Queen's Indian Accelerated|245|bb|2|/lessons/learn-the-indian-defenses-and-the-black-knights-tango
+M d4 Nf6 c4 e6 Nf3 b6
+>Companheiras da Nimzo-Índia quando as brancas evitam Nc3.
+=O bispo em b7 ou a6 controla e4 e pressiona c4. A Bogo-Índia dá xeque em b4 e troca uma peça. As duas são sólidas e fáceis de entender.
+W g3 e Bg2 na mesma diagonal
+B Controle de e4;...Ba6 contra c4;...d5 ou ...c5
+L Com 4...Ba6
+d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 {Provoca b3.} b3 Bb4+ Bd2 Be7 {Desvia o bispo branco.} Bg2 c6 Bc3 d5 {Centro firme.} Ne5 Nfd7 {Troca a peça ativa.}
+L Clássica com 4...Bb7
+d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O Nc3 Ne4 {Ocupa a casa-chave.} Qc2 Nxc3 Qxc3 c5 {Igualdade.}
+L Bogo-Índia
+d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 {Defende e espera.} g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O O-O e4 e5 {Centro contestado.}
+
+@grunfeld|Defesa Grünfeld|b|Grünfeld Defense;Neo-Grünfeld Defense|255|bn|3|
+M d4 Nf6 c4 g6 Nc3 d5
+>Dê o centro às brancas para destruí-lo depois.
+=As brancas ganham um centro enorme. As pretas o atacam com tudo: bispo em g7, ...c5, ...Nc6 e ...Bg4. É a defesa hipermoderna por excelência.
+W Avanço d5 e peão passado
+B Pressão em d4;Maioria no flanco da dama no final
+L Troca, com Bc4
+d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O O-O Bg4 {Provoca f3.} f3 Na5 Bd3 cxd4 cxd4 Be6 {Mira c4 e a2.}
+L Troca, com Nf3
+d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O Be2 cxd4 cxd4 Qa5+ {Xeque que ganha um peão.} Bd2 Qxa2 O-O Bg4 {Peão a mais contra o centro branco.}
+L Russa
+d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 a6 {Prepara ...b5.} Be2 b5 Qb3 c5 {Contra-ataque relâmpago.} dxc5 Bb7 {Compensação total.}
+
+@benoni|Defesa Benoni e Gambito Benko|b|Benoni Defense;Benko Gambit;Benko Gambit Accepted;Old Benoni Defense|235|bp|3|
+M d4 Nf6 c4 c5 d5
+>Desequilíbrio desde o terceiro lance: ideal para jogar pela vitória com as pretas.
+=Na Benoni moderna, as pretas ganham a maioria no flanco da dama e a coluna e. No Benko, dão um peão por pressão eterna nas colunas a e b.
+W Avanço e4-e5;Nd2-c4 contra d6
+B Benoni: ...a6, ...b5, ...Re8;Benko: torres em a8 e b8, bispo em g7
+L Benoni moderna
+d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 {Pressiona e4.} Nd2 Na6 f3 Nc7 {Apoia ...a6 e ...b5.}
+L Benko aceito
+d4 Nf6 c4 c5 d5 b5 {O gambito.} cxb5 a6 bxa6 g6 {Sem pressa para retomar.} Nc3 Bxa6 e4 Bxf1 Kxf1 d6 g3 Bg7 Kg2 O-O Nf3 Nbd7 {Torres nas colunas a e b: pressão até o final.}
+L Benko recusado
+d4 Nf6 c4 c5 d5 b5 Nf3 g6 cxb5 a6 b6 {Devolve para fechar linhas.} d6 Nc3 Nbd7 e4 Bg7 Be2 Nxb6 {Peão recuperado.} O-O O-O {Jogo confortável.}
+T Xeque em b5|w
+d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 f4 Bg7 Bb5+ {O temido ataque Taimanov.} Nbd7? {O certo é ...Nfd7.} e5 dxe5 fxe5 Nh5 e6 {Os peões brancos atropelam.}
+
+@holandesa|Defesa Holandesa|b|Dutch Defense|325|bp|2|/lessons/learn-the-dutch-defense
+M d4 f5
+>Agressiva desde o primeiro lance: controle de e4 e ataque ao rei.
+=As pretas abrem mão de alguma segurança para lutar por e4 e atacar. Três montagens: Stonewall (d5-e6-f5), clássica (d6-e6) e Leningrado (g6).
+W e4 ou h4 para abrir o rei;Troca do bispo de casas escuras contra a Stonewall
+B Stonewall: ...Ne4, ...Qe8-h5;Leningrado: ...e5
+L Leningrado
+d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 {Prepara ...e5.} d5 Na6 Rb1 {Jogo complexo: ...c5 ou ...c6 a seguir.} Bd7 {Completa o desenvolvimento. As brancas têm mais espaço; as pretas, contra-jogo com ...c6 ou ...c5.}
+L Stonewall
+d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 {A muralha.} b3 Qe7 {Impede Ba3.} Ne5 O-O Bb2 b6 {Ativa o bispo de c8.}
+L Clássica
+d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3 a5 {Segura b4 e abre a6.} Re1 Ne4 {Bloqueia e4.} Nxe4 fxe4 Nd2 d5 {Centro firme.}
+L Contra 2. Bg5 e o Gambito Staunton
+d4 f5 e4 fxe4 Nc3 Nf6 Bg5 Nc6 d5 Ne5 Qd4 Nf7 {Devolve com solidez.} Bxf6 exf6 Nxe4 Be7 {Igualdade.}
+T Mate rápido: não caia|w
+d4 f5 Bg5 h6 Bh4 g5 Bg3 f4? {Quer prender o bispo…} e3 {…mas a diagonal d1-h5 decide.} h5 Bd3 Rh6 Qxh5+! Rxh5 Bg6# {Mate.}
+
+@budapeste|Gambito Budapeste|b|Indian Defense: Budapest Gambit|65|bn|1|
+M d4 Nf6 c4 e5
+>Surpresa saudável contra 1. d4: peças ativas e armadilhas reais.
+=As pretas dão um peão por alguns lances e o recuperam com ...Ng4 e ...Nc6. O bispo de f8 fica muito ativo em b4 ou c5.
+W Espaço e a casa d5
+B ...Bb4+ ou ...Bc5;Ataque com ...Ra8-a6-h6
+L Rubinstein: 4. Bf4
+d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 e3 Ngxe5 Nxe5 Nxe5 Be2 O-O O-O d6 {Peão recuperado e par de bispos em jogo.}
+L Adler: 4. Nf3
+d4 Nf6 c4 e5 dxe5 Ng4 Nf3 Bc5 {Ataca f2.} e3 Nc6 Be2 O-O O-O Ncxe5 {Peão recuperado.} Nc3 d6 b3 a5 {Abre caminho para a torre ir a a6 e h6.}
+L Contra 4. e4
+d4 Nf6 c4 e5 dxe5 Ng4 e4 Nxe5 f4 Nec6 {O cavalo recua para c6 e deixa f4 fraco.} Be3 Bb4+ Nc3 Bxc3+ {Dobra os peões.} bxc3 Qe7 {Pressiona e4: o centro largo virou alvo.}
+T Mate de Kieninger|b
+d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 Ngxe5! {Oferece o bispo.} axb4?? Nd3# {O peão de e2 está cravado.}
+
+@englund|Gambitos Englund e Albin|b|Englund Gambit;Englund Gambit Declined;Queen's Gambit Declined: Albin Countergambit|58|bq|1|
+M d4 e5 dxe5 Nc6
+>Os gambitos-armadilha contra 1. d4. Use em blitz e saiba o risco.
+=O Englund é objetivamente ruim, mas aparece muito em partidas rápidas. O Albin é bem mais sério: a cunha em d4 incomoda por muitos lances.
+W Aceitar e desenvolver
+B Englund: ...Qe7-b4+;Albin: cunha em d4, ...Bg4, ...Qd7 e roque grande
+L Albin
+d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 g3 Nge7 {Rumo a g6 para recuperar e5.} Bg2 Ng6 Bg5 Qd7 e6 fxe6 O-O e5 {A cunha está firme.}
+L Englund, melhor versão
+d4 e5 dxe5 Nc6 Nf3 Qe7 Nc3 Nxe5 e4 Nf6 {As brancas estão melhor; jogue simples.} Bf4 Nxf3+ Qxf3 d6 {Desenvolva e roque.}
+T A armadilha do Englund|b
+d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3?? Bb4! Qd2 Bxc3 Qxc3 Qc1# {Mate no lance 10.}
+T Armadilha Lasker|b
+d4 d5 c4 e5 dxe5 d4 e3? Bb4+ Bd2 dxe3! Bxb4? exf2+ Ke2 fxg1=N+! {A subpromoção decisiva.} Rxg1 Bg4+ {A dama cai.}
+
+@contrasistemas|Contra Londres, Trompowsky e sistemas|b|London System;Queen's Pawn Game: Accelerated London System;Trompowsky Attack;Torre Attack|172|bn|1|
+M d4 d5 Bf4
+>O que jogar quando as brancas usam sempre o mesmo esquema.
+=Sistemas são seguros, não perigosos. A receita das pretas: ...c5 cedo, ...Qb6 contra b2 e trocar o bispo de f4 ou o de d3.
+W Montar o esquema sem pensar
+B ...c5 e ...Qb6;...Bf5 ou ...Bd6 para trocar;Não rocar para dentro do ataque
+L Londres com ...Qb6
+d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 {Cuidado: ...Bf5 agora falha por Qxf5 Qxb2 Qxd5.} Nf6 Nd2 g6 {Agora sim ...Bf5 é ameaça.} Ngf3 Bf5 {Ganha tempo na dama.} Qc1 Bg7 {As pretas têm espaço e desenvolvimento fácil.}
+L Londres sólida
+d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 Qe7 {Prepara ...e5.} Ne5 Nd7 {Desafia o posto.} Nxd7 Bxd7 {Sem ataque para as brancas.}
+L Trompowsky com 2...e6
+d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 c3 d6 Bd3 e5 {Centro e par de bispos.} Ne2 g6 O-O Bg7 {Jogo confortável.}
+L Contra a Inglesa
+c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7 {Siciliana com cores trocadas.} d3 O-O {Espaço e desenvolvimento fácil.}

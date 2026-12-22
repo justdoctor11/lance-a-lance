@@ -70,8 +70,8 @@ function repBuild() {
 function repRecord(key, ok) {
   const s = store.get('rep', {}), isNew = !s[key], e = s[key] || { b: 0, n: 0, err: 0 };
   e.n++; e.t = Date.now();
-  if (ok) { e.b = Math.min(e.b + 1, REP_DAYS.length); e.d = Date.now() + REP_DAYS[e.b - 1] * 864e5 - 36e5; }
-  else { e.err++; e.b = 0; e.d = Date.now() + 10 * 60000; }
+  rvAgenda(e, ok, e.b ? REP_DAYS[e.b - 1] * 864e5 : 0, 10 * 60000);
+  if (ok) e.b++; else { e.err++; e.b = 0; }
   s[key] = e; store.set('rep', s);
   if (isNew) { const nw = store.get('repNew', {}), dk = dayKey(new Date()); nw[dk] = (nw[dk] || 0) + 1; store.set('repNew', nw); }
   act('rep'); if (S.arena && S.arena.mode === 'linha') guiaMark('furo', 'linha');
@@ -111,7 +111,7 @@ function repLobby() {
   }
   const col = store.get('repCol', 'all'), st = repStats(col), weak = repWeak(col), q = repQueue(col);
   arHead('Repertório', st.total + ' posições · ' + st.due + ' para revisar agora');
-  let h = '<p>O app montou o seu repertório com as suas ' + REPT.games + ' partidas mais recentes: cada posição dos 10 primeiros lances em que você esteve pelo menos ' + REP_MIN + ' vezes, com o lance que você costuma jogar nela. Acertou, a posição volta daqui a 1, 3, 7, 15, 30 e 60 dias; errou, ela volta ainda nesta rodada e o intervalo recomeça. As que você mais erra vêm primeiro.</p>';
+  let h = '<p>O app montou o seu repertório com as suas ' + REPT.games + ' partidas mais recentes: cada posição dos 10 primeiros lances em que você esteve pelo menos ' + REP_MIN + ' vezes, com o lance que você costuma jogar nela. Acertou, a posição volta quando você estiver perto de esquecer, com um intervalo próprio que cresce a cada acerto; errou, ela volta ainda nesta rodada. As que você mais erra vêm primeiro.</p>';
   h += '<div class="stack" style="gap:6px"><span class="label">Cor</span><div class="seg" role="group">' + [['all', 'Ambas'], ['w', 'Brancas'], ['b', 'Pretas']].map(([v, t]) => '<button type="button" data-ar="rcol:' + v + '" aria-pressed="' + (col === v) + '">' + t + '</button>').join('') + '</div></div>';
   h += '<div class="qstats two"><div class="qs"><b class="mono">' + st.due + '</b><span>para revisar agora</span></div><div class="qs"><b class="mono">' + st.fresh + '</b><span>novas hoje (de ' + st.unseen + ' ainda não vistas)</span></div><div class="qs"><b class="mono">' + st.firm + '</b><span>firmes (3 acertos seguidos)</span></div><div class="qs"><b class="mono">' + st.total + '</b><span>posições no repertório</span></div></div>';
   if (st.fix) h += '<div class="warn">Em ' + st.fix + ' posiç' + (st.fix > 1 ? 'ões' : 'ão') + ' o lance que você costuma jogar perde pontos nas análises do motor. Nelas o treino pede o lance do motor e explica a diferença.</div>';
@@ -353,7 +353,7 @@ function prefsSnapshot() {
 function mergePrefs(p) {
   if (!p) return; shellMerge(p.casca);
   store.set('solved', Object.assign({}, p.solved || {}, store.get('solved', {})));
-  const ls = store.get('srs', {}), cs = p.srs || {}; for (const k in cs) if (!ls[k] || (cs[k].d || 0) > (ls[k].d || 0)) ls[k] = cs[k]; store.set('srs', ls);
+  const ls = store.get('srs', {}), cs = p.srs || {}; for (const k in cs) if (rvNova(ls[k], cs[k])) ls[k] = cs[k]; store.set('srs', ls);
   const ld = store.get('daily', {}), cd = p.daily || {}; for (const k in cd) ld[k] = Math.max(ld[k] || 0, cd[k]); store.set('daily', ld);
   store.set('tbest', Math.max(store.get('tbest', 0), p.tbest || 0));
   store.set('xbest', Math.max(store.get('xbest', 0), p.xbest || 0));

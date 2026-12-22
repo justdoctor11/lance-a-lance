@@ -3,7 +3,7 @@
    - livros que vêm no app (Xadrez Vitorioso I–IV, Meu Raio-X, Xadrez Lógico): data/livros.json
    - importar estudo do Lichess, PGN/repertório, montar no tabuleiro, das suas partidas
    - livro em PDF convertido pelo Claude (só no app Claude: usa a capacidade "sample")
-   - revisão espaçada no estilo MoveTrainer: 4 h, 1 d, 3 d, 1 sem, 2 sem, 1 mês, 3 meses, 6 meses
+   - revisão espaçada com FSRS (revisoes.js): intervalo próprio para cada item
    ====================================================================== */
 /*@LIVROS@*/
 /* ---------- PGN: leitura com variantes, comentários, setas e notação em português ---------- */
@@ -129,7 +129,7 @@ const BIB = { builtin: null, user: null, idx: null, conv: null, saveT: 0, cloudT
 const BSTART = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const BKIND = { c: 'Leitura', d: 'Demonstração', l: 'Linha', p: 'Exercício', x: 'Desafio', q: 'Pergunta', s: 'Casas' };
 const BTRAIN = it => it.k === 'p' || it.k === 'q' || it.k === 's' || (it.k === 'l' && it.ask !== 'none' && !!it.side);
-// intervalos da revisão espaçada por nível (como o MoveTrainer): 4 h, 1 d, 3 d, 1 sem, 2 sem, 1 mês, 3 meses, 6 meses
+// níveis mostrados na tela, pelo intervalo já alcançado: 4 h, 1 d, 3 d, 1 sem, 2 sem, 1 mês, 3 meses, 6 meses. A data vem do FSRS (revisoes.js)
 const BIV = [0, 4 * 36e5, 864e5, 3 * 864e5, 7 * 864e5, 14 * 864e5, 30 * 864e5, 90 * 864e5, 180 * 864e5];
 const BMAXL = BIV.length - 1;
 const bnow = () => Date.now();
@@ -151,7 +151,7 @@ function bibCourses() {
   const hidden = bprog().hide || {};
   return u.concat(b).filter(c => !hidden[c.id]);
 }
-function bibCourse(id) { return (BIB.user || []).find(c => c.id === id) || bibLoadBuiltin().find(c => c.id === id) || null; }
+function bibCourse(id) { return ABR.by[id] || (BIB.user || []).find(c => c.id === id) || bibLoadBuiltin().find(c => c.id === id) || null; }
 function bibItem(c, iid) { for (const ch of c.ch) for (const it of ch.it) if (it.id === iid) return { it, ch }; return null; }
 function bibFlat(c) { const out = []; for (const ch of c.ch) for (const it of ch.it) out.push({ it, ch }); return out; }
 const bcard = (cid, iid) => cid + '|' + iid;
@@ -180,10 +180,11 @@ function bgrade(cid, iid, clean, learnOnly) {
   const p = bprog(), k = bcard(cid, iid), t = bnow();
   let c = p.c[k];
   if (!c) c = p.c[k] = { l: 0, d: 0, n: 0, x: 0, t: 0, a: t };
-  if (learnOnly) { c.l = Math.max(c.l, 1); }
-  else if (clean) c.l = Math.min(BMAXL, c.l + 1);
-  else { c.l = 1; c.x++; }
-  c.n++; c.t = t; c.d = t + BIV[c.l];
+  const ant = c.f ? 0 : c.n ? BIV[c.l] : 0;
+  if (learnOnly) { rvAgenda(c, true, 0, 0); c.l = 1; c.d = t + BIV[1]; } // aprendeu agora: um reforço no mesmo dia
+  else if (clean) { const iv = rvAgenda(c, true, ant, 0) * 864e5; c.l = Math.max(2, BIV.filter(x => x && x <= iv * 1.15).length); }
+  else { rvAgenda(c, false, ant, BIV[1]); c.l = 1; c.x++; }
+  c.n++; c.t = t;
   bsave(); return c;
 }
 function bread(cid, iid) { const p = bprog(), k = bcard(cid, iid); if (!p.r[k]) { p.r[k] = bnow(); bsave(); } }
@@ -198,7 +199,8 @@ function bdue(cid) {
 function bnextDue(cid) { const p = bprog(); let m = Infinity; for (const k in p.c) { if (cid && !k.startsWith(cid + '|')) continue; m = Math.min(m, p.c[k].d); } return m; }
 function bstats(c) {
   let n = 0, done = 0, due = 0, tr = 0, lvl = 0; const p = bprog(), t = bnow();
-  for (const ch of c.ch) for (const it of ch.it) { n++; const k = bcard(c.id, it.id); if (BTRAIN(it)) { tr++; const cd = p.c[k]; if (cd) { done++; lvl += cd.l; if (cd.d <= t) due++; } } else if (p.r[k]) done++; }
+  // capítulos opcionais (variantes) só contam para a revisão
+  for (const ch of c.ch) for (const it of ch.it) { const k = bcard(c.id, it.id); if (ch.opt) { if (p.c[k] && p.c[k].d <= t) due++; continue; } n++; if (BTRAIN(it)) { tr++; const cd = p.c[k]; if (cd) { done++; lvl += cd.l; if (cd.d <= t) due++; } } else if (p.r[k]) done++; }
   return { n, done, due, tr, pct: n ? done / n : 0, mastery: tr ? lvl / (tr * BMAXL) : 0 };
 }
 function bwhen(ms) {
@@ -297,7 +299,7 @@ let BIBSEQ = 0;
 const bid = p => (p || 'c') + Date.now().toString(36) + (BIBSEQ++).toString(36) + Math.random().toString(36).slice(2, 5);
 
 /* ---------- Biblioteca: telas ---------- */
-const BSRC = { livro: 'Livro', lichess: 'Lichess', pgn: 'PGN', pdf: 'PDF', rep: 'Repertório', jogos: 'Suas partidas' };
+const BSRC = { livro: 'Livro', lichess: 'Lichess', pgn: 'PGN', pdf: 'PDF', rep: 'Repertório', jogos: 'Suas partidas', abertura: 'Abertura' };
 const BIC = {
   c: '<path d="M4 5.5h6.5a2 2 0 0 1 2 2V18a1.6 1.6 0 0 0-1.6-1.6H4zM20 5.5h-6.5a2 2 0 0 0-2 2V18a1.6 1.6 0 0 1 1.6-1.6H20z"/>',
   d: '<path d="M7 5.5v13l11-6.5z"/>',
@@ -335,6 +337,8 @@ function bibRender() {
   if (play) return;
   if (BP.s) bpStop();
   if (B.pg === 'course' && bibCourse(B.cid)) bibCoursePage();
+  else if (B.pg === 'course' && abOn(B.cid) && !ABR.d) { $('#bibMain').innerHTML = '<p class="muted">Abrindo o curso…</p>'; abLoad().then(() => { if (S.view === 'biblioteca' && B.pg === 'course') bibRender(); }).catch(() => bibGo('home')); }
+  else if (B.pg === 'enc') abEncPage();
   else if (B.pg === 'add') bibAddPage();
   else { B.pg = 'home'; bibHome(); }
 }
@@ -342,8 +346,10 @@ function bibGo(pg, o) { Object.assign(S.bib = S.bib || { open: {} }, { pg }, o |
 function bibCard(c) {
   const st = bstats(c);
   const conv = c.pdf && c.pdf.next <= c.pdf.to;
+  const cap = c.ch.length, prox = st.done && st.done < st.n ? bnextItems(c, 1)[0] : null;
   return '<button type="button" class="card bib-card" data-bib="open:' + esc(c.id) + '">' + bcover(c) +
-    '<span class="bib-cb"><b>' + esc(c.title) + '</b><span class="muted bib-sub">' + esc(c.sub || '') + '</span>' +
+    '<span class="bib-cb"><b>' + esc(c.title) + '</b><span class="muted bib-sub">' + esc(c.sub || '') + '</span>' + (c.blurb ? '<span class="bib-bl">' + esc(c.blurb) + '</span>' : '') +
+    '<span class="muted bib-cap">' + (prox ? 'A seguir: ' + esc(prox.it.title || prox.ch.title) : plN(cap, 'capítulo', 'capítulos') + ' · ' + plN(st.n, 'lição', 'lições')) + '</span>' +
     '<span class="bar"><i style="width:' + Math.round(st.pct * 100) + '%;background:var(--accent)"></i></span>' +
     '<span class="bib-meta"><span>' + st.done + ' de ' + st.n + '</span>' + (st.due ? '<span class="bib-due">' + st.due + ' para revisar</span>' : conv ? '<span class="bib-due conv">convertendo</span>' : st.done === st.n && st.n ? '<span class="bib-ok">concluído</span>' : '') + '</span></span></button>';
 }
@@ -353,7 +359,7 @@ function bibHome() {
   const nd = bnextDue();
   const last = p.last && bibCourse(p.last.cid);
   const user = (BIB.user || []).filter(c => !p.hide[c.id]), books = bibLoadBuiltin().filter(c => !p.hide[c.id]);
-  let h = '<div class="bib-top"><div class="stack" style="gap:4px"><h1 class="h-page" id="h-bib">Biblioteca</h1><p class="sub">Livros, estudos e repertórios interativos com revisão espaçada</p></div><button class="btn primary" type="button" data-bib="add">+ Adicionar curso</button></div>';
+  let h = '<div class="bib-top"><div class="stack" style="gap:4px"><h1 class="h-page" id="h-bib">Biblioteca</h1><p class="sub">Cursos de abertura, livros e os seus estudos, com revisão na hora certa</p></div></div>';
   h += '<section class="card bib-hero">' +
     '<div class="bib-today"><span class="label">Revisão de hoje</span>' +
     (due.length ? '<div class="bib-bigrow"><b class="bib-big mono">' + due.length + '</b><span>' + (due.length === 1 ? 'item esperando' : 'itens esperando') + ' revisão</span></div><button class="btn primary bib-go" type="button" data-bib="review">Revisar agora</button>'
@@ -366,17 +372,20 @@ function bibHome() {
     const nx = bnextItems(last, 1)[0];
     if (nx) h += '<section class="card pad bib-cont"><div class="bib-cont-in">' + bcover(last) + '<div class="stack" style="gap:3px;min-width:0"><span class="label">Continuar</span><b>' + esc(last.title) + '</b><span class="muted bib-sub">' + esc(nx.ch.title) + ' · ' + esc(nx.it.title || BKIND[nx.it.k]) + '</span></div></div><button class="btn primary" type="button" data-bib="learn:' + esc(last.id) + '">Continuar</button></section>';
   }
-  h += '<h2 class="st-group">Seus cursos</h2><div class="bib-grid">' + user.map(bibCard).join('') +
+  const tab = store.get('bibTab', 'ab');
+  h += '<div class="seg ab-tabs" role="tablist" aria-label="Partes da Biblioteca">' + [['ab', 'Aberturas'], ['livros', 'Livros'], ['meus', 'Meus cursos']].map(([k, t]) => '<button type="button" role="tab" data-bib="tab:' + k + '" aria-pressed="' + (tab === k) + '" aria-selected="' + (tab === k) + '">' + t + '</button>').join('') + '</div>';
+  if (tab === 'ab') h += abHomeHtml();
+  else if (tab === 'meus') h += '<div class="bib-grid">' + user.map(bibCard).join('') +
     '<button type="button" class="card bib-card bib-add" data-bib="add"><span class="bib-plus">+</span><span class="bib-cb"><b>Novo curso</b><span class="muted bib-sub">Estudo do Lichess, PGN, livro em PDF ou repertório</span></span></button></div>';
-  h += '<h2 class="st-group">Livros</h2><div class="bib-grid">' + books.map(bibCard).join('') + '</div>';
+  else h += '<div class="bib-grid">' + books.map(bibCard).join('') + '</div>';
   const hid = Object.keys(p.hide).filter(k => p.hide[k] && bibLoadBuiltin().some(c => c.id === k));
-  if (hid.length) h += '<p class="muted" style="font-size:13px">' + hid.length + ' ' + (hid.length === 1 ? 'livro oculto' : 'livros ocultos') + '. <button class="lnk" type="button" data-bib="unhide">Mostrar de novo</button></p>';
+  if (tab === 'livros' && hid.length) h += '<p class="muted" style="font-size:13px">' + hid.length + ' ' + (hid.length === 1 ? 'livro oculto' : 'livros ocultos') + '. <button class="lnk" type="button" data-bib="unhide">Mostrar de novo</button></p>';
   $('#bibMain').innerHTML = h;
 }
 // próximos itens a aprender, na ordem do curso
 function bnextItems(c, n) {
   const out = [];
-  for (const ch of c.ch) for (const it of ch.it) { if (!bisDone(c.id, it)) { out.push({ it, ch }); if (out.length >= n) return out; } }
+  for (const ch of c.ch) if (!ch.opt) for (const it of ch.it) { if (!bisDone(c.id, it)) { out.push({ it, ch }); if (out.length >= n) return out; } }
   return out;
 }
 function bibCoursePage() {
@@ -386,7 +395,11 @@ function bibCoursePage() {
   if (!B.open || B.openFor !== c.id) { B.open = {}; B.openFor = c.id; const f = c.ch.find(ch => ch.it.some(it => !bisDone(c.id, it))) || c.ch[0]; if (f) B.open[f.id] = 1; }
   const conv = c.pdf && c.pdf.next <= c.pdf.to;
   let h = '<div><button class="btn small" type="button" data-bib="home">← Biblioteca</button></div>';
-  h += '<section class="card bib-chead">' + bcover(c, true) + '<div class="stack bib-chead-t" style="gap:8px;min-width:0"><span class="label">' + esc(c.sub || BSRC[c.src] || '') + '</span><h1 class="h-page">' + esc(c.title) + '</h1>' + (c.blurb ? '<p class="muted">' + esc(c.blurb) + '</p>' : '') +
+  const bts = '<div class="vxacts">' + (nx.length ? '<button class="btn primary" type="button" data-bib="learn:' + esc(c.id) + '">' + (st.done ? 'Aprender os próximos ' + nx.length : 'Começar') + '</button>' : '') +
+    (st.due ? '<button class="btn' + (nx.length ? '' : ' primary') + '" type="button" data-bib="review:' + esc(c.id) + '">Revisar ' + st.due + '</button>' : '') +
+    (st.tr && Object.keys(p.c).some(k => k.startsWith(c.id + '|')) ? '<button class="btn" type="button" data-bib="drill:' + esc(c.id) + '">Treino extra</button>' : '') + '</div>';
+  if (c.ab) h += abHead(c, st, nx, bts);
+  else h += '<section class="card bib-chead">' + bcover(c, true) + '<div class="stack bib-chead-t" style="gap:8px;min-width:0"><span class="label">' + esc(c.sub || BSRC[c.src] || '') + '</span><h1 class="h-page">' + esc(c.title) + '</h1>' + (c.blurb ? '<p class="muted">' + esc(c.blurb) + '</p>' : '') +
     '<div class="bib-cst"><span><b class="mono">' + st.done + '</b>/' + st.n + ' concluídos</span><span><b class="mono">' + Math.round(st.mastery * 100) + '%</b> de domínio</span>' + (c.side ? '<span>Treina de <b>' + SIDE[c.side] + '</b></span>' : '') + '</div>' +
     '<div class="bar bib-cbar"><i style="width:' + Math.round(st.pct * 100) + '%;background:var(--accent)"></i></div>' +
     '<div class="vxacts">' + (nx.length ? '<button class="btn primary" type="button" data-bib="learn:' + esc(c.id) + '">' + (st.done ? 'Aprender os próximos ' + nx.length : 'Começar') + '</button>' : '') +
@@ -400,17 +413,18 @@ function bibCoursePage() {
     h += '<section class="card bib-chap' + (op ? ' open' : '') + '"><button type="button" class="bib-chh" data-bib="tog:' + esc(ch.id) + '" aria-expanded="' + op + '"><span class="bib-chn mono">' + (done === ch.it.length && ch.it.length ? '✓' : (c.ch.indexOf(ch) + 1)) + '</span><span class="stack" style="gap:2px;min-width:0;flex:1"><b>' + esc(ch.title) + '</b><span class="muted bib-sub">' + done + ' de ' + ch.it.length + '</span></span><span class="prog"><i style="width:' + (ch.it.length ? Math.round(done / ch.it.length * 100) : 0) + '%"></i></span><svg class="bib-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>';
     if (op) {
       h += '<div class="bib-items">' + (ch.lead ? '<p class="muted bib-lead">' + esc(ch.lead) + '</p>' : '');
-      for (const it of ch.it) {
+      for (const it of ch.opt ? ch.it.slice(0, B.vn || 30) : ch.it) {
         const cd = bcardGet(c.id, it.id), rd = p.r[bcard(c.id, it.id)];
         const stt = cd ? (cd.d <= bnow() ? '<span class="bib-st due">revisar</span>' : '<span class="bib-st lv" title="Nível ' + cd.l + ' de ' + BMAXL + ', próxima revisão ' + bwhen(cd.d) + '">' + '<i style="--l:' + cd.l + '"></i>' + bwhen(cd.d).replace('em ', '') + '</span>') : rd ? '<span class="bib-st ok">✓</span>' : '<span class="bib-st new">novo</span>';
-        h += '<button type="button" class="bib-it" data-bib="it:' + esc(it.id) + '"><span class="bib-ik k-' + it.k + '">' + bic(it.k) + '</span><span class="bib-itt"><span>' + esc(it.title || BKIND[it.k]) + '</span><small class="muted">' + esc(BKIND[it.k]) + (it.k === 'l' ? ' · ' + it.mv.length + ' lances' + (it.side && it.ask !== 'none' ? ' · treina ' + SIDE[it.side] : '') : '') + '</small></span>' + stt + '</button>';
+        h += '<button type="button" class="bib-it" data-bib="it:' + esc(it.id) + '"><span class="bib-ik k-' + it.k + '">' + bic(it.k) + '</span><span class="bib-itt"><span>' + esc(it.title || BKIND[it.k]) + '</span><small class="muted">' + esc(BKIND[it.k]) + (ch.opt ? ' · ' + abMoves(it.mv.map(x => x.s)) + (it.n ? ' · ' + plN(it.n, 'partida', 'partidas') : '') : it.k === 'l' ? ' · ' + it.mv.length + ' lances' + (it.side && it.ask !== 'none' ? ' · treina ' + SIDE[it.side] : '') : '') + '</small></span>' + stt + '</button>';
       }
+      if (ch.opt && ch.it.length > (B.vn || 30)) h += '<button type="button" class="btn small" style="margin:8px" data-bib="varm">Mostrar mais ' + Math.min(60, ch.it.length - (B.vn || 30)) + '</button>';
       h += '</div>';
     }
     h += '</section>';
   }
   if (!c.ch.length) h += '<p class="muted">Este curso ainda está vazio.</p>';
-  h += '<div class="bib-cfoot">' + (c.builtin ? '<button class="lnk" type="button" data-bib="hide:' + esc(c.id) + '">Ocultar este livro</button>' :
+  h += '<div class="bib-cfoot">' + (c.ab ? '' : c.builtin ? '<button class="lnk" type="button" data-bib="hide:' + esc(c.id) + '">Ocultar este livro</button>' :
     '<button class="lnk" type="button" data-bib="ren:' + esc(c.id) + '">Renomear</button><button class="lnk" type="button" data-bib="side:' + esc(c.id) + '">Lado do treino</button><button class="lnk" type="button" data-bib="exp:' + esc(c.id) + '">Exportar PGN</button><button class="lnk danger" type="button" data-bib="del:' + esc(c.id) + '">Excluir curso</button>') +
     '<button class="lnk" type="button" data-bib="reset:' + esc(c.id) + '">Zerar progresso</button></div>';
   $('#bibMain').innerHTML = h;
@@ -472,6 +486,7 @@ function bibDialog(o) {
 function bibAction(a, el) {
   const B = S.bib = S.bib || { pg: 'home', open: {} };
   const [cmd, ...rest] = a.split(':'); const arg = rest.join(':');
+  if (abAction(cmd, arg)) return;
   if (cmd === 'home') return bibGo('home');
   if (cmd === 'add') return bibGo('add', { add: '' });
   if (cmd === 'addk') return bibGo('add', { add: arg, resume: null, pdfPick: null });
@@ -579,7 +594,7 @@ const BFI = new WeakMap();
 function bibFenIdx(c) {
   let m = BFI.get(c); if (m && m.t === c.t) return m.m;
   const map = new Map();
-  for (const ch of c.ch) for (const it of ch.it) if (it.k === 'l') { const P = bprep(it.fen, it.mv); P.mvs.forEach((x, i) => { const k = bfenKey(P.fens[i]); let s = map.get(k); if (!s) map.set(k, s = new Set()); s.add(x.s); }); }
+  for (const ch of c.ch) if (!ch.opt) for (const it of ch.it) if (it.k === 'l') { const P = bprep(it.fen, it.mv); P.mvs.forEach((x, i) => { const k = bfenKey(P.fens[i]); let s = map.get(k); if (!s) map.set(k, s = new Set()); s.add(x.s); }); }
   BFI.set(c, { t: c.t, m: map }); return map;
 }
 function bpShow(fen, o) {
@@ -680,8 +695,8 @@ function bpSummary() {
   const perfect = tr.length && !bad.length;
   const p = bprog(), today = p.day[bday()] || 0;
   let body = '<div class="bp-sum"><div><b class="mono">' + s.res.length + '</b><span class="muted">' + (s.res.length === 1 ? 'item' : 'itens') + '</span></div>' + (acc != null ? '<div><b class="mono">' + acc + '%</b><span class="muted">precisão</span></div>' : '') + '<div><b class="mono">' + today + '<small>/' + p.goal + '</small></b><span class="muted">meta de hoje</span></div><div><b class="mono">' + bstreak() + '</b><span class="muted">dias seguidos</span></div></div>';
-  if (s.mode === 'review' && tr.length) body += '<p>' + (perfect ? 'Revisão perfeita: tudo subiu de nível.' : bad.length + ' de ' + tr.length + (tr.length === 1 ? ' item voltou' : ' itens voltaram') + ' para o nível 1 e ' + (bad.length === 1 ? 'aparece' : 'aparecem') + ' de novo em 4 horas.') + '</p>';
-  if (s.mode === 'learn') body += '<p>As linhas e exercícios que você aprendeu entram na revisão espaçada: voltam em 4 horas, depois em 1 dia, 3 dias, 1 semana…</p>';
+  if (s.mode === 'review' && tr.length) body += '<p>' + (perfect ? 'Revisão perfeita: tudo subiu de nível.' : bad.length + ' de ' + tr.length + (tr.length === 1 ? ' item voltou' : ' itens voltaram') + ' para hoje e ' + (bad.length === 1 ? 'aparece' : 'aparecem') + ' de novo em 4 horas. O que você já tinha fixado não é perdido.') + '</p>';
+  if (s.mode === 'learn') body += '<p>As linhas e exercícios que você aprendeu entram na revisão: voltam em 4 horas e, depois, sempre que você estiver perto de esquecer. O intervalo de cada uma se ajusta aos seus acertos.</p>';
   body += '<ul class="bp-res">' + s.res.map(r => '<li class="' + (r.tr ? (r.clean ? 'ok' : 'no') : '') + '">' + (r.tr ? (r.clean ? '✓' : '✗') : '·') + ' ' + esc(r.title || BKIND[r.k]) + '</li>').join('') + '</ul>';
   const btns = [];
   if (bad.length) btns.push(['Refazer os que errei', 'again']);
@@ -717,7 +732,7 @@ document.addEventListener('keydown', e => {
 const BRUN = {};
 /* ---------- linha (variante de abertura, partida comentada) ---------- */
 BRUN.l = s => {
-  const it = s.it, mode = s.mode, P = bprep(it.fen || BSTART, it.mv), n = P.mvs.length;
+  const it = s.it, mode = s.mode, P = bprep(it.fen || BSTART, it.mv), n = P.mvs.length; if (it.auto) abIdeia(P, it.side);
   const side = it.side && it.ask !== 'none' ? it.side : '';
   const keyLine = it.ask === 'key';
   const st = { k: 0, err: 0, ok: 0, miss: 0, hold: false, phase: 'intro', ex: null, eng: false, ev: null, kq: 0 };
@@ -1021,7 +1036,7 @@ BRUN.s = s => {
 BRUN.c = s => {
   const it = s.it; const fen = it.fen || BSTART; const st = { ex: null };
   const R = {
-    start() { bpCtrls(st.ex ? [] : []); const B = bpB(); B.setFlip(false); this.draw(); },
+    start() { bpCtrls([]); bpB().setFlip(!!(s.c && s.c.ab && s.c.side === 'b')); this.draw(); },
     draw() {
       const f = st.ex ? st.ex.fen : fen;
       const mk = bpShow(f, st.ex ? { last: st.ex.last } : { ar: it.ar, mk: it.mk });

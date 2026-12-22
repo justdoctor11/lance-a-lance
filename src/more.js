@@ -124,6 +124,8 @@ const ENDS = [
   { id: 'vancura', t: 'Defesa Vančura', g: 'Finais de torre', fen: 'R7/6k1/P4r2/8/8/8/8/6K1 w - - 0 1', goal: 'draw', need: 12, user: 'b', idea: 'Contra torre e peão de torre, com a torre branca na frente do peão, a sua torre ataca o peão pelo lado, da 6ª fileira. Assim a torre branca fica presa protegendo e o rei branco não consegue se aproximar sem levar xeques.', tips: ['Mantenha a torre na 6ª fileira, atacando o peão de lado.', 'Quando o rei branco vier ajudar o peão, dê xeques por trás, pela coluna.', 'O seu rei fica em g7 ou h7: não precisa ir para a frente do peão.'] },
   { id: 'qvp', t: 'Dama contra peão na 7ª', g: 'Finais de dama', fen: '8/8/8/8/8/8/3pk3/K6Q w - - 0 1', goal: 'win', idea: 'Contra peão central ou de cavalo na 7ª, a dama vence: com xeques e ataques ao peão, obrigue o rei adversário a ficar na frente do próprio peão e use cada um desses tempos para aproximar o seu rei.', tips: ['Xeques que ganham tempo: o rei inimigo precisa bloquear o peão.', 'Toda vez que ele ocupa a casa de promoção, o seu rei dá um passo.', 'Capture o peão quando o seu rei estiver perto.'] }
 ];
+/* ginásio de finais: posições geradas por nós (scripts/finais-gerar.cjs) e conferidas na tabela de finais */
+const GIN = FING.tipos.flatMap(x => x.p.map(([fen, b, m, d], i) => ({ id: 'g-' + x.id + '-' + strHash(fen).split(':')[0], t: 'Posição ' + (i + 1), g: x.t, fen, user: fen.split(' ')[1], goal: x.goal, need: x.goal === 'draw' ? 10 : 0, minEv: x.goal === 'mate' ? 60 : 0, idea: x.idea, tips: x.tips, gin: 1, d: x.goal === 'mate' ? '' : 'De ' + m + ' lances possíveis, ' + (b === 1 ? 'só 1 ' : 'só ' + b + ' ') + (x.goal === 'draw' ? (b === 1 ? 'segura' : 'seguram') + ' o empate.' : (b === 1 ? 'mantém' : 'mantêm') + ' a vitória.') })));
 const GOALTXT = { mate: 'Dê xeque-mate.', promote: 'Promova o peão (ou deixe o adversário só com o rei) sem perder a vitória.', win: 'Vença: deixe o adversário só com o rei ou dê mate.', draw: 'Segure o empate.' };
 
 /* ---------- arena: o tabuleiro dos desafios ---------- */
@@ -479,7 +481,7 @@ function arAction(a) {
   if (a === 'restart') { if (A.kind === 'clock') return startClock(A.su); if (A.kind === 'xray') return startXray(); if (A.kind === 'spot') return startSpot(); if (A.kind === 'mates') return startMate(MATES[A.sel]); if (A.lesson) return startLesson(A.lesson); const Ls = lists(), items = A.kind === 'convert' ? Ls.conv : A.kind === 'defend' ? Ls.def : Ls.ends; if (items[A.sel]) return startFromGame(A.kind, items[A.sel], A.sel); return; }
   if (a === 'next') {
     if (A.kind === 'mates') return startMate(MATES[(A.sel + 1) % MATES.length]);
-    if (A.lesson) { const i = ENDS.indexOf(A.lesson); return startLesson(ENDS[(i + 1) % ENDS.length]); }
+    if (A.lesson) { const E = A.lesson.gin ? GIN : ENDS, i = E.indexOf(A.lesson); return startLesson(E[(i + 1) % E.length]); }
     const Ls = lists(), items = A.kind === 'convert' ? Ls.conv : A.kind === 'defend' ? Ls.def : Ls.ends;
     if (items.length) { const n = (A.sel + 1) % items.length; return startFromGame(A.kind, items[n], n); }
   }

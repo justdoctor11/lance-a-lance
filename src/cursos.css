@@ -1,0 +1,49 @@
+/* ---------- cursos de abertura ---------- */
+.ab-mb{position:relative;display:block;width:100%;aspect-ratio:1/1;overflow:hidden;background:repeating-conic-gradient(var(--sq-d) 0 25%,var(--sq-l) 0 50%) 0 0/25% 25%}
+.ab-mb .pc{transition:none}
+.ab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px}
+.ab-card{display:flex;flex-direction:column;padding:0;text-align:left;color:inherit;overflow:hidden;transition:transform .2s var(--ease),box-shadow .2s;content-visibility:auto;contain-intrinsic-size:196px 400px}
+.ab-card:hover,.ab-s:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.ab-cb{display:flex;flex-direction:column;gap:7px;padding:13px 14px 15px;flex:1;min-width:0}
+.ab-cb>b{font:700 16.5px/1.25 var(--f-display);letter-spacing:-.01em}
+.ab-tags{display:flex;gap:6px;flex-wrap:wrap}
+.ab-tags em{font:600 11.5px/1 var(--f-display);font-style:normal;padding:5px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
+.ab-tags .ab-sd.w{background:#f3f1ea;color:#23261f;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}.ab-tags .ab-sd.b{background:#23261f;color:#f3f1ea;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.ab-nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:7px;white-space:nowrap;margin-top:auto;padding-top:4px;font-size:12px;color:var(--muted)}
+.ab-nums>span{font-size:11.5px}.ab-nums b{display:block;font:700 15px/1.3 var(--f-display);color:var(--ink);font-variant-numeric:tabular-nums}.ab-nums .me b{color:var(--accent-ink)}
+.ab-sug{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ab-s{display:flex;gap:12px;align-items:center;padding:10px;text-align:left;color:inherit;transition:transform .2s var(--ease),box-shadow .2s}
+.ab-s .ab-mb{width:86px;flex:none;border-radius:7px}.ab-s b{font:700 15px/1.25 var(--f-display)}.ab-s span{font-size:13px}
+.ab-dn{color:var(--bad-ink);font-weight:600}.ab-up{color:var(--best-ink);font-weight:600}
+.ab-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ab-tools .spill{flex:1 1 260px;margin:0}
+.ab-ord{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.ab-ord select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--f-display)}
+.ab-encb{display:flex;align-items:center;gap:16px;padding:16px 18px;text-align:left;color:inherit;width:100%}.ab-encb b{font:700 17px var(--f-display)}.ab-encb:hover{box-shadow:var(--shadow)}
+.ab-eic{display:flex;color:var(--accent-ink);flex:none}
+.ab-fonte{font-size:12.5px;line-height:1.5;max-width:78ch}.ab-vazio{padding:22px 0}
+.ab-head{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:24px;padding:18px;align-items:center}
+.ab-hb{display:flex;flex-direction:column;gap:8px}.ab-hb .ab-mb{border-radius:8px}.ab-mv{font-size:13px;color:var(--muted);text-align:center}
+.ab-h1{font:700 clamp(24px,3.2vw,34px)/1.1 var(--f-display);letter-spacing:-.02em;margin:0}
+.ab-res{display:flex;flex-direction:column;gap:6px;max-width:460px;font-size:13.5px}.ab-res>div{display:flex;justify-content:space-between}
+.ab-wb{display:block;height:12px;border-radius:4px;overflow:hidden;background:#2b2e27;box-shadow:inset 0 0 0 1px var(--line)}.ab-wb i{display:block;height:100%;background:#f3f1ea}
+.ab-ofi{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--accent-ink);width:fit-content;min-height:32px}
+.ab-el{overflow:hidden;padding:0}.ab-er+.ab-er{border-top:1px solid var(--line)}
+.ab-er>button{display:flex;gap:14px;align-items:center;width:100%;min-height:58px;padding:9px 16px;background:none;border:0;text-align:left;color:inherit}.ab-er>button:hover,.ab-er.on>button{background:var(--surface-2)}
+.ab-er b{font:600 15px/1.3 var(--f-display)}.ab-er small{font-size:12.5px;overflow-wrap:anywhere}
+.ab-eco{width:36px;flex:none;color:var(--accent-ink);font-weight:700;font-size:13px}.ab-en{font:600 13px var(--f-mono);color:var(--muted);flex:none}
+.ab-ex{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;padding:14px 16px 18px;align-items:center}.ab-ex .ab-mb{border-radius:7px}
+.ab-tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.ab-tb th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:4px 8px 6px 0}.ab-tb td{border-top:1px solid var(--line);padding:8px 8px 8px 0;vertical-align:middle;font-variant-numeric:tabular-nums}
+.ab-tb small{display:block;color:var(--muted);font-size:12px;line-height:1.3}.ab-tb td i{display:inline-block;width:64px;height:7px;border-radius:3px;margin-right:8px;background:linear-gradient(90deg,var(--accent) var(--v),var(--surface-2) 0)}
+.ab-tabs{max-width:520px}
+@media (max-width:640px){.ab-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ab-card .bib-sub{display:none}.ab-cb{padding:10px 10px 12px}.ab-cb>b{font-size:14.5px}.ab-nums{grid-template-columns:repeat(2,auto);justify-content:start;gap:4px 12px}.ab-nums b{font-size:14px}.ab-tags em{font-size:10.5px;padding:4px 6px}.ab-head{grid-template-columns:1fr}.ab-hb{max-width:280px;width:100%;margin:0 auto}.ab-ex{grid-template-columns:1fr}.ab-ex .ab-mb{max-width:220px}.ab-ord{width:100%}.ab-ord select{flex:1}.ab-tb td i{width:36px}}
+/* livros: capa em pé, como um volume na estante */
+.bib-grid{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.bib-card{flex-direction:row;align-items:stretch;min-height:176px}
+.bib-card>.bib-cover{width:122px;height:auto;flex:none;border-radius:0}
+.bib-card>.bib-cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(255,255,255,.14) 70%,rgba(0,0,0,.2))}
+.bib-card>.bib-cover .bib-tag{left:18px}
+.bib-card .bib-cb{flex:1;padding:14px 16px}.bib-card .bib-cb .bar{margin-top:auto;width:100%}
+.bib-bl{font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bib-cap{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bib-add{flex-direction:column;align-items:center}.bib-add .bib-cb{flex:none}
+@media (max-width:640px){.bib-grid{grid-template-columns:1fr}.bib-card>.bib-cover{width:98px}}

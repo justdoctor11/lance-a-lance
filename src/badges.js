@@ -310,7 +310,7 @@ function badgeStats() {
   X.solved = Object.keys(store.get('solved', {})).length;
   X.rbest = store.get('rbest', 0); X.candFound = store.get('cand', {}).found || 0;
   X.self70 = Object.values(store.get('self', {})).filter(x => x.s >= 70).length;
-  X.ends = cnt('end:'); X.mates = cnt('mates:'); X.conv = cnt('convert:'); X.def = cnt('defend:') + cnt('mine:');
+  X.ends = cnt('end:') - cnt('end:g-'); X.mates = cnt('mates:'); X.conv = cnt('convert:'); X.def = cnt('defend:') + cnt('mine:');
   X.rep = Object.values(store.get('rep', {})).filter(x => x.b >= 2).length;
   X.capiOk = (store.get('capi', {}).ok) || 0; X.memBest = (store.get('mem', {}).best) || 0; X.libOk = Object.values(store.get('libDone', {})).filter(x => x === 1).length; X.bibL = Object.keys((store.get('bib', {}) || {}).c || {}).length;
   X.xbest = store.get('xbest', 0); X.clockW = store.get('clockHist', []).filter(x => x.res === 'W').length;

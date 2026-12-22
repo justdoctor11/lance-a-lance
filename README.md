@@ -84,18 +84,26 @@ Como funciona: cada envio ao ramo `main` gera o pacote do app no ramo `updates`.
 - **Relatório para o treinador**: resumo em texto para copiar, salvar ou compartilhar, com posições-chave e link de análise.
 - **Análise em fila** e **contas combinadas** (Chess.com + Lichess nas estatísticas e treinos; os gráficos de rating seguem só a conta principal).
 
-## Widget novo e atualizar sem perder dados (aplicativo 1.5.0)
+## Widget novo e atualizar sem perder dados
 
 - **Widget**: fundo em degradê roxo, a chama acesa com os seus dias de ofensiva e a frase do dia de um enxadrista (Tartakower, Lasker, Tal, Capablanca, Fischer, Kasparov, Carlsen e outros; a mesma do Painel). Troca de frase sozinho à meia-noite, sem abrir o app. Linhas, exercícios e perguntas da Biblioteca contam para a meta diária e para a ofensiva.
-- **APK com assinatura fixa**: até a versão 1.4.2 cada APK saía com uma chave diferente, e o Android só aceitava instalar depois de desinstalar o anterior (o que apagava os dados do aparelho). A partir da 1.5.0 todos os APKs saem com a mesma chave, guardada no segredo `ANDROID_KEYSTORE` do repositório, e instalam por cima mantendo tudo. A passagem da 1.4.2 para a 1.5.0 ainda pede desinstalar uma vez: sincronize antes (veja abaixo).
+- **APK com assinatura fixa**: até a versão 1.4.2 cada APK saía com uma chave diferente, e o Android só aceitava instalar depois de desinstalar o anterior (o que apagava os dados do aparelho). A partir da 1.4.4 todos os APKs saem com a mesma chave, guardada no segredo `ANDROID_KEYSTORE` do repositório, e instalam por cima mantendo tudo. A passagem da 1.4.2 para a 1.4.4 ainda pede desinstalar uma vez: sincronize antes (veja abaixo).
 - **Antes de desinstalar ou trocar de aparelho**: em **Ajustes → Sincronizar entre aparelhos**, confira que o último horário de sincronização é de agora. Depois de instalar, cole o mesmo token e espere a primeira sincronização trazer tudo de volta.
+
+## Cursos de abertura, revisão FSRS, ginásio de finais e Stockfish 19
+
+- **61 cursos de abertura** (Biblioteca → Aberturas): ideia, planos, linhas principais, o que você vai enfrentar, armadilhas, erros reais e todas as variantes com nome. Os textos estão em `data/aberturas/*.txt` e são próprios. As porcentagens vêm do banco aberto do Lichess (CC0), entre 1200 e 2400. `node scripts/cursos-gerar.cjs <pasta>` monta `data/aberturas.json`.
+- **Enciclopédia**: 3.865 linhas com nome, com busca por nome, código ou lances.
+- **Revisão FSRS**: erros, repertório e cursos usam o mesmo agendador (`src/revisoes.js`). O progresso antigo é aproveitado na primeira revisão de cada item. Em **Ajustes → Revisões** dá para escolher mais leve ou mais firme.
+- **Ginásio de finais** (Descobrir → Finais): posições geradas por `scripts/finais-gerar.cjs` e conferidas uma a uma na tabela de finais do Lichess.
+- **Stockfish 19** (lite, um núcleo): 200 partidas a 220 ms por lance contra o motor anterior, 47 vitórias, 127 empates e 26 derrotas. Vale para quem instala a versão nova do aplicativo.
 
 ## Biblioteca (nova aba)
 
 Livros e cursos interativos no estilo do Chessable, com revisão espaçada. No celular a aba aparece como "Livros" na barra de baixo.
 
 - **Livros que vêm no app**: os 4 volumes do Xadrez Vitorioso, o Meu Raio-X e o Xadrez Lógico (as 33 partidas comentadas, com desafios nos lances-chave).
-- **Aprender e revisar**: cada linha é aprendida jogando os lances, com os comentários do autor. Depois ela volta para revisão em 4 h, 1 dia, 3 dias, 1 semana, 2 semanas, 1 mês, 3 meses e 6 meses; um erro a devolve ao começo. Exercícios, perguntas e "toque nas casas" entram na mesma revisão.
+- **Aprender e revisar**: cada linha é aprendida jogando os lances, com os comentários do autor. Depois ela volta para revisão em 4 horas e, daí em diante, quando você está perto de esquecer (FSRS): o intervalo é próprio de cada item e cresce com os acertos. Exercícios, perguntas e "toque nas casas" entram na mesma revisão.
 - **Meta do dia e sequência**: meta de lances por dia (15, 30 ou 60), dias seguidos, treino extra e resumo no fim de cada sessão.
 - **Estudo do Lichess**: cole o link de um estudo público ou não listado (busca automática no app de computador) ou o PGN dele. Capítulos, variantes, comentários, setas e casas coloridas viram lições.
 - **PGN ou repertório**: cada variante do PGN vira uma linha para treinar, do lado escolhido.
@@ -125,7 +133,7 @@ Chegam pela atualização automática, sem reinstalar.
 
 Chegam pela atualização automática, menos o widget, que precisa do aplicativo 1.3.0 (novo instalador e novo APK).
 
-- **Repertório com repetição espaçada**: o app monta o repertório com as suas 500 partidas mais recentes. Entram as posições dos 10 primeiros lances em que você esteve pelo menos 3 vezes, com o lance que você costuma jogar. Acertou, a posição volta em 1, 3, 7, 15, 30 e 60 dias; errou, volta na mesma rodada. São 8 posições novas por dia. Quando a análise mostra que o seu lance habitual perde pontos, o treino pede o lance do motor e explica por quê.
+- **Repertório com repetição espaçada**: o app monta o repertório com as suas 500 partidas mais recentes. Entram as posições dos 10 primeiros lances em que você esteve pelo menos 3 vezes, com o lance que você costuma jogar. Acertou, a posição volta quando você está perto de esquecer (FSRS); errou, volta na mesma rodada. São 8 posições novas por dia. Quando a análise mostra que o seu lance habitual perde pontos, o treino pede o lance do motor e explica por quê.
 - **Finais**: 7 lições novas (rei na 6ª, oposição para defender, ruptura de peões, bispos de cores opostas, defesa Vančura, mate com dois bispos, mate com bispo e cavalo). Com a tabela do Lichess, cada lance seu é conferido: perfeito, mais lento ou erro. O app guarda a sua melhor marca.
 - **Onde você perde pontos** (aba Números): fase a fase, a sua precisão e a chance de vitória entregue por partida, contra os seus adversários nas mesmas partidas. A diferença é convertida em pontos de rating, com margem de 95%, e dá para separar adversários mais fracos, parecidos e mais fortes.
 - **Deslizar entre as abas** no celular (pode desligar nos Ajustes).
@@ -154,7 +162,8 @@ Os resultados (classificação dos lances, treino, repertório, mates) foram con
 
 ## Componentes de terceiros
 
-- Stockfish (GPLv3), motor de xadrez, via pacote `stockfish` (WebAssembly).
+- Stockfish 19 (GPLv3), motor de xadrez, via pacote `stockfish` 19.0.2 (WebAssembly, github.com/nmrugg/stockfish.js). Licença em `vendor/engine/LICENCA-GPL3.txt`.
+- ts-fsrs 6.0.1 (MIT) e srs-kit 1.0.1 (BSD-3-Clause), da Open Spaced Repetition. Licenças em `vendor/lib/LICENCAS-fsrs.txt`.
 - chess.js (BSD-2-Clause).
 - Peças cburnett de Colin M.L. Burnett (GPLv2 ou posterior), via chessground.
 - Peças Merida de Armando Hernandez Marroquin (GPLv2 ou posterior), Chessnut de Alexis Luengas (Apache 2.0), Fantasy e Spatial de Maurizio Monge (MIT), Staunty, Maestro e Cardinal de sadsnake1, California de Jerry S. e Caliente de avi (CC BY-NC-SA 4.0, uso sem fins comerciais, com crédito), todas copiadas do repositório lichess-org/lila (`vendor/pieces/`).

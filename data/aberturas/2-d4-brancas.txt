@@ -1,0 +1,191 @@
+@gambitodama|Gambito da Dama|w|Queen's Gambit;Queen's Gambit Declined;Queen's Gambit Accepted;Slav Defense|45|wq|1|
+M d4 d5 c4
+>O maior aproveitamento das brancas entre as grandes aberturas do nosso banco.
+=As brancas atacam o centro com um peão lateral. Não é um gambito de verdade: se as pretas capturam, o peão volta com facilidade. A pressão sobre d5 dá jogo confortável por muitos lances.
+W Pressionar d5 com Nc3, Bg5 e Rc1;Ataque de minoria: b4-b5 na estrutura da troca;Romper com e4 quando estiver pronto
+B Segurar d5 e soltar o bispo de c8;Romper com ...c5 ou ...e5
+L Recusado, variante da troca
+d4 d5 c4 e6 Nc3 Nf6 cxd5 {Define a estrutura.} exd5 Bg5 {Crava o defensor de d5.} Be7 e3 c6 Bd3 O-O Qc2 {Impede ...Bf5 e mira h7.} Nbd7 Nf3 Re8 O-O Nf8 Rab1 {Prepara b4-b5: o ataque de minoria, que cria uma fraqueza em c6.}
+L Recusado, ortodoxo
+d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 {A torre fica na coluna que vai abrir.} c6 Bd3 dxc4 Bxc4 Nd5 {A manobra de Capablanca: trocar peças para respirar.} Bxe7 Qxe7 O-O Nxc3 Rxc3 e5 {As pretas se libertam e a luta é equilibrada.}
+L Aceito
+d4 d5 c4 dxc4 Nf3 {Impede ...e5.} Nf6 e3 e6 Bxc4 {Peão recuperado.} c5 O-O a6 a4 {Impede ...b5.} Nc6 Qe2 cxd4 Rd1 Be7 exd4 {Peão isolado com peças ativas: d5 é a ameaça permanente.}
+L Contra a Eslava
+d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 {Impede ...b5.} Bf5 e3 e6 Bxc4 Bb4 O-O O-O Nh4 {Caça o bispo de f5.} Bg6 Nxg6 hxg6 {Par de bispos.}
+T Segurar o peão custa caro|w
+d4 d5 c4 dxc4 e3 b5? {Tentar segurar o peão é o erro mais comum.} a4 {Quebra a cadeia.} c6? axb5 cxb5 Qf3! {A torre de a8 não tem defesa.} Nc6 Qxc6+ {Ganha uma peça.}
+T Armadilha do elefante: não caia|b
+d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5? {Parece ganhar um peão, porque o cavalo de f6 está cravado…} Nxd5! {…mas ele se move assim mesmo.} Bxd8 Bb4+ {Só há uma defesa.} Qd2 Kxd8 {As pretas ficam com uma peça a mais.}
+
+@londres|Sistema Londres|w|London System;Queen's Pawn Game: Accelerated London System|175|wb|1|
+M d4 d5 Bf4
+>O mesmo esquema contra quase tudo. A abertura mais prática para quem tem pouco tempo.
+=O bispo sai para f4 antes de e3, e a pirâmide c3-d4-e3 segura o centro. O cavalo vai a e5 e o ataque nasce no flanco do rei. Aprender ideias vale mais do que decorar lances.
+W Montar c3, d4, e3, Bd3, Nbd2 e Ngf3;Cavalo em e5, com f4 como apoio;Atacar h7 com Bd3, Qf3 ou Qh5
+B Pressionar b2 com ...Qb6 e ...c5;Trocar o bispo de f4 com ...Bd6 ou ...Nh5
+L Esquema completo
+d4 d5 Bf4 Nf6 e3 {Só depois que o bispo saiu.} c5 c3 {Firma d4.} Nc6 Nd2 {Este cavalo primeiro: evita problemas com ...Qb6.} e6 Ngf3 Bd6 Bg3 {Deixa a troca abrir a coluna h.} O-O Bd3 b6 Ne5 {O posto dos sonhos.} Bb7 f4 {Cimenta o cavalo. Depois: Qf3-h3 e ataque.}
+L Contra ...Qb6
+d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 {A resposta padrão: propõe a troca.} c4 Qc2 {A dama fica fora do alcance. ...Bf5 não funciona: Qxf5 Qxb2 Qxd5!} Nf6 Nd2 g6 Ngf3 {Desenvolva com calma: o plano é e4 ou b3 contra a cadeia de peões.}
+L Contra o esquema da Índia do Rei
+d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 {Casa modesta e segura.} d6 h3 {Guarda uma saída para o bispo em h2.} Nbd7 O-O b6 c4 {Contra este esquema, c4 é mais ativo que c3.}
+
+@jobava|Londres Jobava|w|Rapport-Jobava System;Rapport-Jobava System, with e6|160|wn|1|
+M d4 d5 Nc3 Nf6 Bf4
+>A versão agressiva do Londres, com o cavalo em c3 e Nb5 no ar.
+=O cavalo em c3 bloqueia o peão de c, mas ameaça ir a b5 e capturar em c7 com o bispo de f4. As brancas rocam grande e avançam os peões do flanco do rei.
+W Ameaçar Nb5 cedo;Roque grande e avanço de g e h;e4 quando for possível
+B Controlar b5 com ...a6;Jogar ...c5 depois de proteger c7
+L Contra 3...a6
+d4 d5 Nc3 Nf6 Bf4 a6 {Tira b5 do cavalo.} e3 e6 g4 {Já ataca.} c5 g5 Nfd7 h4 Nc6 Nf3 {Espaço no flanco do rei e roque grande a caminho.}
+L Contra 3...c5
+d4 d5 Nc3 Nf6 Bf4 c5 e3 {Apoia d4 e abre b5.} cxd4 exd4 a6 Nf3 Bg4 h3 Bxf3 Qxf3 Nc6 O-O-O {Par de bispos e desenvolvimento.}
+L Contra 3...g6
+d4 d5 Nc3 Nf6 Bf4 g6 e3 Bg7 h4 {Abre a coluna h contra o fianqueto.} h5 Nf3 O-O Be2 c5 Ne5 {O cavalo se instala e g4 vem depois.}
+
+@catala|Abertura Catalã|w|Catalan Opening|200|wb|3|/lessons/learn-the-catalan-opening
+M d4 Nf6 c4 e6 g3
+>Gambito da Dama com o bispo em g2. A arma favorita dos campeões mundiais.
+=O bispo de g2 pressiona a diagonal longa: d5, b7 e a8. Muitas vezes as brancas deixam o peão de c4 cair e o recuperam com calma, porque o desenvolvimento das pretas no flanco da dama fica travado.
+W Roque rápido e Qc2 para recuperar c4;e4 em posições fechadas;Pressão na diagonal até o final
+B Devolver c4 em troca de desenvolvimento;Preparar ...c5 ou ...b5
+L Aberta: 4...dxc4
+d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 {Sem pressa de recuperar.} Be7 O-O O-O Qc2 {Agora sim.} a6 Qxc4 b5 Qc2 Bb7 Bd2 {Prepara Ba5 e segura ...c5.} Be4 Qc1 {Jogo posicional com pressão na coluna c.}
+L Fechada
+d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O Nbd7 Qc2 c6 Nbd2 {Apoia e4.} b6 e4 {A ruptura central.} Bb7 e5 {Ganha espaço no flanco do rei.} Ne8 cxd5 cxd5 {As brancas têm espaço; as pretas buscam a coluna c.}
+L Quando as pretas seguram c4 com ...b5
+d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 {Tenta segurar o peão.} a4 c6 axb5 cxb5 Ne5 {Descobre o bispo sobre a8.} Nd5 Nc3 {Pressão total: o peão volta com juros.}
+
+@trompowsky|Ataque Trompowsky|w|Trompowsky Attack|120|wb|1|
+M d4 Nf6 Bg5
+>Tira o adversário do livro no segundo lance.
+=O bispo ataca o cavalo antes que as pretas escolham um sistema índio. Se elas permitem Bxf6, ficam com peões dobrados. Se jogam ...Ne4, o cavalo vira alvo.
+W Dobrar peões com Bxf6 quando convier;Expulsar o cavalo de e4 com f3;Roque grande e ataque
+B ...Ne4 e ...c5 com ...Qb6 ou ...Qa5;...e6 e ...h6 para pegar o bispo
+L Contra 2...Ne4
+d4 Nf6 Bg5 Ne4 Bf4 {Mantém o bispo.} c5 f3 {Expulsa.} Qa5+ c3 Nf6 d5 {Espaço central.} Qb6 e4 {Oferece b2: capturar é perigoso.} Qxb2 Nd2 Qxc3 Bc7 {A dama preta quase fica presa: as brancas têm muito jogo pelos peões.}
+L Contra 2...e6
+d4 Nf6 Bg5 e6 e4 {Centro ideal.} h6 Bxf6 Qxf6 Nf3 d6 Nc3 g6 Qd2 {Prepara o roque grande.} Bg7 O-O-O {Espaço contra o par de bispos.}
+L Contra 2...d5
+d4 Nf6 Bg5 d5 Bxf6 exf6 {Peões dobrados.} e3 Bd6 g3 {Limita o bispo.} c6 Bg2 f5 Ne2 {O cavalo vai a f4; c4 vem depois.}
+
+@torre|Ataque Torre e Sistema Colle|w|Torre Attack;Yusupov-Rubinstein System;Queen's Pawn Game: Colle System|100|wr|1|
+M d4 Nf6 Nf3 e6 Bg5
+>Sistemas de peão da dama sem c4: simples, sólidos e com ataque pronto.
+=No Torre, o bispo sai para g5 antes de e3. No Colle, ele fica atrás e o plano é a ruptura e4. Em ambos o ataque ao rei nasce sozinho depois de Bd3, Nbd2 e roque.
+W Colle: Bd3, Nbd2, O-O e e4;Torre: Bg5, e3, c3 e Ne5;Usar h7 como alvo
+B ...c5 e ...Qb6 cedo;...d5 e ...Be7 com troca de peças
+L Torre: linha principal
+d4 Nf6 Nf3 e6 Bg5 c5 e3 {Sustenta d4.} Be7 Nbd2 b6 c3 O-O Bd3 Bb7 O-O d5 Ne5 {Posto avançado: f4 e Qf3 vêm depois.}
+L Colle-Koltanowski
+d4 Nf6 Nf3 e6 e3 d5 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O dxc5 {Primeiro troca…} Bxc5 e4 {…e depois rompe: esta é a ideia do Colle.} Qc7 Qe2 {Prepara e5 com ataque.}
+L Colle-Zukertort
+d4 Nf6 Nf3 e6 e3 d5 Bd3 c5 b3 {O bispo vai a b2.} Nc6 O-O Bd6 Bb2 O-O Ne5 {Bispos e cavalo miram o rei preto.} Qc7 f4 {Muro de pedra com ataque.}
+
+@veresov|Ataque Veresov e Blackmar-Diemer|w|Richter-Veresov Attack;Blackmar-Diemer Gambit;Blackmar-Diemer Gambit Accepted|15|wn|2|
+M d4 d5 Nc3 Nf6 Bg5
+>Peão da dama com espírito de peão do rei: e4 a qualquer custo.
+=As brancas querem e4. No Veresov, preparam com Bg5; no Blackmar-Diemer, sacrificam o peão de e por linhas abertas. Contra defesa correta não dá vantagem, mas em partidas rápidas o ataque pesa.
+W Jogar e4 assim que der;Roque grande;Blackmar-Diemer: Bd3, Qe1-h4 e ataque a h7
+B Trocar peças e devolver o peão;Romper com ...c5
+L Veresov principal
+d4 d5 Nc3 Nf6 Bg5 Nbd7 {Evita peões dobrados.} Nf3 g6 e3 Bg7 Bd3 O-O O-O c5 Re1 {Prepara e4.} b6 e4 {A ruptura.} dxe4 Nxe4 {Peças ativas para as brancas.}
+L Blackmar-Diemer: aceitação completa
+d4 d5 e4 dxe4 Nc3 Nf6 f3 {O gambito: abre f e acelera tudo.} exf3 Nxf3 g6 {Bogoljubov, a defesa mais segura.} Bc4 Bg7 O-O O-O Qe1 {Rumo a h4.} Nc6 Qh4 {Ataque com Bh6 e Ng5. As pretas têm um peão a mais: a precisão decide.}
+
+@inglesa|Abertura Inglesa|w|English Opening|250|wp|2|/lessons/learn-the-english-opening
+M c4
+>Controle de d5 pelo flanco. Flexível e difícil de preparar contra.
+=As brancas controlam d5 sem ocupar o centro. Contra ...e5, jogam uma Siciliana com um tempo a mais. O bispo em g2 e o cavalo em c3 trabalham juntos na diagonal longa.
+W Bg2 e Nc3 contra d5;Expansão com Rb1 e b4;d4 no momento certo
+B ...e5 com ...d5;Simetria com ...c5;Esquema da Índia do Rei com ...f5
+L Quatro cavalos com g3
+c4 e5 Nc3 Nf6 Nf3 Nc6 g3 {O bispo apoia d5.} d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7 d3 O-O Be3 {Dragão com um tempo a mais.} Be6 Rc1 {Pressão na coluna c.}
+L Simétrica
+c4 c5 Nf3 Nf6 Nc3 Nc6 d4 {Quebra a simetria.} cxd4 Nxd4 e6 g3 Qb6 Nb3 Ne5 e4 Bb4 Qe2 {Jogo dinâmico: as brancas têm espaço.}
+L Sistema Botvinnik
+c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e4 {A estrutura c4-d3-e4 controla d5.} d6 Nge2 Nge7 d3 O-O O-O Be6 Nd5 {O posto d5.} Qd7 Be3 {Expansão com Rb1 e b4 ou f4.}
+
+@reti|Abertura Réti e Ataque Índio do Rei|w|Réti Opening;King's Indian Attack;Zukertort Opening;King's Indian Attack, with e6|230|wn|2|/lessons/learn-the-kings-indian-attack-and-the-reti-opening
+M Nf3 d5
+>Desenvolver primeiro, definir o centro depois.
+=A Réti ataca d5 com c4 pelo flanco. O Ataque Índio do Rei usa sempre a mesma montagem: Nf3, g3, Bg2, O-O, d3, Nbd2 e e4, com ataque no flanco do rei.
+W Réti: c4, g3, b3 e pressão no centro;Índio do Rei: e4-e5, h4, Nf1 e Bf4 com ataque
+B Ocupar o centro com calma;Expandir no flanco da dama com ...b5-b4
+L Réti clássica
+Nf3 d5 c4 {Ataca o centro pelo lado.} e6 g3 Nf6 Bg2 Be7 O-O O-O b3 {Duplo fianqueto.} c5 Bb2 Nc6 e3 b6 Nc3 {As duas diagonais apontam para o centro.}
+L Ataque Índio do Rei contra ...e6
+Nf3 d5 g3 Nf6 Bg2 e6 O-O Be7 d3 O-O Nbd2 c5 e4 Nc6 Re1 {Prepara e5.} b5 e5 Nd7 Nf1 {Manobra clássica: h4, N1h2-g4 e Bf4.} b4 h4 {Ataque no rei contra ataque na dama.}
+L Gambito Réti aceito
+Nf3 d5 c4 dxc4 Na3 {Recupera com desenvolvimento.} c5 Nxc4 Nc6 g3 f6 Bg2 e5 d3 Be6 O-O {As brancas pressionam o centro preto.}
+
+@bird|Abertura Bird|w|Bird Opening|20|wp|2|/lessons/learn-the-flank-openings
+M f4
+>Uma Holandesa com um tempo a mais. Controle de e5 e ataque no flanco do rei.
+=O peão em f4 domina e5. As brancas montam muralha (Stonewall) ou o esquema com b3 e Bb2, sempre de olho na casa e5 e no rei preto. Atenção: a diagonal e1-h4 fica fraca.
+W Cavalo em e5;Bispo em b2 ou muralha d4-e3;Dama em e1-h4
+B Gambito From: ...e5;Fianqueto em g7 com ...c5
+L Clássica
+f4 d5 Nf3 g6 e3 Bg7 Be2 Nf6 O-O O-O d3 c5 Qe1 {A dama vai a h4 ou g3.} Nc6 a4 {Segura ...b5.} b6 Na3 {Rumo a c4, de olho em e5.}
+L Contra o Gambito From
+f4 e5 fxe5 d6 exd6 Bxd6 {Ameaça mate em três: ...Qh4+.} Nf3 {Obrigatório.} g5 d4 {Contra-ataca o centro.} g4 Ne5 Bxe5 dxe5 Qxd1+ Kxd1 {Final com peão a mais e boa posição.}
+L Muralha
+f4 d5 Nf3 Nf6 e3 c5 b3 Nc6 Bb5 {Troca o cavalo que controla e5.} Bd7 Bb2 e6 O-O Be7 Bxc6 Bxc6 Ne5 {Domínio de e5.}
+T Mate em quatro lances: não caia|b
+f4 e5 fxe5 d6 exd6 Bxd6 Nc3?? {Esquece a ameaça.} Qh4+ g3 Qxg3+! hxg3 Bxg3# {Mate.}
+
+@larsen|Ataque Larsen e Orangotango|w|Nimzo-Larsen Attack;Polish Opening|165|wb|2|/lessons/learn-the-flank-openings
+M b3
+>Bispo em b2 desde o começo: pressão sobre e5 e d4 sem teoria pesada.
+=As brancas deixam o centro para as pretas e o atacam de longe pela diagonal longa. O Orangotango (1. b4) segue a mesma ideia e ganha espaço no flanco da dama.
+W Bb2, e3, Bb5 para derrubar e5;f4 como apoio
+B Ocupar o centro com ...e5 e ...d5;Proteger e5 com ...Bd6
+L Larsen contra 1...e5
+b3 e5 Bb2 {Ataca e5.} Nc6 e3 {Abre caminho para Bb5.} Nf6 Bb5 Bd6 {Defende e5.} Na3 {Vai a c4.} Na5 Be2 a6 c4 {Impede ...b5 e controla d5.} O-O Nf3 {Pressão contínua sobre e5.}
+L Larsen contra 1...d5
+b3 d5 Bb2 Nf6 e3 Bf5 f4 {Domina e5.} e6 Nf3 Be7 Be2 h6 O-O O-O d3 {Esquema da Bird com bispo ideal.}
+L Orangotango
+b4 e5 Bb2 {Oferece b4 por e5.} Bxb4 Bxe5 Nf6 c4 O-O Nf3 Nc6 Bb2 d5 e3 {As brancas trocaram um peão de lado por um central.}
+
+@stonewall|Ataque Stonewall|w|Queen's Pawn Game: Stonewall Attack|130|wr|1|/lessons/the-stonewall
+M d4 d5 e3 Nf6 Bd3
+>Muralha de peões e ataque ao rei. Ideal para quem está começando com 1. d4.
+=Peões em c3, d4, e3 e f4 travam o centro. O cavalo ocupa e5 e as peças vão para o flanco do rei. O ponto fraco é o bispo de c1, preso atrás dos próprios peões.
+W f4, Nf3, Ne5;Qf3-h3 ou Rf3-h3;Sacrifício em h7
+B Trocar o bispo de d3 com ...Bf5 ou ...Ba6;Controlar e4
+L Montagem completa
+d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4 {Completa a muralha.} e6 Nf3 Bd6 O-O O-O Ne5 {O posto.} Qc7 Nd2 b6 Rf3 {A torre passa para h3.}
+L Contra ...Bg4 e ...g6
+d4 d5 e3 Nf6 Bd3 g6 {O fianqueto é a melhor defesa.} f4 Bg7 Nf3 O-O O-O Bf5 {Troca o bispo atacante.} Bxf5 gxf5 Ne5 {Jogo equilibrado.}
+
+@budapestew|Contra os gambitos: Englund, Budapeste e Albin|w|Englund Gambit;Englund Gambit Declined;Indian Defense: Budapest Gambit;Queen's Gambit Declined: Albin Countergambit|55|wk|1|
+M d4 e5 dxe5
+>Os três gambitos mais comuns contra 1. d4 e como sair deles com vantagem.
+=Contra gambitos, vale a mesma regra: aceite, desenvolva e devolva o material se isso acabar com o ataque. Conhecer uma armadilha de cada um já resolve quase todas as partidas.
+W Desenvolver antes de segurar o peão;Conhecer a armadilha principal;Devolver o peão para rocar
+B Buscar a armadilha rápida;Recuperar o peão com desenvolvimento
+L Englund: a refutação
+d4 e5 dxe5 Nc6 Nf3 Qe7 {Ataca e5 e prepara ...Qb4+.} Bf4 {Defende, mas exige saber o que vem.} Qb4+ Bd2 Qxb2 Nc3! {Não jogue Bc3: perde para ...Bb4.} Bb4 Rb1 Qa3 Rb3 Qa5 e4 {Desenvolvimento enorme.}
+L Budapeste
+d4 Nf6 c4 e5 dxe5 Ng4 Nf3 {Devolve o peão com calma.} Bc5 e3 Nc6 Be2 O-O O-O Ncxe5 Nxe5 Nxe5 Nc3 {As brancas têm espaço e d5.}
+L Contragambito Albin
+d4 d5 c4 e5 dxe5 d4 {Uma cunha incômoda.} Nf3 {Não jogue e3!} Nc6 g3 Nge7 {Vai a g6 para recuperar e5.} Bg2 Ng6 Bg5 {Desenvolve com ganho de tempo.} Qd7 O-O h6 Bc1 {O bispo volta sem drama: as brancas seguem com um peão a mais ou espaço.}
+T Armadilha do Englund: não caia|b
+d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3?? {O erro clássico.} Bb4! {Crava o bispo.} Qd2 Bxc3 Qxc3 Qc1# {Mate.}
+T Armadilha Lasker no Albin|b
+d4 d5 c4 e5 dxe5 d4 e3? {Natural e errado.} Bb4+ Bd2 dxe3! Bxb4? exf2+ Ke2 fxg1=N+! {Promove a cavalo com xeque. Se for dama, as brancas empatam a conta.} Rxg1 Bg4+ {A dama branca cai.}
+T Mate sufocado de Budapeste|b
+d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 Ngxe5! {Deixa o bispo no ar.} axb4?? Nd3# {Mate: o peão de e2 está cravado.}
+
+@raras|Aberturas raras de brancas|w|Grob Opening;Van't Kruijs Opening;Hungarian Opening;Mieses Opening;Van Geet Opening;Saragossa Opening;Anderssen's Opening;Kádas Opening;Clemenz Opening;Barnes Opening;Ware Opening;Amar Opening|300|wp|2|/lessons/learn-the-flank-openings
+M g4
+>Grob, Van Geet, Húngara e companhia: o que elas querem e como responder.
+=Aberturas de flanco pouco comuns quase nunca perdem à força, mas entregam o centro. Conheça as ideias para jogá-las de surpresa ou para enfrentá-las sem sustos.
+W Grob: Bg2, c4 e pressão em b7;Van Geet: d4 ou e4 depois de Nc3;Húngara: g3, Bg2 e transposições
+B Ocupar o centro com ...e5 e ...d5;Não tentar ganhar peões cedo
+L Grob
+g4 d5 Bg2 {Oferece g4 em troca de b7.} c6 {A resposta sólida.} h3 e5 d3 Ne7 c4 {Ataca o centro.} Ng6 Nc3 {O centro preto é forte: as brancas jogam por tática.}
+L Van Geet
+Nc3 d5 e4 d4 Nce2 {O cavalo recua para g3.} e5 Ng3 Be6 Nf3 f6 Bb5+ c6 Ba4 {Jogo original.}
+L Húngara
+g3 e5 Bg2 d5 d3 Nf6 Nf3 Nc6 O-O Be7 c4 {Índia do Rei com cores trocadas.} d4 a3 a5 {As brancas buscam b4 e as pretas têm espaço.}
