@@ -57,6 +57,7 @@ function treinarAgora() {
   const F = fichaFalta(), left = F.filter(x => x[1]);
   if (left.length) return fichaGo(left);
   if (F.length) return fichaGo(F.map(([k]) => [k, Math.min(5, ficha().n)]), { sub0: 'Rodada extra' });
+  if (S.games.length && rtPassos(rtTc()).some(x => !x.ok && x.id !== 'jogo')) return rtGo();
   if (guiaTop()) return guiaGo();
   if (focoNow()) return focoGo();
   fichaGo([['mateIn1', 3], ['hangingPiece', 4], ['fork', 3]], { title: 'Treino do dia', mix: 1 });
@@ -168,19 +169,19 @@ function gTags(P) {
 }
 function focoRate(k, L) { let n = 0, g = 0; for (const x of L) { const P = prep(x); if (!P.cls) continue; g++; n += gTags(P)[k]; } return g ? { v: n / g, g } : null; }
 const focoReady = () => S.games.length > 0 && analyzedReady() && analyzedGames().length >= 3;
-const focoLast = n => analyzedGames().slice().sort((a, b) => b.end - a.end).slice(0, n);
+const focoLast = n => rtBase(rtTc()).slice(0, n);
 /* “meio-jogo” é genérico demais para virar foco: só ganha se sobrar muito */
 function focoRank() { const L = focoLast(30), w = x => x.r.v * (x.k === 'middle' ? .4 : 1); return Object.keys(FOCO).map(k => ({ k, r: focoRate(k, L) })).filter(x => x.r && x.r.v > 0).sort((a, b) => w(b) - w(a)); }
 function focoStart(k) {
   const old = store.get('foco', null), h = (old && old.h || []).slice(-11); if (old && old.k) { const st = focoStat(old); h.push({ k: old.k, t: old.t, a: old.base && old.base.v, b: st.now ? st.now.v : null }); }
-  store.set('foco', { k, t: Date.now(), base: focoReady() ? focoRate(k, focoLast(20)) : null, d: {}, h }); cloudPrefsPush();
+  store.set('foco', { k, tc: rtPouco(rtTc()) ? '' : rtTc(), t: Date.now(), base: focoReady() ? focoRate(k, focoLast(20)) : null, d: {}, h }); cloudPrefsPush();
 }
 /* o foco atual; se não há, escolhe pelo que mais custa nas partidas */
 function focoNow() {
   const f = store.get('foco', null); if (f && FOCO[f.k]) { if (!f.base && focoReady()) { f.base = focoRate(f.k, focoLast(60).filter(g => g.end * 1000 < f.t).slice(0, 20)); store.set('foco', f); } return f; }
   if (!focoReady()) return null; const R = focoRank(); if (!R.length) return null; focoStart(R[0].k); return store.get('foco', null);
 }
-function focoStat(f) { const L = analyzedReady() ? analyzedGames().filter(g => g.end * 1000 >= f.t) : []; return { now: L.length ? focoRate(f.k, L) : null, day: Math.floor((Date.now() - f.t) / 864e5) }; }
+function focoStat(f) { const L = analyzedReady() ? analyzedGames().filter(g => g.end * 1000 >= f.t && (!f.tc || g.tc === f.tc)) : []; return { now: L.length ? focoRate(f.k, L) : null, day: Math.floor((Date.now() - f.t) / 864e5) }; }
 function focoMark() { const f = store.get('foco', null); if (!f) return; const k = dayKey(new Date()); f.d[k] = (f.d[k] || 0) + 1; store.set('foco', f); cloudPrefsPush(); }
 function focoGo() { const f = focoNow(); if (!f) { location.hash = 'ficha'; return; } fichaGo(FOCO[f.k].th, { title: 'Foco: ' + FOCO[f.k].t, fo: 1, mix: 1, lv: 'auto' }); }
 function focoSheet() {
@@ -206,7 +207,7 @@ function treinoCard() {
 function renderTodos() {
   const row = (ic, t, d, a) => '<' + (a[0] === 'h' ? 'a' : 'button type="button"') + ' class="prow" ' + a + '><span class="pic">' + ic + '</span><span class="prow-t"><b>' + t + '</b><span>' + d + '</span></span>' + li('seta', 22) + '</' + (a[0] === 'h' ? 'a' : 'button') + '>', sec = (t, L) => '<section><h2 class="sec2">' + t + '</h2><div class="plist card2">' + L.map(x => row(...x)).join('') + '</div></section>';
   $('#tdMain').innerHTML = '<div class="pghead"><button class="rback" type="button" data-back aria-label="Voltar">' + li('volta', 22) + '</button><h1>Todos os treinos</h1></div><div class="tdg">' +
-    sec('Exercícios', [[li('alvo', 24), 'Guia de treino', 'O que treinar, com base nos seus erros', 'href="#guia"'], [li('quebra', 24), 'Ficha de treino', 'Escolha os temas e treine só eles', 'href="#ficha"'], [li('rep', 24), 'Seus erros, de novo', 'Posições das suas partidas', 'data-pz="mine"'], [li('bussola', 24), 'Coleções', 'Prontas ou criadas por você', 'href="#descobrir"'], [li('capelo', 24), 'Academia', 'Aulas, finais e visão de tabuleiro', 'href="#academia"'], [li('livro', 24), 'Biblioteca', 'Livros e estudos com revisão', 'href="#biblioteca"'], [li('rep', 24), 'Repertório', 'As suas aberturas', 'href="#repertorio"'], [li('grade', 24), 'Outros modos', 'Plano da semana, desafio e mais', 'href="#treino"']]) +
+    sec('Exercícios', [[li('bandeira', 24), 'Rota 2200', 'Rapid e blitz: diagnóstico, plano do dia e prova', 'href="#rota"'], [li('alvo', 24), 'Guia de treino', 'O que treinar, com base nos seus erros', 'href="#guia"'], [li('quebra', 24), 'Ficha de treino', 'Escolha os temas e treine só eles', 'href="#ficha"'], [li('rep', 24), 'Seus erros, de novo', 'Posições das suas partidas', 'data-pz="mine"'], [li('bussola', 24), 'Coleções', 'Prontas ou criadas por você', 'href="#descobrir"'], [li('capelo', 24), 'Academia', 'Aulas, finais e visão de tabuleiro', 'href="#academia"'], [li('livro', 24), 'Biblioteca', 'Livros e estudos com revisão', 'href="#biblioteca"'], [li('rep', 24), 'Repertório', 'As suas aberturas', 'href="#repertorio"'], [li('grade', 24), 'Outros modos', 'Plano da semana, desafio e mais', 'href="#treino"']]) +
     sec('Jogar', [[li('cerebro', 24), 'Contra o computador', 'Stockfish ou Maia, no nível que quiser', 'data-playset="sf"'], [li('formas', 24), 'Com um amigo', 'Os dois neste aparelho', 'href="#mesa/amigo"'], [li('relogio', 24), 'Treino de relógio', 'Com meta de tempo', 'data-ar="open:clock"'], [li('trofeu', 24), 'Vitórias que escaparam', 'Recomece das suas partidas', 'data-ar="open:convert"'], [li('bandeira', 24), 'Jornada', 'O caminho do peão, terra por terra', 'href="#jornada"']]) +
     sec('Partidas e ferramentas', [[li('busca', 24), 'Revisar uma partida', 'Precisão, símbolos e o treinador', 'href="#analise"'], [li('mais', 24), 'Gravador', 'Anote uma partida lance a lance', 'href="#mesa/gravador"'], [li('relogio', 24), 'Relógio de xadrez', 'Para jogar no tabuleiro de verdade', 'href="#relogio"'], [li('estrela', 24), 'Compartilhar', 'Cartão da última partida analisada', 'data-sharelast']]) +
     '<section><h2 class="sec2">Hoje</h2>' + hojeHtml(S.games[0]) + '</section><section>' + conqHtml() + '</section></div>';

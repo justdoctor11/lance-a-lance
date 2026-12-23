@@ -889,7 +889,7 @@ const LESSONS = {
 };
 
 /* ---------- navegação ---------- */
-const VIEWS = ['inicio', 'guia', 'ficha', 'todos', 'descobrir', 'colecao', 'treinador', 'perfil', 'loja', 'ajustes', 'jornada', 'mesa', 'relogio', 'painel', 'partidas', 'analise', 'treino', 'arena', 'stats', 'conquistas', 'academia', 'repertorio', 'biblioteca'];
+const VIEWS = ['inicio', 'rota', 'guia', 'ficha', 'todos', 'descobrir', 'colecao', 'treinador', 'perfil', 'loja', 'ajustes', 'jornada', 'mesa', 'relogio', 'painel', 'partidas', 'analise', 'treino', 'arena', 'stats', 'conquistas', 'academia', 'repertorio', 'biblioteca'];
 function route() {
   let h = (location.hash || '').replace('#', ''); try { h = decodeURIComponent(h); } catch (e) { /* endereço quebrado */ }
   const [name, ...rest] = h.split('/'), v = VIEWS.includes(name) ? name : 'inicio', arg = v === name ? rest.join('/') : '', same = arg === (S.arg || ''); S.arg = arg;

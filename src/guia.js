@@ -14,6 +14,8 @@ const GUIA = {
   tempo: { t: 'Relógio', s: 'erro com pouco tempo', p: 'erros com pouco tempo', ic: 'relogio', f: 'time', l: 'ms', al: ['relogio'], d: 'Gaste o tempo nos momentos críticos e jogue rápido o que é óbvio.', th: ['mateIn1', 'hangingPiece', 'fork'] }
 };
 const GN = 40, GNG = 150;
+/* o guia lê o ritmo escolhido na Rota 2200 */
+const gAc = () => acctKey() + ':' + rtTc();
 const GFIN = { p: 'pawnEndgame', r: 'rookEndgame', b: 'bishopEndgame', n: 'knightEndgame', q: 'queenEndgame', qr: 'queenRookEndgame' };
 /* em que áreas cai um erro (a mesma posição pode contar em duas: um garfo perdido no final) */
 function gAreas(P, i) {
@@ -136,16 +138,16 @@ function guiaCalc(rap) {
 /* o diagnóstico guardado aparece na hora; o novo é calculado com a tela parada */
 function guiaData() {
   const key = dataKey(); if (GD && GDK === key) return GD;
-  if (GDA !== acctKey()) { GDA = acctKey(); GDK = ''; const o = store.get('guiaC', null); GD = o && o.a === GDA && o.d && o.d.R && o.d.ng != null ? o.d : null; }
+  if (GDA !== gAc()) { GDA = gAc(); GDK = ''; const o = store.get('guiaC', null); GD = o && o.a === GDA && o.d && o.d.R && o.d.ng != null ? o.d : null; }
   if (!GDT && S.games.length) GDT = setTimeout(async () => {
-    try { if (!analyzedReady()) { const fim = warmPrep(); if (!GD) await guiaRap(); await fim; } if (focoReady()) { await guiaAquece(focoLast(GNG)); GD = guiaCalc(); GDA = acctKey(); GDK = dataKey(); store.set('guiaC', { a: acctKey(), d: GD }); } } catch (e) { console.warn('guia', e); }
+    try { if (!analyzedReady()) { const fim = warmPrep(); if (!GD) await guiaRap(); await fim; } if (focoReady()) { await guiaAquece(focoLast(GNG)); const k0 = gAc(); GD = guiaCalc(); if (k0 !== gAc()) return; GDA = k0; GDK = dataKey(); store.set('guiaC', { a: k0, d: GD }); } } catch (e) { console.warn('guia', e); }
     GDT = 0; if (GD && GDK && (S.view === 'inicio' || S.view === 'guia')) refreshShell(); if (GDK) guiaHumGo();
   }, 60);
   return GD;
 }
 async function guiaRap() {
-  const a = acctKey(), L = focoLast(GN); if (L.length < 3) return; await guiaAquece(L);
-  if (a !== acctKey() || GD) return; GD = guiaCalc(true); if (S.view === 'inicio' || S.view === 'guia') refreshShell();
+  const a = gAc(), L = focoLast(GN); if (L.length < 3) return; await guiaAquece(L);
+  if (a !== gAc() || GD) return; GD = guiaCalc(true); if (S.view === 'inicio' || S.view === 'guia') refreshShell();
 }
 const guiaTop = () => { const D = guiaData(); return D && D.R.length ? D.R[0] : null; };
 const guiaArea = k => { const D = guiaData(); return D && D.R.find(x => x.k === k) || { k, v: 0, c: 0, m: 0, th: [], tr: 0 }; };
@@ -228,7 +230,7 @@ function renderGuia() {
   const k = GUIA[S.arg] ? S.arg : O.find(a => !guiaFeito(a)) || O[0], G = GUIA[k], x = guiaArea(k), nx = guiaPasso(k), mx = Math.max(...D.R.map(r => r.c), 1), tr = GTR[x.tr], pos = O.indexOf(k);
   const area = a => { const r = guiaArea(a), T = GTR[r.tr], F = D.furo; return '<a class="gi-a" href="#guia/' + a + '"' + (a === k ? ' aria-current="true"' : '') + '>' + li(GUIA[a].ic, 24) + '<span class="gi-t"><b>' + GUIA[a].t + (r.tr ? '<em class="' + T[0] + '">' + T[1] + '</em>' : '') + '</b><span>' + (a === 'furo' ? (F ? esc(pathSan(F.path)) + ', ' + sp(F.s) + '% dos pontos' : 'Nenhuma linha fraca com 10 partidas ou mais') : esc(guiaConta(r))) + '</span>' + (a === 'furo' ? '' : '<i class="gi-b"><u style="width:' + (r.c / mx * 100).toFixed(0) + '%"></u></i>') + '</span></a>'; };
   const todas = D.R.map(r => r.k).concat(Object.keys(GUIA).filter(a => a !== 'furo' && !D.R.some(r => r.k === a))); todas.splice(Math.min(2, todas.length), 0, 'furo');
-  el.innerHTML = head + '<p class="fi-lead">Leitura das suas últimas ' + plN(D.n, 'partida analisada', 'partidas analisadas') + '. Quanto maior a barra, mais pontos aquele erro tirou de você.' + (D.R.some(r => r.h) ? ' Erros que o seu nível costuma evitar pesam mais.' : '') + (D.sem ? ' ' + (D.sem === 1 ? 'Uma das 20 mais recentes ainda está sem análise.' : D.sem + ' das 20 mais recentes ainda estão sem análise.') + ' <button type="button" class="lnk gi-an" data-analyze-batch>Analisar</button>' : '') + '</p><div class="gi-cols"><section class="pcard gi-m"><span class="label">' + (pos === 0 ? 'Comece por aqui' : pos > 0 ? pos + 1 + 'º da sua lista' : 'Área escolhida') + '</span><h2>' + G.t + '</h2><p class="gi-w">' + (k === 'furo' ? (D.furo ? esc(guiaLinha(D.furo)) + '.' : 'Nenhuma linha fraca por enquanto.') : esc(guiaConta(x)) + '.' + (x.tr ? ' <em class="' + tr[0] + '">' + tr[1] + ' nas últimas partidas.</em>' : '')) + '</p>' + guiaGolpes(k, x) + '<div class="gi-x">' + (k === 'furo' && !D.furo ? '' : guiaPos(k)) + '<div><p class="gi-d">' + G.d + '</p>' + (k === 'furo' && !D.furo ? '' : guiaPassosHtml(k)) + '</div></div>' + (k === 'furo' && !D.furo ? '' : '<button type="button" class="b3d rose" data-gi="' + k + '">' + li('play', 20) + '<b>' + (nx ? 'Começar: ' + nx.t.toLowerCase() : 'Mais uma rodada') + '</b></button>') + '</section><section class="pcard"><div class="fi-h"><b>Todas as áreas</b></div><nav class="gi-as" aria-label="Áreas de treino">' + todas.map(area).join('') + '</nav></section></div><div class="gi-f">' + focoCard() + '</div>' + '<div id="giHum" class="gi-h">' + guiaHumHtml() + '</div>';
+  el.innerHTML = head + '<p class="fi-lead">Leitura das suas últimas ' + plN(D.n, 'partida analisada', 'partidas analisadas') + (rtPouco(rtTc()) ? ' de todos os ritmos' : ' de ' + RTC[rtTc()].t.toLowerCase()) + '. Quanto maior a barra, mais pontos aquele erro tirou de você.' + (D.R.some(r => r.h) ? ' Erros que o seu nível costuma evitar pesam mais.' : '') + (D.sem ? ' ' + (D.sem === 1 ? 'Uma das 20 mais recentes ainda está sem análise.' : D.sem + ' das 20 mais recentes ainda estão sem análise.') + ' <button type="button" class="lnk gi-an" data-analyze-batch>Analisar</button>' : '') + '</p><div class="gi-cols"><section class="pcard gi-m"><span class="label">' + (pos === 0 ? 'Comece por aqui' : pos > 0 ? pos + 1 + 'º da sua lista' : 'Área escolhida') + '</span><h2>' + G.t + '</h2><p class="gi-w">' + (k === 'furo' ? (D.furo ? esc(guiaLinha(D.furo)) + '.' : 'Nenhuma linha fraca por enquanto.') : esc(guiaConta(x)) + '.' + (x.tr ? ' <em class="' + tr[0] + '">' + tr[1] + ' nas últimas partidas.</em>' : '')) + '</p>' + guiaGolpes(k, x) + '<div class="gi-x">' + (k === 'furo' && !D.furo ? '' : guiaPos(k)) + '<div><p class="gi-d">' + G.d + '</p>' + (k === 'furo' && !D.furo ? '' : guiaPassosHtml(k)) + '</div></div>' + (k === 'furo' && !D.furo ? '' : '<button type="button" class="b3d rose" data-gi="' + k + '">' + li('play', 20) + '<b>' + (nx ? 'Começar: ' + nx.t.toLowerCase() : 'Mais uma rodada') + '</b></button>') + '</section><section class="pcard"><div class="fi-h"><b>Todas as áreas</b></div><nav class="gi-as" aria-label="Áreas de treino">' + todas.map(area).join('') + '</nav></section></div><div class="gi-f">' + focoCard() + '</div>' + '<div id="giHum" class="gi-h">' + guiaHumHtml() + '</div>';
 }
 document.addEventListener('click', e => {
   const t = e.target; if (!t.closest) return; let m;

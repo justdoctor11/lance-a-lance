@@ -599,7 +599,9 @@ quoteTimer();
 function planHtml(casa) {
   const n = dailyCount(), st = streakDays(), on = streakOn(), O = guiaOrdem(), gk = O.find(a => !guiaFeito(a)) || O[0], tasks = [];
   tasks.push({ done: on, t: 'Mantenha a ofensiva', d: on ? 'garantida hoje' : 'basta 1 exercício ou 1 revisão', a: on || casa ? '' : '<button class="btn small" type="button" data-gi="">Treinar</button>' });
-  if (gk) tasks.push({ done: guiaFeito(gk), t: 'Treine ' + GUIA[gk].t.toLowerCase(), d: gk === O[0] ? 'o que mais te custa pontos' : 'o próximo do seu guia', a: guiaFeito(gk) || casa ? '' : '<button class="btn small" type="button" data-gi="' + gk + '">Treinar</button>' });
+  const rp = !casa && S.games.length ? rtPassos(rtTc()) : [], rn = rp.find(x => !x.ok), rf = rp.filter(x => x.ok).length;
+  if (rp.length) tasks.push({ done: !rn, t: 'Rota 2200: ' + (rn ? rn.t.toLowerCase() : 'treino do dia'), d: RTC[rtTc()].t + ', ' + rf + ' de ' + rp.length + ' passos feitos', a: rn ? '<button class="btn small" type="button" data-rtgo="' + rn.id + '">Treinar</button>' : '' });
+  else if (gk) tasks.push({ done: guiaFeito(gk), t: 'Treine ' + GUIA[gk].t.toLowerCase(), d: gk === O[0] ? 'o que mais te custa pontos' : 'o próximo do seu guia', a: guiaFeito(gk) || casa ? '' : '<button class="btn small" type="button" data-gi="' + gk + '">Treinar</button>' });
   const due = repReady() ? repDue() : null;
   if (due != null) tasks.push({ done: due === 0, t: due ? 'Revise o repertório' : 'Repertório em dia', d: due ? due + (due === 1 ? ' posição pendente' : ' posições pendentes') : 'nada pendente hoje', a: due ? '<button class="btn small" type="button" data-ar="open:rep">Revisar</button>' : '' });
   const g = S.games[0];

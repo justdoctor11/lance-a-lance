@@ -113,6 +113,17 @@ Livros e cursos interativos no estilo do Chessable, com revisão espaçada. No c
 - **Livro em PDF** (só dentro do app Claude): o Claude lê o livro em partes, com as imagens das páginas para entender os diagramas, e monta capítulos, partidas, variantes, exercícios e perguntas de revisão. Dá para estudar durante a conversão, pausar e continuar. Lances ilegais são cortados; confira as posições lidas de diagramas.
 - Os cursos e o progresso são salvos no aparelho e na sua conta Claude.
 
+## Rota 2200: blitz e rapid
+
+Um caminho para cada ritmo, lido só das partidas daquele ritmo (com menos de 8 analisadas, usa todas e avisa).
+
+- **Diagnóstico**: o tipo de lance que mais escapa, ação ou calma comparada com os adversários, relógio e vitórias perdidas. Só aparece diferença que a amostra sustenta.
+- **Plano de cada abertura**: o que a posição pede, o que não combina, a ruptura e quantas vezes você a joga (`src/planos.js`).
+- **Reconhecimento**: a mesma série de 20 posições, em dias diferentes, até acertar 18 em até 6 segundos cada.
+- **Cálculo**: a linha inteira sem mover as peças.
+- **Ação ou calma?**: posições das suas partidas em que o tipo de lance decidiu.
+- **Prova** a cada 4 semanas: 20 posições sem dica, com estimativa e margem. É um rating de exercícios, não de partidas.
+
 ## Novidades da versão 1.5
 
 Chegam pela atualização automática, sem reinstalar.
