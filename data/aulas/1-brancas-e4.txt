@@ -14,7 +14,7 @@ M Uma Italiana lenta. Durante trinta lances quase nada acontece; de repente, um 
 20w* O cavalo chega à sua casa dos sonhos.
 27w* Volta a f5. É a peça que vai decidir.
 30w Ativa a torre, embora as pretas agora possam tomar em c4.
-31b O erro: o rei entra na linha da dama de d3. 31...Ne8 deixava as pretas bem.
+31b O erro: permite Rxf6, e retomar abre o rei. 31...Nxe4 deixava as pretas bem.
 32w* Elimina o defensor.
 33w* Ameaça Qxh6+ e mate em g7. Vitória das brancas.
 @evans
@@ -27,7 +27,7 @@ I Contra 5...Be7: Qb3 | e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 Qb3 {Ameaça f7 na 
 M Kasparov trouxe o Evans de volta aos supertorneios em 1995. Piket recusou o gambito, e o cavalo branco acabou em b6.
 5w* Ameaça prender o bispo com a5.
 6w* Ganha espaço e expulsa o defensor de d4.
-11w* Desenvolve com ameaça ao cavalo cravado.
+11w* Desenvolve e crava o cavalo de e7.
 14w Deixa um peão para acelerar o ataque.
 15w* Centraliza o cavalo e oferece ainda mais.
 17w* A torre está perdida, mas a dama preta também não tem descanso.
@@ -36,7 +36,7 @@ M Kasparov trouxe o Evans de volta aos supertorneios em 1995. Piket recusou o ga
 21w*
 24w Abre a coluna c para a torre.
 28w* Defende e ataca ao mesmo tempo.
-29w Fecha a saída da dama. Vitória das brancas.
+29w Deixa a dama preta sem boa saída. Vitória das brancas.
 @espanhola
 Q A ameaça lenta | e4 e5 Nf3 Nc6 Bb5 | Por que Bb5 não ganha o peão de e5 na hora? | Depois de Bxc6 dxc6 e Nxe5, as pretas recuperam com ...Qd4; Porque o peão de e5 está defendido por d6; Porque o cavalo de f3 está cravado | A dama em d4 ataca o cavalo de e5 e o peão de e4. A pressão da Espanhola é de longo prazo.
 P Mantenha a tensão | e4 e5 Nf3 Nc6 Bb5 a6 | Ba4 | As pretas perguntaram ao bispo. Qual é a resposta principal? | Recue sem largar a diagonal. | Bxc6 = A variante da troca: também boa e mais simples.; Bc4 = Vira uma Italiana com um tempo a menos. | De a4 o bispo continua de olho em c6 e pode recuar para b3 ou c2.
@@ -50,11 +50,11 @@ M Contra a Berlinense, Carlsen evita o final famoso, dobra os peões do adversá
 7w Quer trocar o bispo ativo de c5.
 11w Rei para um lado, ataque pelo outro.
 14w* O cavalo ganha uma casa central.
-20w* Ameaça g7 e d6.
+20w* Ataca a dama de e7 e mira g7.
 22w* Ganha uma peça por um instante.
 23w* Recupera com ataque.
 29w* Oferece a troca de damas com um truque.
-30w* O cavalo volta com ameaça.
+30w* Retoma com o cavalo, que segue ativo.
 31w* Ataca a torre e o peão de a5.
 31b O erro final: deixa a torre.
 32w* Vitória das brancas.
@@ -94,12 +94,12 @@ M Uma partida longa e com erros dos dois lados. Vale por mostrar como peões ava
 13w* Rei em segurança e torre em jogo.
 16w* Recupera a peça.
 27w Os peões começam a correr.
-31w* O cavalo entra em b6 e cerca o rei.
-36w Fecha o rei preto na ala.
+31w* O cavalo entra em b6 e ataca a torre de c8.
+36w Os peões avançam: a ameaça é b5.
 38w* Volta tomando um peão importante.
-39b O erro: 39...g5 mantinha o equilíbrio.
-41w* Defende e prepara o avanço.
-43w* Domina o centro.
+39b Simplifica, mas as brancas continuam melhor.
+41w* Ataca o peão de e3 e prepara Nf4.
+43w* Ataca a torre de c7.
 44w* Ganha a torre.
 45w* Elimina o último peão perigoso. Vitória das brancas.
 @gambitodorei
@@ -115,11 +115,11 @@ M O Gambito do Rei em 2023, entre dois grandes mestres. Vinte e dois lances.
 5w* Desenvolve e protege e4.
 9w Avança contra o cavalo de g6 antes de rocar.
 14w* Rei em c1, torres nas colunas abertas.
-14b Deixa passar 14...h5, que segurava o avanço.
+14b O motor preferia 14...Bf5 ou 14...h5, com jogo equilibrado.
 15w Expulsa o defensor de f4.
 16w* Recupera o peão com ameaça.
 17w* O cavalo corta o tabuleiro.
-18w* Centraliza e olha para g6.
+18w* Centraliza e ameaça mate em h7.
 19w* Abre a coluna h.
 20w* A torre entra.
 21w* Xeque antes de tudo.
@@ -139,7 +139,7 @@ M Uma partida relâmpago cheia de peões capturados. No fim, o que conta é o re
 19w*
 26w* Elimina o cavalo que atacava.
 27w*
-31w* Fecha a diagonal e ganha espaço.
+31w* O peão avança e ganha espaço.
 33w A torre defende e ataca.
 34w Expulsa a dama do centro.
 37w* O cavalo chega a e5, de olho em f7.
@@ -169,7 +169,7 @@ M Roques opostos na Partida do Centro. A abertura não dá vantagem, mas o ataqu
 31w*
 33w* Dois bispos contra uma torre.
 38w* O rei branco entra na luta.
-40w O rei pega o peão de f3. Vitória das brancas.
+40w O rei sai da coluna g, e a torre ameaça entrar em g7. Vitória das brancas.
 @ponziani
 Q O plano | e4 e5 Nf3 Nc6 c3 | O que c3 prepara, e o que custa? | Prepara d4, mas tira a melhor casa do cavalo de b1; Prepara b4, mas perde um peão; Prepara Qb3, mas bloqueia a torre | A Ponziani constrói o centro com peões. A resposta das pretas é atacar logo e4 ou d5.
 P Expulse o defensor | e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 | d5 | As pretas tomaram em e4. Qual é o lance temático? | Ataque o cavalo que defende e5. | dxe5 = Recupera o peão, mas 5...d5 deixa as pretas confortáveis.; Bd3 = Uma ideia moderna e boa; aqui treinamos a clássica. | O cavalo de c6 precisa sair e e5 cai. É o golpe central da abertura.
@@ -184,7 +184,7 @@ M O francês usa a Ponziani para ganhar espaço na ala do rei. A dama branca ent
 6w* Expulsa o cavalo.
 12w* Fortalece d4.
 13w* Ganha espaço com tempo.
-15w Evita a troca do cavalo por bispo.
+15w Recua e apoia o avanço dos peões.
 16w Trava os peões pretos.
 29w* Dá o bispo pela invasão.
 30w* Prende o bispo de f8 na oitava fileira.
@@ -208,12 +208,12 @@ M Uma Alapin tranquila que termina com um sacrifício de dama e um garfo.
 4w*
 7w* O bispo ataca o cavalo de d5.
 10w A dama apoia e5 e abre d1.
-12b Permitia 13. Bxh7+, mas as brancas não viram.
+12b Traz o cavalo para defender o rei.
 14w* Oferece trocar a peça mais ativa das pretas.
 17w* A dama vai para a ala do rei.
 18w Prepara h5.
 24w* O cavalo entra pelas casas escuras.
-25w* Ameaça e7 e d8.
+25w* Ameaça entrar em d8 com xeque.
 31w* Abre caminho para o golpe.
 31b O erro: não viu a resposta.
 32w* A dama por torre, só por dois lances.
@@ -233,10 +233,10 @@ M As pretas recusam o gambito e a partida vira uma luta de peças. Nakamura tran
 5w*
 7w* A dama se instala no centro.
 12w* Prepara as torres.
-14w Oferece o bispo por três peões e desenvolvimento.
+14w Oferece o bispo de f4 para abrir o rei preto.
 15w* Destrói a cobertura do rei.
 18w* Prepara g3 contra a dama.
-20w Prende a dama por perto.
+20w Expulsa a dama.
 23w* A torre domina a coluna.
 26w Reposiciona o bispo para h3.
 26b O erro: deixa a torre de e8 e o cavalo de d7 em apuros.
@@ -264,8 +264,8 @@ M Carlsen experimenta uma linha rara e leva um ataque de manual: roque grande, f
 21w* A dama entra na coluna g.
 22w*
 24w Prepara e5.
-25w* Fecha a saída das peças pretas.
-27w* Ameaça h6 e e7.
+25w* Ataca o bispo de f6.
+27w* A dama entra, de olho em h6 e g6.
 28w* A torre completa o ataque.
 29w* Descobre a coluna e ataca e5.
 30w* Vitória das brancas.
@@ -309,11 +309,12 @@ M Carlsen contra a linha 3...Dxd5. Um centro livre, um avanço no momento certo 
 15w* O peão passado entra na posição preta.
 17w* Dama e torre na coluna aberta.
 18w O cavalo toma o centro.
+18b O erro: 18...Ng4 equilibrava. Agora 19. Bxe7 decide.
 19w* Tira o defensor.
-19b O erro: 19...Qxe7 era necessário.
+19b Já não há boa defesa: d5 cai.
 20w* Ganha uma peça.
 22w*
-23w* Defende a torre de forma ativa.
+23w* Defende o cavalo de e5 com a torre.
 26w* Xeque na oitava. Vitória das brancas.
 @contracaro
 Q Diferença para a Francesa | e4 c6 d4 d5 e5 Bf5 | O que as pretas conseguiram aqui que não têm na Francesa? | O bispo saiu antes de ...e6; Um peão a mais; O roque imediato | Por isso as brancas tentam incomodar justamente este bispo, com h4, g4 ou trocas.
@@ -334,7 +335,7 @@ M Um final vencido por um detalhe: uma torre que passa da coluna d para a coluna
 20w Retoma com o peão e abre a coluna f.
 20b O erro: esqueceu b7.
 21w* Ataque duplo com o cavalo.
-22w* Ataca o bispo e protege.
+22w* Ataca o bispo de d6.
 23w*
 24w* A sétima fileira.
 26w* O cavalo volta com ameaças. Vitória das brancas.

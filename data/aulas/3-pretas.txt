@@ -6,7 +6,7 @@ P Mamedyarov no ataque | #23b | Rf4 | So x Mamedyarov, 2018. Que peça ganha tem
 I Variante Fritz | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4 {Em vez de atacar o bispo, pula para o centro.} c3 b5 {O peão ataca o bispo e a posição fica selvagem.} Bf1 Nxd5 Ne4 Qh4 {Muitas peças no ataque, um peão a menos.}
 I Contra-ataque Traxler | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 {Ignora a ameaça em f7.} Nxf7 Bxf2+ {O rei branco também sai do lugar.} Kf1 Qe7 Nxh8 d5 {Uma torre a menos por ataque. Contra 5. Bxf7+ as pretas ficam pior: é uma aposta.}
 M As brancas permitem o garfo de peão e depois enfraquecem o próprio roque. Mamedyarov não perdoa.
-4b* O garfo de peão.
+4b* Prepara o garfo de peão em d5.
 5b*
 7b* Desenvolve e prepara o roque.
 8b*
@@ -32,7 +32,7 @@ P Escape da cravada | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 | b5 | Agora as b
 P Ding na coluna g | #34b | Rg2 | Carlsen x Ding, 2019. A torre branca ofereceu a troca na coluna g. | Não troque: ocupe. | Qxg1+ = Dá a dama por uma torre, sem mate.; Qh5 = Pressiona h4, mas dá tempo. | A torre em g2, apoiada pelos peões e pelo bispo, fecha o rei no canto.
 I Gambito Schliemann | e4 e5 Nf3 Nc6 Bb5 f5 {Um Gambito do Rei com cores trocadas.} Nc3 fxe4 Nxe4 d5 {Centro em troca de um peão.} Nxe5 dxe4 Nxc6 Qg5 {A dama ataca g2 e b5.}
 I Variante Arkhangelsk | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 {O bispo mira e4 pela grande diagonal.} Re1 Bc5 c3 d6 d4 Bb6 {O centro branco está sob pressão de quatro peças.}
-M Carlsen entrega uma peça para atacar. Ding responde na coluna g e o rei branco fica encurralado.
+M Carlsen entrega material para atacar. Ding responde na coluna g e o rei branco fica encurralado.
 3b*
 6b* Retoma abrindo a diagonal do bispo.
 10b* Prepara o cavalo em c5 e e6.
@@ -46,7 +46,7 @@ M Carlsen entrega uma peça para atacar. Ding responde na coluna g e o rei branc
 23b Ganha uma torre pelo cavalo.
 26b* Rei em segurança.
 27b* Abre a posição do rei branco.
-28b* Todas as peças na coluna g.
+28b* A torre disputa a coluna g.
 29b*
 30w O erro decisivo.
 30b Entra com sacrifício.
@@ -62,7 +62,7 @@ P O sacrifício Cochrane | e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 | Kxf7 | As brancas sacrif
 P Yu Yangyi volta ao jogo | #22b | Nf4 | Carlsen x Yu Yangyi, 2019. A dama branca bloqueia a coluna. Qual salto ataca mais? | Que casas protegem o rei branco? | Bxh2+ = Pega um peão e devolve a iniciativa.; Rg5 = Ataca a dama, mas ela troca de lugar com calma. | O cavalo em f4 mira g2, com a torre em g8 e a dama em c6 na mesma casa.
 I Gambito Stafford | e4 e5 Nf3 Nf6 Nxe5 Nc6 {Entrega um peão por diagonais.} Nxc6 dxc6 d3 Bc5 {Ameaça ...Ng4. Um erro das brancas perde na hora; com defesa correta, elas ficam muito melhores.}
 I Roques opostos | e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Nc6 {Desenvolvimento ativo em vez do roque imediato.} Be3 Be7 Qd2 Be6 O-O-O Qd7 {As pretas também rocam grande e a posição fica equilibrada.}
-M Carlsen tenta o sacrifício Cochrane numa partida relâmpago. Yu Yangyi aceita, devolve nada e vence.
+M Carlsen tenta o sacrifício Cochrane numa partida relâmpago. Yu Yangyi aceita, não devolve nada e vence.
 2b*
 3b*
 4b* Aceita a peça.
@@ -129,7 +129,7 @@ M Uma Najdorf tensa, com chances para os dois lados. As brancas sacrificam demai
 27b* Reorganiza a defesa.
 29b*
 32b* As pretas seguraram.
-34b* Elimina o peão passado.
+34b Elimina o peão passado. Tomar com a dama era mais seguro.
 35b*
 37b* A torre invade a segunda fileira.
 38b* Dama e torre contra g2.
@@ -164,8 +164,8 @@ M Jogada sem ver o tabuleiro. O bispo de g7 e o cavalo de h5 desmontam o rei de 
 20b* Troca de papéis: agora as pretas atacam.
 21b* Ataca a dama e mira f4.
 22b*
-23b* Garfo de ideias: dama e rei.
-24b Tira o rei da toca.
+23b* Ameaça mate em h2.
+24b Xeque forte, mas 24...Nh4+ era ainda melhor.
 25b Todas as peças no ataque. Vitória das pretas.
 @scheveningen
 Q O pequeno centro | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 | O que os peões em d6 e e6 fazem? | Controlam d5, e5, c5 e f5 sem se expor; Atacam e4; Preparam ...c4 | É uma mola: as pretas esperam e escolhem entre ...d5, ...e5 e ...b5.
@@ -191,7 +191,7 @@ M Nakamura avança os peões do rei. Carlsen responde no centro e na coluna h, e
 19b*
 20w O erro: 20. Rg4 defendia h4.
 21b*
-22b* Ganha tempo.
+22b* Toma mais um peão e ataca o bispo de c1.
 23b Elimina o último bispo escuro.
 24b*
 25b
@@ -212,7 +212,7 @@ M O último passo de Carlsen na defesa do título de 2018. Caruana tem um peão 
 8b* O cavalo vai para g6.
 9b*
 10b*
-11b* Defende tudo com um lance estranho.
+11b* Lance estranho, mas útil: prepara ...a6.
 12b*
 14b* Ganha espaço.
 15b*
@@ -221,8 +221,8 @@ M O último passo de Carlsen na defesa do título de 2018. Caruana tem um peão 
 19b*
 20b* A dama se ativa.
 21b* Rei seguro na hora certa.
-24w O erro: Nd5 era a chance.
-24b* Bloqueia o peão passado.
+24w A dama volta. O motor já prefere as pretas, por pouco.
+24b* Controla c7 e freia o peão passado.
 25b*
 26b* Elimina o peão.
 27b* O cavalo entra em d3 ou f3.
@@ -253,7 +253,7 @@ M Nepomniachtchi avança na ala do rei, Carlsen abre a diagonal b7-h1 e o ataque
 23b* A torre entra na coluna g.
 24b* Invade a segunda fileira.
 26b* A segunda torre também.
-27b Força a abertura.
+27b Troca uma torre e abre caminho até o rei.
 28b
 29b A dama mira a2.
 30b* Vitória das pretas.
@@ -270,7 +270,7 @@ M Carlsen toma dois peões na ala do rei. Ivanchuk responde no centro e termina 
 4b*
 5b Deixa os peões por tempo.
 6b*
-7b Crava e ataca, em vez de tomar logo em d4.
+7b Crava e ataca. O motor preferia tomar logo em d4.
 8b*
 9b*
 10b* Prepara o roque grande.
@@ -282,7 +282,7 @@ M Carlsen toma dois peões na ala do rei. Ivanchuk responde no centro e termina 
 16b* Tira o rei da coluna c.
 18b*
 21b*
-24b O cavalo tira o roque.
+24b Xeque que tira o rei do lugar.
 26w O erro: Rxg8 era necessário.
 26b*
 27b* Ameaça mate em g2.
@@ -308,7 +308,7 @@ M Uma partida relâmpago com sacrifícios de Carlsen. So aceita tudo e conta mel
 13b* Aceita a peça.
 15b*
 16b* Ganha a torre.
-18w O erro: 18. Bh4+ dava vantagem.
+18w O erro: 18. Be5 mantinha a luta equilibrada.
 18b*
 19b*
 20b*
@@ -342,7 +342,7 @@ M Caruana prepara o ataque na ala do rei, mas a ala da dama abre primeiro. No fi
 36b* Apoia o peão passado.
 37b* Ganha dois peões.
 38b*
-40b* Peça por peça, final ganho.
+40b* Peça por peça, com um final melhor.
 41b*
 42b*
 43b* A corrida.
@@ -419,9 +419,9 @@ M O Letão num torneio de equipes, com um grande mestre de pretas. As brancas es
 12b* Avança contra o roque grande.
 13b
 15b* O cavalo entra em c5.
-16b Sacrifica a torre pela iniciativa.
+16b Sacrifica a torre pela iniciativa. O motor aprova.
 17b* Ataca a dama.
-18w O erro: devolve a vantagem.
+18w O melhor que havia, mas a iniciativa já é das pretas.
 18b*
 19b* Bispo com tempo.
 20b*
@@ -475,7 +475,7 @@ P Clássica | d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 | c5 | As brancas recuperaram o p
 P Kasparov entra | #30b | Rd1+ | Kramnik x Kasparov, 2001. A torre branca saiu da primeira fileira. | Aproveite. | Rd5 = Ativa, mas o xeque força mais.; Bd6 = Bom plano para o lance seguinte. | O rei sai de g1 e fica na mira do bispo de d6.
 I Segurar com ...b5 | d4 d5 c4 dxc4 e4 b5 {Provoca a quebra.} a4 c6 Nc3 b4 {O cavalo é expulso e c4 ainda está de pé.} Na2 Nf6 {Linha moderna, com risco dos dois lados.}
 I Bispo em g4 | d4 d5 c4 dxc4 Nf3 Nf6 e3 Bg4 {O bispo sai antes de ...e6.} Bxc4 e6 h3 Bh5 Nc3 Nbd7 {Posição sólida, sem bispo ruim.}
-M Partida de cinco minutos entre Kramnik e Kasparov. Troca de dama por torre e peças, e a iniciativa muda de lado.
+M Partida de cinco minutos entre Kramnik e Kasparov. Troca de dama por torre e bispo, e a iniciativa muda de lado.
 2b*
 4b*
 5b* O avanço temático.
@@ -485,7 +485,7 @@ M Partida de cinco minutos entre Kramnik e Kasparov. Troca de dama por torre e p
 10b*
 11b* Ataca o bispo.
 12b*
-13b* Aceita trocar a dama por torre e peças.
+13b* Aceita trocar a dama por torre e bispo.
 14b
 15b*
 16b* O cavalo segura o centro.
@@ -498,7 +498,7 @@ M Partida de cinco minutos entre Kramnik e Kasparov. Troca de dama por torre e p
 26b*
 27b* Expulsa o cavalo.
 30b* Entra na primeira fileira.
-31b* Cravada na diagonal do rei.
+31b* Crava o cavalo de e5 contra a dama de f4.
 32b*
 33b* A torre volta com ameaça.
 34b* Vitória das pretas.
@@ -517,7 +517,7 @@ M As brancas avançam na ala do rei e o rei delas fica no meio. Giri ataca pela 
 6b*
 7b* Expulsa o cavalo.
 8b*
-9b* Abre a casa h7 e segura.
+9b* Sustenta o centro e abre a diagonal do bispo de f8.
 11b*
 13b*
 14b* Rei seguro.
@@ -527,7 +527,7 @@ M As brancas avançam na ala do rei e o rei delas fica no meio. Giri ataca pela 
 20b* Abre a coluna.
 21b
 22b* O cavalo entra em e3.
-24b Sacrifica uma peça por ataque.
+24b Sacrifica uma peça por ataque. O motor preferia 24...c5.
 25b*
 26b*
 28b* O cavalo em e3 trava a posição.
@@ -552,17 +552,17 @@ M A partida de Anand contra Aronian em Wijk aan Zee, 2013. Os dois bispos e os c
 10b*
 11b*
 12w Provoca a tempestade.
-12b Deixa o peão de h7 e ataca d4. O motor preferia tomar em h2 com xeque.
+12b Deixa o peão de h7 e ataca d4.
 13b* Contra-ataca h2.
 14b*
 15b* Entrega peças para abrir a diagonal.
-16b Uma peça atacada de três formas, e ela avança. O motor aponta também 16...Bxd4+.
+16b Mais uma peça entra no ataque, com outras já penduradas.
 17b*
 18b*
 19b Não retoma: abre linhas.
 20b*
 21b
-22b* Ameaça h3.
+22b* Ameaça mate em h3.
 23b* O golpe. Vitória das pretas.
 @tarrasch
 Q O peão isolado | d4 d5 c4 e6 Nc3 c5 cxd5 exd5 | O que as pretas aceitam na Tarrasch? | Um peão isolado em d5 por peças ativas; Um peão a menos; O rei no centro | É a troca clássica: fraqueza no final, atividade no meio-jogo.
@@ -582,7 +582,7 @@ M Ivanchuk usa a Chigorin contra Carlsen no Mundial relâmpago. O cavalo em d3 v
 10b*
 11b* Ataca a dama.
 12b*
-13b* Segura a4.
+13b* Impede b4 e ganha espaço.
 14b*
 15b* Torres no centro.
 16b* Pressiona a torre de e1.
@@ -654,18 +654,18 @@ M Campeonato mundial rápido de 2017. Anand sacrifica a torre e a dama entra pel
 17b* O cavalo em e4.
 18b*
 19b*
-20b* Um peão passado.
+20b* O peão avança e ganha espaço.
 21b*
 22b*
 23b*
 24b*
-25b* Fecha o bispo branco.
+25b* Expulsa o bispo branco.
 26b*
 27b* Ataca a torre.
 28b*
 30b* A torre entra no centro.
 31b
-32b* Oferece as damas.
+32b* Oferece a troca de damas.
 33w O erro: Nf4 segurava.
 33b Elimina o cavalo.
 34b* Ameaça mate na diagonal. Vitória das pretas.
@@ -699,7 +699,7 @@ M Karjakin vence um torneio de elite com esta defesa. O peão de d5 vira um peã
 24b*
 25b* O cavalo encontra c4.
 26b*
-27w O erro: 27. Nc5 mantinha a luta.
+27w O erro: 27. Nb2 resistia mais.
 27b*
 28b* O peão avança.
 29b* A torre apoia.
@@ -748,7 +748,7 @@ M Leko supera Kasparov num final. O rei branco entra demais no campo preto e nã
 37b*
 39b* Xeque que prende.
 45b* O rei apoia o peão passado.
-46b* Garfo.
+46b* Xeque que empurra o rei para a última fileira.
 47b* Vitória das pretas.
 @benoni
 Q Maiorias | d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 | Onde fica a maioria de peões das pretas? | Na ala da dama; No centro; Na ala do rei | As pretas jogam ...b5 e ...c4; as brancas, e4 e e5. O bispo de g7 e a torre em e8 seguram o centro.
@@ -765,7 +765,7 @@ M Carlsen joga o Benko e pune um lance natural das brancas. A dama entra em c3 e
 6b*
 7b* Rei seguro.
 8b* Mira c3.
-9w O erro: 9. a7 era melhor.
+9w O erro: 9. Nd2 era o caminho.
 9b*
 10b*
 11b*
@@ -806,7 +806,7 @@ M Van Wely ataca o rei de Aronian com ...g5 e ...g4. A partida oscila, mas o rei
 24b*
 25b
 31b*
-33b Troca o defensor.
+33b Troca o defensor. 33...c4 resistia melhor.
 37b* Resiste a tudo.
 38w O erro: 38. Ne1 segurava.
 38b* Vitória das pretas.
@@ -828,7 +828,7 @@ M A manobra ...Ra6-h6 em ação. Firouzja traz a torre para o ataque pelo caminh
 9b*
 10b* Prepara a torre.
 11b* A torre sai por a6.
-12b* Protege o bispo.
+12b* O bispo recua e mantém a diagonal.
 13b* Chegou.
 14b* Fecha a volta da dama branca.
 15b*
@@ -840,10 +840,10 @@ M A manobra ...Ra6-h6 em ação. Firouzja traz a torre para o ataque pelo caminh
 24b* A torre volta para defender e atacar.
 25b*
 26b*
-27w O erro.
+27w O erro: 27. Qd7 resistia mais.
 27b*
 28b*
-29b* Expulsa qualquer defensor.
+29b* Dá uma casa ao rei e evita sustos na oitava fileira.
 30b
 31b* Uma peça a mais.
 32b Vitória das pretas.
@@ -861,7 +861,7 @@ M Carlsen joga o Londres com as brancas e perde em 23 lances. O segredo foi troc
 5b*
 6b* Oferece a troca do bispo.
 7b*
-8b* Evita os peões dobrados.
+8b* Leva o cavalo para a ala do rei.
 9b* Prepara a grande diagonal.
 10b*
 11b*

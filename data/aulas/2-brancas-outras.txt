@@ -17,7 +17,7 @@ M Sem damas desde o nono lance, Carlsen vence Kramnik só com cavalos bem coloca
 18w* O rei no centro é uma peça ativa.
 19w* Prende o bispo de g6.
 22w Mais espaço.
-23w* O cavalo entra em g7 e ninguém o expulsa.
+23w* O cavalo entra com xeque e mira h5.
 25w*
 31w Tira as casas do cavalo.
 35w* A torre invade.
@@ -39,9 +39,9 @@ M Uma final entre Carlsen e Nepomniachtchi. As pretas perseguem o bispo do Londr
 7w* Provoca mais um avanço de peão.
 9w* Descobre o ataque ao cavalo de h5.
 10w* Guarda o bispo.
-13w* Abre a coluna f.
+13w* Ataca o cavalo de e5 e abre a coluna f.
 14w* A torre se prepara.
-16w* Recuo que descobre o ataque ao cavalo de g4.
+16w* O bispo recua e prepara h3, contra o cavalo de g4.
 16b O erro: abre a diagonal do rei.
 17w*
 18w* Tira o defensor de f5.
@@ -72,12 +72,12 @@ M Uma partida relâmpago típica do Jobava: os peões de g e h correm e a dama e
 16w* Fixa os peões do rei preto.
 17w Prepara o roque ou Rd1.
 20w* Xeque e peão.
-21w Tentador, mas o motor prefere o xeque em e7 mais tarde: aqui as pretas podiam escapar com 21...Kb6.
+21w A dama persegue o rei. As pretas deviam fugir com 21...Kb6.
 21b O erro que decide.
 22w*
 23w* O peão entra em g7.
 25w*
-26w* Uma torre a mais. Vitória das brancas.
+26w* Uma peça a mais. Vitória das brancas.
 @catala
 Q O bispo | d4 Nf6 c4 e6 g3 | Para onde o bispo de f1 vai olhar? | Para toda a diagonal h1-a8, passando por d5 e b7; Para h7; Para a6 | O bispo da Catalã pressiona a ala da dama preta por toda a partida, mesmo com poucas peças.
 P Recupere com calma | d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 | Nf3 | As pretas tomaram em c4. É preciso correr atrás do peão? | O bispo já pressiona b7. | Qa4+ = Também recupera o peão, de forma mais simples.; e3 = Fecha o bispo de c1. | Desenvolva primeiro: a pressão do bispo em g2 torna difícil segurar c4.
@@ -94,7 +94,7 @@ M Olimpíada de 2018. A Catalã com Da4+, um cavalo em h3 e a coluna g no fim.
 11w* Abre o centro.
 14w* O destino do cavalo.
 15w* Bispo no centro.
-16b O erro: 16...Bf5 equilibrava.
+16b Impreciso: 16...Bf5 mantinha o equilíbrio.
 17w*
 19w* Ganha espaço com tempo.
 20w Abre a posição contra o rei.
@@ -117,7 +117,7 @@ M Um duelo relâmpago com peças penduradas por todos os lados. Mamedyarov calcu
 7w*
 9w*
 10w Arrisca: 10...Bxd5 dava vantagem às pretas.
-11w* Garfo e ameaça em h7.
+11w* Ameaça mate em h7.
 12w*
 13w* Oferece a troca e defende.
 14w* Uma peça a mais, mas o rei fica exposto.
@@ -126,7 +126,7 @@ M Um duelo relâmpago com peças penduradas por todos os lados. Mamedyarov calcu
 20w*
 21w* Desenvolve com ataque à dama.
 22w* Faz as contas certas.
-24w O rei segura o peão.
+24w O rei sai da primeira fileira.
 25w* O peão de a2 está parado. Vitória das brancas.
 @torre
 Q O esquema | d4 Nf6 Nf3 e6 Bg5 | Qual é a montagem típica das brancas? | e3, Nbd2, c3, Bd3 e depois Ne5 ou e4; c4, Nc3 e Qb3; g3, Bg2 e b3 | O triângulo de peões c3, d4 e e3 é firme, e o bispo já saiu. O ataque vem com Ne5.
@@ -151,7 +151,7 @@ M Kramnik vence Giri em 20 lances com um sistema calmo. O rei preto nunca sai do
 17w* Agora sim, o bispo entra.
 18w*
 19w* Mais uma torre no ataque.
-20w Ameaça d6 e e5. Vitória das brancas.
+20w Mira d6: a ameaça é tomar em f7 com xeque. Vitória das brancas.
 @veresov
 Q O objetivo | d4 d5 Nc3 Nf6 Bg5 | Que avanço a Veresov quer realizar? | e4, com ou sem f3; b4; h4 | O cavalo de c3 apoia e4 e o bispo ameaça trocar o defensor.
 P Troque o defensor | d4 d5 Nc3 Nf6 Bg5 e6 | e4 | As pretas fecharam o próprio bispo. Avance. | A partida vira outra abertura. | e3 = Seguro, mas sem ambição.; Nf3 = Deixa passar o momento do avanço. | A posição vira uma Francesa clássica, com as brancas bem colocadas.
@@ -159,7 +159,7 @@ P O gambito | d4 d5 e4 dxe4 Nc3 Nf6 | f3 | No Blackmar-Diemer, qual lance oferec
 P A captura com xeque | #20w | Bxf7+ | Rapport x Shankland, 2019. As peças pretas estão descoordenadas. Escolha a captura. | Xeque primeiro. | Bd5 = Recua e deixa a torre de f7 viva. | A torre entra em d1 a seguir, com o rei preto sem cobertura.
 I Centro com f3 | d4 d5 Nc3 Nf6 Bg5 Nbd7 f3 {Quer e4 com todo o centro.} c6 e4 dxe4 fxe4 e5 {A resposta certa das pretas.} dxe5 Qa5 Bxf6 gxf6 {Posição afiada para os dois lados.}
 I Gambito Ryder | d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 {Oferece também o peão de d4.} Qxd4 Be3 Qb4 O-O-O {Dois peões por desenvolvimento total. Ameaças de Nb5 estão no ar.}
-M Uma Veresov caótica. Rapport entrega a dama por peças menores, e o adversário erra na hora de se organizar.
+M Uma Veresov caótica. Rapport entrega a dama por uma peça e dois peões, e o adversário erra na hora de se organizar.
 3w*
 6w* Esquema sólido por enquanto.
 10w* O cavalo ocupa e5.
@@ -169,9 +169,9 @@ M Uma Veresov caótica. Rapport entrega a dama por peças menores, e o adversár
 14w Ousado demais segundo o motor, que preferia tomar em f6.
 15w Oferece a dama.
 16w
-17w* Três peças menores e peões contra a dama.
+17w* Uma peça e dois peões pela dama: muito arriscado.
 18w* Continua criando ameaças.
-18b O erro: 18...g5 deixava as pretas bem.
+18b O erro: 18...a5 ou 18...Kf8 deixava as pretas melhor.
 19w Bom, mas tomar em f7 primeiro era ainda mais forte.
 20w*
 21w* Ocupa a coluna aberta.
@@ -192,13 +192,13 @@ M Carlsen monta o centro com e4 e d4 numa Inglesa. A coluna e decide.
 7w*
 8w*
 9w* Expulsa o cavalo.
-10w* Mira f7.
+10w* Retoma o peão e ataca o cavalo de d5.
 12w Rei seguro antes de abrir.
 13w* A torre na coluna que vai abrir.
 15w* O bispo pressiona d5.
 16w* O avanço decisivo.
 17w* O cavalo mira h7 e e6.
-17b O erro: 17...Qc5+ era necessário.
+17b O erro: 17...Qf6 resistia mais.
 18w Ameaça h7.
 19w*
 20w*
@@ -253,7 +253,7 @@ M Rapport joga a Bird como quem joga outra coisa: ataca pela ala da dama e termi
 10w* Bispo na diagonal que vai decidir.
 12w* Centro completo.
 13w Ganha espaço.
-16w* Rompe na hora certa.
+16w Rompe no centro. O motor preferia preparar com Bc4.
 17w*
 18w* Ganha uma peça por um momento.
 23w Abre a diagonal do bispo de c1.
