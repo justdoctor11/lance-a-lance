@@ -781,6 +781,30 @@ M Carlsen joga o Benko e pune um lance natural das brancas. A dama entra em c3 e
 21b*
 22b* Elimina o cavalo.
 23b Vitória das pretas.
+@blumenfeld
+Q A troca | d4 Nf6 c4 e6 Nf3 c5 d5 b5 | O que ...b5 ataca de verdade? | O peão de c4, que defende d5; O cavalo de f3; A torre de a1 | Sem o peão de c4, d5 perde o apoio e as pretas tomam o centro.
+P O lance do gambito | d4 Nf6 c4 e6 Nf3 c5 d5 | b5 | Como desafiar o centro com um peão da ala? | Ataque c4. | h6 = Não muda nada no centro.; Be7 = Desenvolve, mas deixa as brancas firmarem com Nc3 e e4. | É melhor com o cavalo já em f3: ele ocupa a casa do peão de f e atrasa e4.
+P Ocupe o centro | d4 Nf6 c4 e6 Nf3 c5 d5 b5 dxe6 fxe6 cxb5 | d5 | As brancas aceitaram tudo. O que fazer agora? | Este é o motivo do gambito. | Bb7 = Bom desenvolvimento, só que o centro vem primeiro.; Be7 = Também é jogado; aqui treinamos tomar o centro primeiro. | Peões em d5, e6 e c5 lado a lado, com a coluna f aberta.
+P Alekhine avança | #14b | e4 | Tarrasch x Alekhine, 1922. O centro está pronto. Qual é o lance? | Expulse o defensor do rei. | d4 = Abre a diagonal, mas deixa e4 para o cavalo branco.; Kh8 = Cuidadoso demais. | O cavalo de f3 sai, e as peças pretas ficam sozinhas perto do rei branco.
+I Final com ...Qa5+ | d4 Nf6 c4 e6 Nf3 c5 d5 b5 Bg5 Qa5+ {Tira a dama da cravada com xeque.} Qd2 Qxd2+ Nbxd2 bxc4 {Desmancha o centro e joga o final.}
+I O bispo em d6 | d4 Nf6 c4 e6 Nf3 c5 d5 b5 dxe6 fxe6 cxb5 d5 Nc3 Bb7 {Apoia d5 antes de tudo.} e3 Bd6 Be2 O-O O-O Nbd7 {Todas as peças olham para o rei branco.}
+M A partida que tornou o gambito famoso. Alekhine troca um peão da ala por um centro que atropela, e o ataque chega sozinho.
+4b* O gambito de Blumenfeld.
+6b* O centro em troca do peão.
+7b* Mira h2.
+10b O cavalo apoia ...e5.
+12b Todas as peças pretas estão no jogo. Compare com as brancas.
+13b* A ruptura.
+14b* O cavalo de f3 perde a casa, e o rei branco perde o defensor.
+16b* O cavalo entra em g4 com ideias em h2 e f2.
+18b* A dama chega ao ataque.
+21b* O centro anda de novo.
+22b* Peão passado em d3: corta as brancas ao meio.
+24b Xeque que ganha tempo para o bispo.
+34b* O sacrifício que abre o rei.
+35b* A torre entra na terceira fileira.
+38b* Xeque e fim: o mate vem a seguir.
+
 @holandesa
 Q Controle | d4 f5 | O que ...f5 controla, e o que enfraquece? | Controla e4 e enfraquece a diagonal e8-h5; Controla d5 e enfraquece a7; Controla g4 e enfraquece c7 | A Holandesa quer atacar o rei. O próprio rei, porém, fica um pouco mais exposto.
 P Stonewall | d4 f5 g3 Nf6 Bg2 e6 Nf3 | d5 | Qual lance ergue o muro? | Trave e4. | b6 = O bispo de g2 já domina a diagonal.; g6 = Mistura dois sistemas. | Peões em d5, e6 e f5: e4 vira a casa do cavalo.

@@ -20,3 +20,5 @@
 .rt-g{margin:0}
 @media(max-width:900px){#v-rota .rt-cols{display:flex;flex-direction:column;align-items:stretch}#v-rota .rt-col{display:contents}#v-rota .rt-col>*{order:4;margin:0;min-width:0}#v-rota .rt-col>.o1{order:1}#v-rota .rt-col>.o2{order:2}#v-rota .rt-col>.o3{order:3}}
 #v-rota .gi-s+.b3d{margin-top:14px}
+.ad-l{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}.ad-l .muted{font-size:13.5px;flex:1 1 220px;min-width:0}.ad-l .btn{display:inline-flex;align-items:center;gap:6px}
+.ad-s{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-basis:100%}

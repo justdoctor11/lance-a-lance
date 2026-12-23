@@ -142,6 +142,17 @@ d4 Nf6 c4 c5 d5 b5 Nf3 g6 cxb5 a6 b6 {Devolve para fechar linhas.} d6 Nc3 Nbd7 e
 T Xeque em b5|w
 d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 f4 Bg7 Bb5+ {O temido ataque Taimanov.} Nbd7? {O certo é ...Nfd7.} e5 dxe5 fxe5 Nh5 e6 {Os peões brancos atropelam.}
 
+@blumenfeld|Gambito Blumenfeld|b|Blumenfeld Countergambit;Blumenfeld Countergambit Accepted|15|bp|3|
+M d4 Nf6 c4 e6 Nf3 c5 d5 b5
+>Um peão da ala por dois peões no centro. A arma de Alekhine contra 1. d4.
+=As pretas oferecem o peão de b para tirar o de c4 da defesa de d5. Se as brancas aceitam, os peões de d5 e e6 dominam o centro e a coluna f se abre contra o rei. Se recusam com Bg5, o jogo fica parecido com uma Benoni, com pequena vantagem branca.
+W Recusar com Bg5 e pressionar f6;Devolver o peão para fechar linhas;Jogar e4 para travar o centro
+B Centro com ...d5 e ...e5;Bispos em d6 e b7 mirando o rei;Torre na coluna f
+L Aceito
+d4 Nf6 c4 e6 Nf3 c5 d5 b5 dxe6 fxe6 cxb5 d5 {Centro em troca do peão.} e3 Bd6 {Mira h2.} Nc3 O-O Be2 Bb7 O-O Nbd7 {Peças prontas. O próximo passo é ...Qe7 e ...e5.}
+L Recusado com 5. Bg5
+d4 Nf6 c4 e6 Nf3 c5 d5 b5 Bg5 exd5 cxd5 h6 {Pergunta ao bispo.} Bxf6 Qxf6 {Par de bispos e pressão em b2. As brancas têm um pouco mais de centro.}
+
 @holandesa|Defesa Holandesa|b|Dutch Defense|325|bp|2|/lessons/learn-the-dutch-defense
 M d4 f5
 >Agressiva desde o primeiro lance: controle de e4 e ataque ao rei.

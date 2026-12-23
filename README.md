@@ -92,8 +92,8 @@ Como funciona: cada envio ao ramo `main` gera o pacote do app no ramo `updates`.
 
 ## Cursos de abertura, revisão FSRS, ginásio de finais e Stockfish 19
 
-- **61 cursos de abertura** (Biblioteca → Aberturas): ideia, planos, linhas principais, o que você vai enfrentar, armadilhas, erros reais e todas as variantes com nome. Os textos estão em `data/aberturas/*.txt` e são próprios. As porcentagens vêm do banco aberto do Lichess (CC0), entre 1200 e 2400. `node scripts/cursos-gerar.cjs <pasta>` monta `data/aberturas.json`.
-- **Aulas interativas nos 61 cursos**: desafios do treinador, ideias criativas e partidas-modelo. Os textos são próprios (`data/aulas/` e `data/aulas-abertura.cjs`); as partidas vêm do banco de mestres do Lichess e as avaliações, do Stockfish 19.
+- **62 cursos de abertura** (Biblioteca → Aberturas): ideia, planos, linhas principais, o que você vai enfrentar, armadilhas, erros reais e todas as variantes com nome. Os textos estão em `data/aberturas/*.txt` e são próprios. As porcentagens vêm do banco aberto do Lichess (CC0), entre 1200 e 2400. `node scripts/cursos-gerar.cjs <pasta>` monta `data/aberturas.json`.
+- **Aulas interativas nos 62 cursos**: desafios do treinador, ideias criativas e partidas-modelo. Os textos são próprios (`data/aulas/` e `data/aulas-abertura.cjs`); as partidas vêm do banco de mestres do Lichess e as avaliações, do Stockfish 19.
 - **Enciclopédia**: 3.865 linhas com nome, com busca por nome, código ou lances.
 - **Revisão FSRS**: erros, repertório e cursos usam o mesmo agendador (`src/revisoes.js`). O progresso antigo é aproveitado na primeira revisão de cada item. Em **Ajustes → Revisões** dá para escolher mais leve ou mais firme.
 - **Ginásio de finais** (Descobrir → Finais): posições geradas por `scripts/finais-gerar.cjs` e conferidas uma a uma na tabela de finais do Lichess.
@@ -123,6 +123,11 @@ Um caminho para cada ritmo, lido só das partidas daquele ritmo (com menos de 8 
 - **Cálculo**: a linha inteira sem mover as peças.
 - **Ação ou calma?**: posições das suas partidas em que o tipo de lance decidiu.
 - **Prova** a cada 4 semanas: 20 posições sem dica, com estimativa e margem. É um rating de exercícios, não de partidas.
+
+## Repertório adotado e cursos completos
+
+- **Colocar no repertório**: em cada curso de abertura. As linhas entram no treino de repetição espaçada e as posições da abertura substituída saem (`src/adota.js`). Sincroniza entre aparelhos.
+- **Cursos completos**: Índia do Rei, Najdorf, Escocesa (com o Gambito Escocês e o Göring) e Blumenfeld, divididos pelo sistema do adversário (`data/completos/`). Todas as linhas foram conferidas no Stockfish 19.
 
 ## Novidades da versão 1.5
 

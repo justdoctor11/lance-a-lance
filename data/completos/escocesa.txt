@@ -1,0 +1,35 @@
+@escocesa
+=e4 e5 Nf3 Nc6 d4 exd4
+C ebc5 | Clássica: 4. Nxd4 Bc5 | A resposta mais natural no seu nível. Você tem três caminhos bons: escolha um.
+L 5. Be3 e jogo firme | ~ Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 O-O O-O Bb6 {Tira o bispo da mira.} Nc2 {Convida a troca e libera f4.} d6 Bxb6 axb6 f4 {Ganha espaço no flanco do rei.}
+L 5. Nxc6: simples e bom | ~ Nxd4 Bc5 Nxc6 Qf6 {Ameaça mate em f2.} Qf3 {Defende f2 e oferece a troca.} Qxf3 gxf3 bxc6 Rg1 {A coluna g aberta compensa os peões dobrados.} g6 Be3 {Troca o bispo ativo dele. Sem damas, a sua posição é a mais fácil de jogar.}
+L 5. Nb3 com a4 | ~ Nxd4 Bc5 Nb3 Bb6 a4 {Ameaça a5.} a6 Nc3 d6 Nd5 Ba7 Be3 {Troca o bispo ativo e fica com mais espaço.}
+C enf6 | Quatro Cavalos e Mieses: 4. Nxd4 Nf6 | Ele ataca e4. Defenda com 5. Nc3 ou parta para 5. Nxc6 e e5.
+L Mieses com ...Ba6 | ~ Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 {Crava o peão de c4.} b3 O-O-O Bb2 {Desenvolve e defende e5.} Kb8 g3 d6 Bg2 dxe5 O-O {Um peão por desenvolvimento: o rei preto está mais exposto.}
+L Mieses com ...Nb6 | ~ Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nc3 Qe6 Qe4 {Centraliza e defende e5.} Bb4 Bd2 Ba6 b3 {Firme em c4. Depois, f4 ou Bd3.}
+L Se ele jogar 6...Ne4 | ~ Nxd4 Nf6 Nxc6 bxc6 e5 Ne4 {Erro comum.} Qf3 {Ataca o cavalo e f7.} Ng5 Qg3 Ne6 Bd3 {Desenvolvimento e espaço: as brancas estão melhor.}
+L Quatro Cavalos com ...Bb4 | ~ Nxd4 Nf6 Nc3 Bb4 {Crava e ameaça e4.} Nxc6 bxc6 Bd3 {Defende e4 e prepara o roque.} d5 exd5 cxd5 O-O O-O Bg5 {Crava o defensor de d5.} c6 Qf3 Be7 Rfe1 {Peças ativas e pressão. Jogo igual, fácil de conduzir.}
+L Quatro Cavalos com ...Bc5 | ~ Nxd4 Nf6 Nc3 Bc5 Be3 {Ameaça Nxc6.} Bb6 Qd2 {Prepara o roque grande.} O-O O-O-O {Agora f3 e g4: ataque com reis opostos.}
+C eoutras | Outras respostas pretas | Aparecem muito no blitz e quase todas dão vantagem a você.
+L 4...Nxd4 | ~ Nxd4 Nxd4 Qxd4 {A dama centralizada não pode ser incomodada.} d6 Nc3 Nf6 Bg5 Be7 O-O-O O-O f4 {Centro, espaço e ataque.}
+L 3...Nxd4 | e4 e5 Nf3 Nc6 d4 Nxd4 Nxd4 exd4 Qxd4 {Dama forte no centro.} d6 Nc3 Nf6 Bc4 Be7 Bg5 O-O O-O-O {Pronto para e5 ou f4, com ataque.}
+L 3...d6 | e4 e5 Nf3 Nc6 d4 d6 Bb5 {Crava o cavalo e aumenta a pressão.} Bd7 Nc3 exd4 Nxd4 Nf6 Bxc6 bxc6 O-O {Mais espaço e jogo simples.}
+L 4...Bb4+ | ~ Nxd4 Bb4+ c3 {Ganha tempo.} Bc5 Be3 Bb6 Nf5 {O cavalo aproveita a casa forte.} g6 Bxb6 axb6 Ne3 {O rei preto perdeu casas escuras.}
+L 4...g6 | ~ Nxd4 g6 Nc3 Bg7 Be3 Nf6 Nxc6 {O momento certo para trocar.} dxc6 Qxd8+ Kxd8 O-O-O+ {Desenvolve com xeque.} Ke8 f4 {Mais espaço e o rei preto no centro. Bom para você mesmo sem damas.}
+C egambito | Gambito Escocês: 4. Bc4 | Em vez de retomar, desenvolva mirando f7. Combina com quem gosta de iniciativa.
+L 4...Nf6 5. e5 d5 com ...Bc5 | ~ Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bc5 Be3 Bd7 Bxc6 bxc6 Nd2 {Troca o cavalo de e4. Depois, roque e f4.}
+L 5...Ng4 | ~ Bc4 Nf6 e5 Ng4 Qe2 {Defende e5 e prepara h3.} Qe7 Bf4 d6 exd6 Qxe2+ Bxe2 Bxd6 Bxd6 cxd6 Na3 {Recupera d4 com um final agradável.}
+L 5. O-O: Dois Cavalos | ~ Bc4 Nf6 O-O Nxe4 Re1 d5 Bxd5 {Sacrifica para recuperar com juros.} Qxd5 Nc3 {A dama não pode tomar: a torre em e1 crava.} Qa5 Nxe4 Be6 Neg5 O-O-O Nxe6 fxe6 Rxe6 {Material igual e torre ativa.}
+L Ataque Max Lange | ~ Bc4 Nf6 O-O Bc5 e5 d5 exf6 dxc4 Re1+ Be6 Ng5 {Ameaça Nxe6 e Qh5+.} Qd5 Nc3 {O peão de d4 está cravado.} Qf5 Nce4 O-O-O g4 {Expulsa a dama. Linha aguda: decore até aqui.}
+L 4...Bc5 5. c3 dxc3 e o golpe | ~ Bc4 Bc5 c3 dxc3 Bxf7+ {Tira o rei do lugar.} Kxf7 Qd5+ {Garfo no rei e no bispo.} Kf8 Qxc5+ Qe7 Qxe7+ {Troca com calma.} Ngxe7 Nxc3 {Material igual, mais espaço para você e as torres dele ainda desligadas.}
+L 4...Bc5 5. c3 Nf6 | ~ Bc4 Bc5 c3 Nf6 e5 {Expulsa o cavalo.} d5 Bb5 Ne4 cxd4 Bb6 Nc3 O-O Be3 {Centro forte. Posição de Italiana com jogo para os dois.}
+L 4...Be7 e a ganância | ~ Bc4 Be7 c3 dxc3 {Aceita demais.} Qb3 {Dois atacantes em f7.} Nf6 Bxf7+ Kf8 Nxc3 {O peão voltou e o rei preto perdeu o roque.}
+C egoring | Gambito Göring: 4. c3 | O irmão mais ousado. Dá um peão por peças ativas; bom como surpresa.
+L Aceito | ~ c3 dxc3 Nxc3 Bb4 Bc4 d6 O-O Bxc3 bxc3 Nf6 e5 {Abre o centro antes que ele roque.} Nxe5 Nxe5 dxe5 Qxd8+ Kxd8 Bxf7 {Peão recuperado, par de bispos e rei preto no centro.}
+L Recusado com ...d5 | ~ c3 d5 {A resposta mais segura das pretas.} exd5 Qxd5 cxd4 Bg4 Be2 Nf6 Nc3 Qa5 O-O {Peão isolado com peças livres.}
+C etemas | Golpes e decisões | O que não pode passar.
+
+P O xeque em f7 | ~ Bc4 Bc5 c3 dxc3 | Bxf7+ | Como recuperar o material e tirar o roque dele? | Procure um garfo com a dama. | Nxc3 = Segue o gambito, também jogável.; Qd5 = Ataca f7 e c5, mas ...Qe7 defende tudo. | Kxf7, Qd5+ e a dama toma em c5.
+P Dama forte | ~ Nxd4 Nxd4 | Qxd4 | A troca ajudou quem? | Retome com desenvolvimento. | Bc4 = Desenvolve e esquece uma peça.; Nc3 = Deixa uma peça a menos. | Sem o cavalo de c6, a dama em d4 não é incomodada e domina o centro.
+Q Troca em c6 | ~ Nxd4 Nf6 Nxc6 bxc6 | Qual é o lance que dá sentido à troca? | e5, ganhando tempo no cavalo; Nc3, defendendo e4; Bd3, preparando o roque | Sem o cavalo de c6, o avanço e5 deixa de ser atacável por peças menores na hora.
+Q Escocês ou Escocesa? | ~ | Qual é a diferença entre 4. Nxd4 e 4. Bc4? | Nxd4 recupera o peão; Bc4 deixa o peão por desenvolvimento; Nenhuma, elas sempre se transpõem; Bc4 perde o peão à força | Com Nxd4 o jogo é equilibrado. Com Bc4 você entra no Gambito Escocês e joga por iniciativa.

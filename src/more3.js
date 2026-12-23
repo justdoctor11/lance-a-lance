@@ -8,7 +8,7 @@ var REP_PLY = 20, REP_MIN = 3, REP_GAMES = 500, REP_NEW = 8, REP_SESSION = 15;
 var REP_DAYS = [1, 3, 7, 15, 30, 60];
 var REPT = null, REPK = '', REPB = null;
 var posKey = fen => fen.split(' ').slice(0, 4).join(' ');
-function repKey() { return acctKey() + ':' + S.games.length + ':' + (S.games[0] ? S.games[0].id : '') + ':' + Object.keys(S.an).length; }
+function repKey() { return acctKey() + ':' + S.games.length + ':' + (S.games[0] ? S.games[0].id : '') + ':' + Object.keys(S.an).length + ':' + repAbK(); }
 function repReady() { return !!REPT && REPK === repKey(); }
 function repBuild() {
   const key = repKey(); if (REPT && REPK === key) return Promise.resolve(REPT);
@@ -61,7 +61,7 @@ function repBuild() {
       cards.push({ key: nd.key, c: nd.c, fen: nd.fen, ply: nd.ply, path: nd.path, last: nd.last, n: nd.n, mvs, target, fix, ok, op: nd.op, gid: nd.gid });
     }
     cards.sort((a, b) => b.n - a.n || a.ply - b.ply);
-    const top = cards.slice(0, 120);
+    const mix = repAbMistura(cards), top = Array.isArray(mix) ? mix.slice(0, 120) : mix.novas.concat(mix.fica.slice(0, 120));
     REPT = { cards: top, byKey: new Map(top.map(x => [x.key, x])), games: games.length }; REPK = key; REPB = null;
     return REPT;
   })();
@@ -111,7 +111,7 @@ function repLobby() {
   }
   const col = store.get('repCol', 'all'), st = repStats(col), weak = repWeak(col), q = repQueue(col);
   arHead('Repertório', st.total + ' posições · ' + st.due + ' para revisar agora');
-  let h = '<p>O app montou o seu repertório com as suas ' + REPT.games + ' partidas mais recentes: cada posição dos 10 primeiros lances em que você esteve pelo menos ' + REP_MIN + ' vezes, com o lance que você costuma jogar nela. Acertou, a posição volta quando você estiver perto de esquecer, com um intervalo próprio que cresce a cada acerto; errou, ela volta ainda nesta rodada. As que você mais erra vêm primeiro.</p>';
+  let h = '<p>O app montou o seu repertório com as suas ' + REPT.games + ' partidas mais recentes: cada posição dos 10 primeiros lances em que você esteve pelo menos ' + REP_MIN + ' vezes, com o lance que você costuma jogar nela.' + (repAbOn().length ? ' As aberturas que você adotou vêm primeiro: ' + esc(repAbOn().map(x => x[1].n).join(', ')) + '.' : '') + ' Acertou, a posição volta quando você estiver perto de esquecer, com um intervalo próprio que cresce a cada acerto; errou, ela volta ainda nesta rodada. As que você mais erra vêm primeiro.</p>';
   h += '<div class="stack" style="gap:6px"><span class="label">Cor</span><div class="seg" role="group">' + [['all', 'Ambas'], ['w', 'Brancas'], ['b', 'Pretas']].map(([v, t]) => '<button type="button" data-ar="rcol:' + v + '" aria-pressed="' + (col === v) + '">' + t + '</button>').join('') + '</div></div>';
   h += '<div class="qstats two"><div class="qs"><b class="mono">' + st.due + '</b><span>para revisar agora</span></div><div class="qs"><b class="mono">' + st.fresh + '</b><span>novas hoje (de ' + st.unseen + ' ainda não vistas)</span></div><div class="qs"><b class="mono">' + st.firm + '</b><span>firmes (3 acertos seguidos)</span></div><div class="qs"><b class="mono">' + st.total + '</b><span>posições no repertório</span></div></div>';
   if (st.fix) h += '<div class="warn">Em ' + st.fix + ' posiç' + (st.fix > 1 ? 'ões' : 'ão') + ' o lance que você costuma jogar perde pontos nas análises do motor. Nelas o treino pede o lance do motor e explica a diferença.</div>';
@@ -187,14 +187,15 @@ function repPanel() {
   h += '<div style="display:flex;justify-content:space-between;gap:10px"><span class="label">Posição ' + (A.i + 1) + ' de ' + A.q.length + '</span><span class="mono muted">' + A.ok + ' acerto' + (A.ok === 1 ? '' : 's') + '</span></div>';
   h += '<div class="blk"><h3>A linha</h3><p>' + repLineHtml(x) + '</p>' + (x.ply >= 6 && x.op ? '<p class="muted" style="font-size:12.5px">Nas suas partidas: ' + esc(opName({ op: x.op })) + '</p>' : '') + '</div>';
   if (!A.ans) {
-    h += '<p>Você joga de ' + SIDE[x.c] + '. <b>Qual é o seu lance aqui?</b></p><p class="muted" style="font-size:13px">Você chegou a esta posição em ' + x.n + ' partidas.</p>';
+    h += '<p>Você joga de ' + SIDE[x.c] + '. <b>Qual é o seu lance aqui?</b></p><p class="muted" style="font-size:13px">' + (x.ab ? 'Do curso ' + esc(x.nome) + '. ' : '') + (x.n ? 'Você chegou a esta posição em ' + plN(x.n, 'partida', 'partidas') + '.' : 'Ainda não apareceu nas suas partidas.') + '</p>';
     h += '<div class="vxacts"><button class="btn small" type="button" data-ar="rshow">Não lembro: mostrar</button></div>';
   } else {
     const a = A.ans, alt = a.right && a.san !== x.target.san;
     if (a.right) h += '<div class="fb ok">' + (alt ? 'Também vale: ' + esc(fig(a.san)) + ' é um lance seu aqui. O mais jogado é ' + esc(fig(x.target.san)) + '.' : 'Isso! ' + esc(fig(a.san)) + '.') + '</div>';
     else h += '<div class="fb no">' + (a.shown ? '' : 'Você jogou ' + esc(fig(a.san)) + '. ') + (x.ok.length > 1 ? 'Os lances do seu repertório aqui são ' + x.ok.map(m => '<b>' + esc(fig(m)) + '</b>').join(' ou ') : 'O lance do seu repertório aqui é <b>' + esc(fig(x.target.san)) + '</b>') + '. A posição volta ainda nesta rodada.</div>';
     if (x.fix) h += '<div class="bestbox"><h3>Por que este lance</h3><p>Você costuma jogar ' + esc(fig(x.fix.san)) + ' (' + x.fix.n + ' de ' + x.n + ' partidas), mas nas ' + x.fix.an + ' análises ele perdeu em média ' + Math.round(x.fix.loss / Math.max(1, x.fix.an)) + ' pontos de chance de vitória. O motor prefere ' + esc(withWhy(x.fen, x.target.san, x.ply)) + '.</p></div>';
-    h += '<div class="blk"><h3>Nas suas partidas</h3><ul class="facts">' + x.mvs.slice(0, 3).map(e => repMoveRow(x, e)).join('') + '</ul></div>';
+    const pq = x.ab && !a.right ? withWhy(x.fen, x.target.san, x.ply) : ''; if (pq.includes(', que ')) h += '<div class="bestbox"><h3>Por que este lance</h3><p>' + esc(pq) + '.</p></div>';
+    if (x.mvs.length) h += '<div class="blk"><h3>Nas suas partidas</h3><ul class="facts">' + x.mvs.slice(0, 3).map(e => repMoveRow(x, e)).join('') + '</ul></div>';
     h += '<div class="vxacts"><button class="btn small primary" type="button" data-ar="rnext">' + (A.i + 1 < A.q.length ? 'Próxima' : 'Ver resultado') + '</button>' + (x.gid ? '<button class="btn small" type="button" data-openply="' + x.gid + ':' + x.ply + '">Ver numa partida</button>' : '') + '</div>';
   }
   $('#arPanel').innerHTML = '<div class="stack" style="gap:14px">' + h + '</div>';

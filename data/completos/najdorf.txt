@@ -1,0 +1,34 @@
+@najdorf
+=e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6
+C ningles | Ataque Inglês: 6. Be3 e f3 | Roques opostos e corrida. Quem conta os tempos melhor, ganha.
+L A corrida principal | ~ Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7 g4 b5 g5 b4 {Responde ataque com ataque.} Ne2 Ne8 {Recuo que segura g7 e d6.} f4 a5 f5 a4 {Ninguém defende: os dois avançam.} Nbd4 exd4 Nxd4 b3 {Abre linhas contra o rei antes de devolver a peça.} Kb1 bxc2+ Nxc2 Bb3 {Segura as linhas do próprio jeito.} axb3 axb3 Na3 Ne5 {Material perto do igual e jogo para os dois lados.}
+L Freie com 8...h5 | ~ Be3 e5 Nb3 Be6 f3 h5 {Impede g4. É o caminho mais prático no blitz.} Qd2 Nbd7 Nd5 Bxd5 {Troca a peça forte.} exd5 g6 Be2 Bg7 O-O b6 {Impede Na5. Depois ...O-O e ...Nc5 ou ...Nh7.}
+L 7. Nf3 | ~ Be3 e5 Nf3 Be7 Bc4 O-O {Primeiro o rei.} O-O Be6 {Troca o bispo que mira f7.} Bb3 Nc6 {Desenvolvimento completo, sem problemas.}
+C nbg5 | Agudas: 6. Bg5 | As linhas mais teóricas. Escolha uma e conheça bem.
+L Principal com ...Be7 | ~ Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7 g4 b5 Bxf6 Nxf6 g5 Nd7 f5 Bxg5+ {Toma com xeque.} Kb1 O-O {Contraintuitivo, mas o motor aprova. Cuidado: o ataque branco nas colunas f e g é real.}
+L Simples com ...Nbd7 | ~ Bg5 e6 f4 Nbd7 {Retoma em f6 com cavalo.} Qf3 Qc7 O-O-O b5 Bd3 Bb7 Rhe1 Qb6 {Pergunta ao cavalo de d4. Posição tensa: calcule Nd5 a cada lance.}
+L Peão envenenado, 8. Qd2 | ~ Bg5 e6 f4 Qb6 Qd2 Qxb2 {Aceita o desafio.} Rb1 Qa3 e5 dxe5 fxe5 Nfd7 Ne4 Qxa2 {Mais um peão, e a dama ganha a casa d5.} Rd1 h6 {Pergunta ao bispo.} Bh4 Qd5 {A dama volta ao centro.} Qe3 Qxe5 {Vários peões a mais contra um ataque perigoso. Só entre se conhecer a teoria.}
+L Peão envenenado, 8. Nb3 | ~ Bg5 e6 f4 Qb6 Nb3 {Defende b2.} Be7 Qf3 h6 {Pergunta antes de rocar.} Bh4 Nbd7 O-O-O Qc7 {A dama cumpriu a missão: o cavalo branco foi para b3, longe do centro.}
+C nbc4 | Sozin: 6. Bc4 | A arma de Fischer. O bispo de b3 mira e6 e f7.
+L Com ...b5 | ~ Bc4 e6 {Fecha a diagonal.} Bb3 b5 O-O Be7 {Não tome em e4 cedo.} Qf3 Qc7 {Defende a7 e controla e5.} Qg3 O-O {O peão de g7 está protegido por ...Ne8.} Bh6 Ne8 Rad1 Bd7 {Sólido. Depois ...Nc6 e ...b4.}
+L Com ...Nbd7-c5 | ~ Bc4 e6 Bb3 Nbd7 {O cavalo vai trocar o bispo.} f4 Nc5 f5 Be7 {Desenvolve e segura.} Qf3 O-O Be3 e5 {Fecha na hora certa.} Nde2 Nxb3 axb3 b5 {Sem o bispo de b3, o ataque perde força. Agora ...Bb7.}
+C ncalmas | Sistemas calmos: Be2, f4, g3, h3 e a4 | Quase sempre ...e5 resolve. Preste atenção à casa d5.
+L 6. Be2 com Nd5 | ~ Be2 e5 Nb3 Be7 O-O O-O Be3 Be6 Nd5 Nbd7 {Não tenha pressa de trocar.} Qd3 Bxd5 {Agora sim.} exd5 Nc5 {Ataca b3 e d3. Jogo igual.}
+L 6. f4 | ~ f4 e5 {A resposta mais direta.} Nf3 Nbd7 {Segura e5.} a4 Be7 Bd3 O-O O-O exf4 {Abre e5 para o cavalo.} Bxf4 Qb6+ {Xeque com ganho de tempo.} Kh1 Qxb2 {Só tome se puder voltar com a dama: aqui dá.}
+L 6. g3 | ~ g3 e5 Nde2 Be7 Bg2 Nbd7 a4 b6 {Contra a4, o bispo vai para b7.} O-O Bb7 h3 O-O {Pressão em e4 e jogo na coluna c.}
+L 6. h3 | ~ h3 e5 Nde2 h5 {Impede g4, o motivo de h3.} g3 Be6 Bg2 Nbd7 {Controla d5 com peças.} a4 Be7 {Desenvolvimento normal. O peão de h5 fica bem ali.}
+L 6. a4 | ~ a4 e5 Nf3 Be7 Bg5 Be6 {Vigia d5.} Bxf6 Bxf6 Nd5 Nd7 {O cavalo vai para b6 brigar por d5. Jogo igual.}
+C nanti | Quando não deixam jogar a Najdorf | Metade das partidas de blitz foge da linha principal. Tenha uma resposta para cada uma.
+L Moscou: 3. Bb5+ | e4 c5 Nf3 d6 Bb5+ Bd7 {A troca tira pressão.} Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4 cxd4 d5 {Para o centro.} e5 Ne4 {Estrutura de Francesa sem o bispo ruim.}
+L 4. Qxd4 | e4 c5 Nf3 d6 d4 cxd4 Qxd4 Nc6 Bb5 Bd7 Bxc6 Bxc6 {Par de bispos.} Nc3 Nf6 Bg5 e6 O-O-O Be7 {Depois roque, ...Qa5 e coluna c.}
+L 5. f3 | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 f3 e5 {Pune a demora.} Bb5+ Nbd7 Nf5 d5 {A ruptura que iguala na hora.} exd5 a6 {Pergunta ao bispo.}
+L Alapin: 2. c3 | e4 c5 c3 Nf6 {Ataca e4 agora que c3 está ocupada.} e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 {Desmonta o centro.} Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7 {Igual. Bloqueie d5 e jogue contra o peão isolado.}
+L Smith-Morra | e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 a6 {Tira b5 do cavalo.} O-O Nf6 {Cuidado com e5.} Bf4 e6 {Fecha a diagonal do bispo.} Qe2 Nh5 {Expulsa o bispo que pressiona d6.} Be3 Be7 {Um peão a mais e posição firme. Devolva o peão só se ganhar tempo.}
+L Fechada: 2. Nc3 e g3 | e4 c5 Nc3 d6 g3 Nc6 Bg2 g6 d3 Bg7 Be3 Rb8 {Prepara ...b5.} Qd2 b5 {Corrida na ala da dama.} f4 b4 Nd1 e6 {Prepara ...Nge7 e segura f5.}
+L Grand Prix: 2. Nc3 e f4 | e4 c5 Nc3 d6 f4 g6 Nf3 Bg7 Bc4 Nc6 O-O e6 {Fecha o bispo de c4.} d3 Nge7 {Controla f5. O ataque branco bate na parede.} Qe1 O-O {Depois ...d5 ou ...Nd4.}
+C ntemas | Planos e decisões | Os temas que decidem as partidas de Najdorf.
+Q A casa d5 | ~ Be2 e5 | Depois de ...e5, que casa você precisa vigiar? | d5; b5; f5 | O peão não defende mais d5. Bispo em e6 e cavalo em d7-f6 fazem o trabalho.
+Q ...e5 ou ...e6? | ~ Bg5 | Contra 6. Bg5, por que ...e6 em vez de ...e5? | Para retomar em f6 com a dama e não ceder d5; Para rocar mais rápido; Para defender b7 | Com ...e5, Bxf6 elimina o defensor de d5. Com ...e6, a casa continua coberta.
+Q O bispo de b3 | ~ Bc4 e6 Bb3 | Qual é o plano mais direto contra o bispo de b3? | Levar o cavalo a c5 e trocá-lo; Jogar ...g6 e ...Bg7; Avançar ...h5 | Com ...Nbd7-c5 você elimina a peça que sustenta os sacrifícios em e6.
+P Contra 6. Be3 | ~ Be3 | e5 | As brancas preparam f3 e Qd2. Qual é a resposta principal? | Ganhe um tempo sobre o cavalo. | b6 = Lento demais.; h6 = Não impede o plano branco. | O cavalo de d4 precisa sair, e você ganha espaço no centro.
+P Contra 5. f3 | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 f3 e5 Bb5+ Nbd7 Nf5 | d5 | Como abrir o jogo a seu favor? | Um peão no centro. | g6 = O cavalo de f5 entra em d6 com xeque.; h6 = Perde o momento. | A ruptura abre linhas para as suas peças antes que as brancas consolidem f5 e d5.

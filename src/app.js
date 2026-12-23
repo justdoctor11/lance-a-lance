@@ -907,7 +907,7 @@ function viewKey(v) {
   if (v === 'analise') return S.vx || S.guess || S.pendingGuess || S.shownGid !== S.gid || S.shownPly !== S.ply ? null : b + ':' + S.gid;
   if (v === 'treino') return S.pendingReview || S.pendingWarm || S.pendingPz ? null : b + ':' + Object.keys(CRIT).length + ':' + today + ':' + JSON.stringify(store.get('arena', {})).length + ':' + store.get('xbest', 0) + ':' + JSON.stringify(store.get('rep', {})).length + ':' + (repReady() ? 1 : 0);
   if (v === 'stats') return b;
-  if (v === 'repertorio') return b + ':' + REP.c + ':' + REP.path.join(' ') + ':' + JSON.stringify(store.get('rep', {})).length + ':' + (repReady() ? 1 : 0);
+  if (v === 'repertorio') return b + ':' + REP.c + ':' + REP.path.join(' ') + ':' + JSON.stringify(store.get('rep', {})).length + ':' + (repReady() ? 1 : 0) + repAbK();
   if (v === 'academia') return S.acPane || ANALYZING.size || CRITING.size ? null : b + ':' + Object.keys(CRIT).length + ':' + ['capi', 'mem', 'tempo', 'libDone', 'aulas', 'accts', 'combine', 'libR'].map(k => JSON.stringify(store.get(k, 0)).length).join('.');
   return null;
 }
@@ -1936,7 +1936,7 @@ function renderRepSum() {
   const cell = (big, lab) => '<div class="trs"><b class="mono">' + big + '</b><span>' + lab + '</span></div>';
   el.innerHTML = '<div class="stack" style="gap:3px;min-width:0"><h2 class="h-card">Treino de repertório</h2><p class="sub">Repetição espaçada: o que você erra volta antes.</p></div>' +
     '<div class="rep-sum-r"><div class="trstat">' + cell('<span id="repTile">' + (rd == null ? '…' : rd) + '</span>', 'para hoje') + cell(fixed, 'posições fixadas') + cell(holes, holes === 1 ? 'furo' : 'furos') + '</div>' +
-    '<button class="btn primary" type="button" data-ar="open:rep">Treinar o repertório</button></div>';
+    '<button class="btn primary" type="button" data-ar="open:rep">Treinar o repertório</button></div>' + repAbLista();
 }
 async function repEval() {
   const c = new Chess(); for (const m of REP.path) { try { c.move(m); } catch (e) { break; } }

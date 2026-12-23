@@ -1,0 +1,26 @@
+@blumenfeld
+=d4 Nf6 c4 e6 Nf3 c5 d5 b5
+C baceito | Aceito: 5. dxe6 e 6. cxb5 | Você dá um peão da ala da dama e ganha dois peões centrais com espaço para atacar.
+L O plano de Alekhine | ~ dxe6 fxe6 cxb5 d5 {Este é o motivo do gambito: centro móvel.} e3 Bd6 Nc3 O-O Be2 Bb7 O-O Nbd7 b3 Qe7 {Defende e6 e prepara ...e5.} Bb2 Rad8 {Todas as peças no centro. A ruptura ...e5-e4 abre o ataque ao rei.}
+L Com g3 | ~ dxe6 fxe6 cxb5 d5 g3 a6 {Abre colunas na ala da dama.} b6 {Devolve para fechar.} Qxb6 Bg2 Nc6 O-O Be7 {Material igual e centro forte.}
+L Com Bg5 | ~ dxe6 fxe6 cxb5 d5 Bg5 Be7 {Desfaz a cravada.} e3 O-O Nc3 a6 {Abre a coluna a para a torre.} a4 Bb7 {É a melhor tentativa das brancas para guardar o peão. Você joga com ...axb5, ...Nc6 e pressão no centro.}
+C bbg5 | Recusado: 5. Bg5 | A resposta mais difícil. Aqui o gambito não assusta: jogue com precisão.
+L Principal: 5...exd5 e 6...h6 | ~ Bg5 exd5 cxd5 h6 {Pergunta ao bispo antes de tudo.} Bxf6 Qxf6 {Par de bispos, e a dama já mira b2.} Qc2 {Ataca c5 e segura b2.} c4 {Salva o peão e ganha espaço.} Nc3 Bb4 {Crava o cavalo que ataca b5.} e3 a6 Be2 O-O {As brancas têm um pouco mais de centro; você, os dois bispos e a maioria na ala da dama.}
+L 5...Qa5+ | ~ Bg5 Qa5+ {Tira a dama da cravada com ganho de tempo.} Qd2 Qxd2+ Nbxd2 bxc4 {Desmancha o centro.} Bxf6 gxf6 e4 Na6 {O cavalo vai para b4 ou c7.} O-O-O Rb8 {Final com chances para os dois. É a escolha mais prática se você não gosta de ataques.}
+
+C boutras | Outras respostas | No blitz, muita gente improvisa no quinto lance.
+L 5. cxb5 | ~ cxb5 exd5 {Você já tem o centro.} Nc3 d4 {Expulsa o cavalo.} Na4 Qa5+ {Xeque que recupera o peão.} Bd2 Qxb5 {Material igual, mais centro e peças livres.}
+L 5. e4 | ~ e4 Nxe4 {Tome: o peão não tem defesa.} dxe6 fxe6 Bd3 Nf6 Ng5 Qc7 {Defende a segunda fileira e apoia o avanço de c.} cxb5 c4 {Expulsa o bispo da diagonal que mira h7.} Be2 a6 {Abre a ala da dama. Jogo igual.}
+L 5. a4 | ~ a4 b4 {Fecha a ala da dama e ganha espaço.} Nbd2 g6 {Bispo na grande diagonal.} e4 d6 Bd3 Bg7 {Estrutura Benoni com espaço extra na ala da dama.}
+L 5. e3 | ~ e3 exd5 cxd5 Bb7 {Ataca d5 duas vezes.} Bxb5 Nxd5 {Troca o peão de b pelo peão central.} O-O Nc7 {Expulsa o bispo e prepara ...Be7 e o roque.}
+L 5. Nc3 | ~ Nc3 b4 {Ganha tempo sobre o cavalo.} Na4 exd5 cxd5 d6 {O cavalo de a4 fica longe do centro.} g3 g6 Bg2 Bg7 {Estrutura Benoni favorável na ala da dama.}
+C bantes | Quando as brancas evitam | O Blumenfeld precisa de 3. Nf3 e 4. d5. Saiba o que fazer nos outros casos.
+L 4. g3 | d4 Nf6 c4 e6 Nf3 c5 g3 cxd4 Nxd4 d5 {Ruptura imediata.} Bg2 e5 {Ganha tempo sobre o cavalo.} Nf3 d4 {Centro espaçoso. Depois ...Nc6 e ...Bc5.}
+L 4. e3 | d4 Nf6 c4 e6 Nf3 c5 e3 d5 {Posição de Tarrasch, simples e ativa.} Nc3 Nc6 cxd5 exd5 {Aceita um possível peão isolado em troca de peças livres.}
+L 4. Nc3 | d4 Nf6 c4 e6 Nf3 c5 Nc3 cxd4 Nxd4 Bb4 {Crava e pressiona c3 e e4.} g3 Ne4 {Aumenta a pressão.} Qd3 Qa5 {Três peças contra c3. Pede cálculo dos dois lados.}
+L 3. Nc3: use a Nimzo-Índia | d4 Nf6 c4 e6 Nc3 Bb4 {Sem Nf3 não há Blumenfeld. A cravada é a melhor saída.} e3 O-O Bd3 d5 Nf3 c5 {Você ataca o centro do mesmo jeito.}
+C btemas | Planos e decisões | O que faz o gambito funcionar, e quando ele não funciona.
+Q O que você ganhou? | ~ dxe6 fxe6 cxb5 d5 | O que as pretas têm em troca do peão? | Centro de peões e coluna f aberta para a torre; Um ataque de mate imediato; Par de bispos | Os peões de d5, e6 e c5 controlam o centro, e a torre em f8 olha para o rei branco.
+Q A ruptura | ~ dxe6 fxe6 cxb5 d5 e3 Bd6 Nc3 O-O Be2 Bb7 O-O Nbd7 b3 Qe7 | Qual avanço transforma o centro em ataque? | ...e5, seguido de ...e4; ...a6; ...h6 | Com ...e4 o cavalo de f3 sai, e as suas peças apontam para h2 e g2.
+P Retome certo | ~ dxe6 | fxe6 | Com que peão retomar? | Pense no centro. | dxe6 = Troca o centro móvel por nada e fica um peão a menos.; bxc4 = Entrega e6 e o rei fica exposto depois de exf7+. | O peão de f vai para o centro, e a coluna f se abre.
+P Não deixe passar | ~ e4 | Nxe4 | As brancas ofereceram e4. Pode tomar? | Conte os defensores. | bxc4 = Também joga, mas deixa o centro branco crescer.; exd5 = Abre a coluna e com o rei no meio. | O peão está solto. Depois de ...Nf6 e ...d5 você tem centro e segurança.

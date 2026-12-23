@@ -3,7 +3,7 @@
 // Uso: node scripts/cursos-gerar.cjs <pasta com arvore.json, eco.json, erros.json, exerc.json>
 const fs = require('fs'), path = require('path'), W = path.resolve(process.argv[2]), R = path.resolve(__dirname, '..');
 globalThis.window = globalThis; const { Chess } = require(path.join(W, 'chess.cjs')), J = f => JSON.parse(fs.readFileSync(path.join(W, f), 'utf8'));
-const T = J('arvore.json'), ECO = J('eco.json'), ERR = J('erros.json'), EX = J('exerc.json'), LIN = J('linhas.json'), AEV = J('aulas.json'), AULAS = { ...require('../data/aulas/ler.cjs'), ...require('../data/aulas-abertura.cjs') }, { lances } = require('./cursos-ler.cjs'), C = require('./cursos-ler.cjs')(path.join(R, 'data/aberturas'));
+const T = J('arvore.json'), ECO = J('eco.json'), ERR = J('erros.json'), EX = J('exerc.json'), LIN = J('linhas.json'), AEV = J('aulas.json'), AULAS = { ...require('../data/aulas/ler.cjs'), ...require('../data/aulas-abertura.cjs') }, COMP = require('../data/completos/ler.cjs'), { lances } = require('./cursos-ler.cjs'), C = require('./cursos-ler.cjs')(path.join(R, 'data/aberturas'));
 const K = f => f.split(' ').slice(0, 3).join(' '), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const nf = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.'), pc = x => x.toFixed(x < 10 && x % 1 ? 1 : 0).replace('.', ',');
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
@@ -69,6 +69,13 @@ for (const c of C) {
       return { id: id('i-' + slug(q.t)), k: 'l', title: txt(q.t), side: c.side, ask: 'all', mv }; }) });
     ch.push({ id: 'modelo', title: 'Partidas-modelo', lead: 'Partidas reais comentadas. Nos lances-chave, você joga no lugar do mestre.', it: AU.m.map(q => ({ id: id('m-' + slug(q.t)), k: 'l', title: q.t, who: q.who, tx: txt(q.tx), side: q.side, ask: 'key', mv: lances(q.mv).map(m => { const o = { s: m.s.replace('^', '') }; if (m.s.includes('^')) o.key = 1; if (m.c) o.c = txt(m.c); return o; }) })) });
   }
+  // capítulos aprofundados (data/completos), com a avaliação final do motor em aulas.json
+  for (const h of COMP[c.id] || []) ch.push({ id: h.id, title: txt(h.title), lead: txt(h.lead), it: h.it.map(q => {
+    if (q.k === 'L') { const mv = lances(q.mv); for (const m of mv) if (m.c) m.c = txt(m.c); const cp = AEV[mv.map(m => m.s).join(' ')], L = mv[mv.length - 1], a = cp / 100 * (c.side === 'w' ? 1 : -1);
+      if (cp != null) L.c = (L.c ? L.c + ' ' : '') + (Math.abs(a) < .25 ? 'O motor dá posição igual.' : 'O motor dá ' + (a > 0 ? '+' : '−') + Math.abs(a).toFixed(1).replace('.', ',') + (a > 0 ? ' para você.' : ' contra você' + (a < -.6 ? ': jogável, mas exige precisão.' : ', dentro do normal para esta abertura.')));
+      return { id: id('x-' + slug(q.t)), k: 'l', title: txt(q.t), side: c.side, ask: 'all', mv }; }
+    const f = play(q.de.split(' ')).fen(); if (q.k === 'Q') { const s = parseInt(hash(q.t), 36) % 3, o = [0, 1, 2].map(i => q.o[(i + s) % 3]); return { id: id('xq-' + slug(q.t)), k: 'q', title: q.t, fen: f, flip: c.side === 'b' ? 1 : 0, q: txt(q.q), opts: o.map(txt), a: o.indexOf(q.o[0]), why: txt(q.w) }; }
+    const w = {}; for (const k in q.no) w[k] = txt(q.no[k]); return { id: id('xd-' + slug(q.t)), k: 'p', title: txt(q.t), fen: f, sol: q.sol.split(' ').map(s => ({ s })), goal: txt(q.q), hint: txt(q.d), wrong: w, idea: txt(q.i) }; }) });
   // respostas mais comuns nas partidas reais, com a escolha conferida no motor (linhas.json)
   const vt = new Set(), pr = (LIN[c.id] || []).filter(x => x.cp > -130 || c.id === 'englund').map(x => {
     const g = new Chess(); let nm = '', k0 = K(fen); x.mv.forEach((m, i) => { g.move(m); const e = i >= x.i && ECON.get(K(g.fen())); if (e) nm = e; });
