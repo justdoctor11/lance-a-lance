@@ -129,6 +129,15 @@ Um caminho para cada ritmo, lido só das partidas daquele ritmo (com menos de 8 
 - **Colocar no repertório**: em cada curso de abertura. As linhas entram no treino de repetição espaçada e as posições da abertura substituída saem (`src/adota.js`). Sincroniza entre aparelhos.
 - **Cursos completos**: Índia do Rei, Najdorf, Escocesa (com o Gambito Escocês e o Göring) e Blumenfeld, divididos pelo sistema do adversário (`data/completos/`). Todas as linhas foram conferidas no Stockfish 19.
 
+## Várias contas e seta de voltar (versão 1.6)
+
+- **Várias contas:** Ajustes → Conta reúne uma conta principal e quantas outras quiser, do Chess.com e do Lichess, em qualquer mistura. O app lê só as partidas públicas pelo nome de usuário e nunca pede senha.
+- As partidas das contas ligadas entram juntas em treinos, erros, aberturas, hábitos e estatísticas. O rating segue a conta principal, porque cada site calcula o seu de um jeito. Cada conta pode ser desligada, removida ou promovida a principal.
+- A primeira leitura traz o histórico inteiro, continua de onde parou se a internet cair, e depois busca só as partidas novas. A lista de contas acompanha a sincronização entre aparelhos.
+- A lista de partidas filtra por conta e mostra de qual conta é cada uma. Números ganhou o quadro "Suas contas".
+- **Relógio das partidas:** o tempo de cada lance passou a ser lido nas partidas sincronizadas. As antigas são completadas aos poucos, uma vez por conta.
+- **Seta de voltar do Android:** fecha o que está aberto por cima, depois volta à página anterior na mesma altura da rolagem. No Início, dois toques saem do app. Precisa do APK 1.6.0, instalado por cima do atual, porque a seta é tratada na parte nativa.
+
 ## Jogar online, visual novo e mais insígnias
 
 - **Jogar online**: partidas de verdade pela API pública de tabuleiro do Lichess, com a conta da pessoa. Procurar adversário (a partir de 5+5, regra do Lichess), desafiar um amigo em qualquer ritmo, jogar com o robô do Lichess, receber desafios, pré-lances, escolha da peça na promoção, empate, pedir para voltar o lance, desistir, pedir a vitória quando o adversário some, religar sozinho e revanche. A chave fica só no aparelho, fora da sincronização. O motor do app para durante a partida.

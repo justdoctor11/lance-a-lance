@@ -48,7 +48,7 @@ app.whenReady().then(() => {
   ipcMain.handle('fetchText', async (_e, url) => {
     const host = new URL(url).hostname;
     if (!ALLOWED.includes(host)) throw new Error('host_blocked');
-    const r = await net.fetch(url, { headers: { 'User-Agent': 'LanceALance/1.0 (app pessoal de estudo)', Accept: 'application/json, application/x-chess-pgn, */*' } });
+    const r = await net.fetch(url, { headers: { 'User-Agent': 'LanceALance/1.0 (app pessoal de estudo)', Accept: /^\/api\/games\//.test(new URL(url).pathname) ? 'application/x-chess-pgn' : 'application/json, application/x-chess-pgn, */*' } });
     if (r.status === 404) return Promise.reject(new Error('nouser'));
     if (!r.ok) return Promise.reject(new Error('http_' + r.status));
     return r.text();

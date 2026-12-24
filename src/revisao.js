@@ -42,7 +42,7 @@ function rvSummary(P) {
   const acc = s => '<span class="rvacc ' + s + '">' + sp(P.acc[s], 1) + '</span>', rows = RVK.concat(P.cls.some(c => c.k === 'hard') ? ['hard'] : []);
   labelsTick(P);
   return coachCard(R.k === 'W' ? 'solved' : R.k === 'L' ? 'reveal' : 'turn', R.label.trim(), esc(rvFala(P))) + rvGraph(P) +
-    '<div class="rvt"><div class="rvr nm"><span></span><b>' + esc(S.me) + '</b><i></i><b>' + nm + '</b></div><div class="rvr av"><span></span><b>' + meAv(44) + '</b><i></i><b>' + (g.bot ? '<span class="rvop">' + oppIcon(g.maia ? 'maia' : 'sf', 32) + '</span>' : avatar(g.opp, 44)) + '</b></div><div class="rvr"><span>Precisão</span><b>' + acc(me) + '</b><i></i><b>' + acc(op) + '</b></div><hr>' +
+    '<div class="rvt"><div class="rvr nm"><span></span><b>' + esc(contaMeu(g)) + '</b><i></i><b>' + nm + '</b></div><div class="rvr av"><span></span><b>' + meAv(44) + '</b><i></i><b>' + (g.bot ? '<span class="rvop">' + oppIcon(g.maia ? 'maia' : 'sf', 32) + '</span>' : avatar(g.opp, 44)) + '</b></div><div class="rvr"><span>Precisão</span><b>' + acc(me) + '</b><i></i><b>' + acc(op) + '</b></div><hr>' +
     rows.map(k => '<div class="rvr" style="--c:' + CCOR[k] + '"><span>' + CLS[k].t + '</span><b>' + cnt(me, k) + '</b><i>' + cci(k, 22) + '</i><b>' + cnt(op, k) + '</b></div>').join('') + '<hr>' +
     rvFases(P).map(f => { const x = f.k(me), y = f.k(op), z = k => k ? '<em title="' + CLS[k].t + '">' + cci(k, 22) + '</em>' : '—'; return '<div class="rvr"><span>' + f.t + '</span><b>' + z(x) + '</b><i></i><b>' + z(y) + '</b></div>'; }).join('') + '</div>' +
     '<button type="button" class="b3d rvgo" data-rvgo><b>Começar revisão</b></button>' +

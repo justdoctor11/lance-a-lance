@@ -742,10 +742,12 @@ function guessAction(a) {
 }
 
 /* ---------- dossiê do adversário ---------- */
-async function oppGames(opp) {
+/* o adversário é procurado no site em que vocês se enfrentaram */
+const dosPlat = opp => { const g = S.games.find(x => x.opp.toLowerCase() === opp.toLowerCase()); return g ? contaPlat(g) : S.plat; };
+async function oppGames(opp, plat) {
   const out = [], lo = opp.toLowerCase();
   const plays = pg => { const m = pg.match(/\[White "([^"]*)"\][\s\S]*?\[Black "([^"]*)"\]/) || pg.match(/\[Black "([^"]*)"\][\s\S]*?\[White "([^"]*)"\]/); return !!m && (m[1].toLowerCase() === lo || m[2].toLowerCase() === lo); };
-  if (S.plat === 'chesscom') {
+  if (plat === 'chesscom') {
     const arch = await browserText('https://api.chess.com/pub/player/' + encodeURIComponent(opp.toLowerCase()) + '/games/archives', t => t.includes('"archives"') || /not found|"code"\s*:\s*0/i.test(t));
     const urls = Array.from(new Set(arch.match(/https:\/\/api\.chess\.com\/pub\/player\/[^"\s]+\/games\/\d{4}\/\d{2}/g) || [])).slice(-3).reverse();
     for (const u of urls) {
@@ -753,8 +755,7 @@ async function oppGames(opp) {
       try { const tx = await browserText(u, t => monthOk(t, u)); tx.replace(/"pgn":"((?:[^"\\]|\\.)*)"/g, (_, x) => { try { const pg = JSON.parse('"' + x + '"'); if (!plays(pg)) return ''; const g = pgnToGame(pg, opp); if (g) out.push(g); } catch (e) { /* trecho truncado */ } return ''; }); } catch (e) { /* segue com o que tiver */ }
     }
   } else {
-    const tx = await browserText('https://lichess.org/api/games/user/' + encodeURIComponent(opp) + '?max=200&opening=true', t => t.includes('[Event') || t.trim().length < 400);
-    for (const p of splitPgns(tx)) { if (!plays(p)) continue; const g = pgnToGame(p, opp); if (g) out.push(g); }
+    for (const p of liPgns(await browserText(liUrl(opp, '&max=200'), t => t.includes('[Event') || t.trim().length < 400))) { if (!plays(p)) continue; const g = pgnToGame(p, opp); if (g) out.push(g); }
   }
   return out.sort((a, b) => b.end - a.end);
 }
@@ -796,14 +797,14 @@ function dossierTips(D) {
 }
 async function openDossier(opp) {
   if (!opp) return;
-  const m = $('#dos'); m.hidden = false; $('#dosTitle').textContent = 'Dossiê de ' + opp; $('#dosBody').innerHTML = '<p class="muted">Lendo as partidas públicas de ' + esc(opp) + ' no ' + PLAT[S.plat] + '…</p>';
-  const key = 'dos:' + S.plat + ':' + opp.toLowerCase();
+  const plat = dosPlat(opp), m = $('#dos'); m.hidden = false; $('#dosTitle').textContent = 'Dossiê de ' + opp; $('#dosBody').innerHTML = '<p class="muted">Lendo as partidas públicas de ' + esc(opp) + ' no ' + PLAT[plat] + '…</p>';
+  const key = 'dos:' + plat + ':' + opp.toLowerCase();
   let D = await kv.get(key, null);
   if (!D || Date.now() - D.t > 6 * 3600 * 1000) {
-    try { const gs = await oppGames(opp); if (!gs.length) throw { code: 'nogames' }; D = dossierStats(opp, gs); kv.set(key, D); }
+    try { const gs = await oppGames(opp, plat); if (!gs.length) throw { code: 'nogames' }; D = dossierStats(opp, gs); kv.set(key, D); }
     catch (e) {
       if ($('#dosTitle').textContent !== 'Dossiê de ' + opp) return;
-      $('#dosBody').innerHTML = '<p>' + (e && e.code === 'no_mcp' ? 'O dossiê lê a API pública do ' + PLAT[S.plat] + ' e precisa do app para Windows/Android ou do app Claude para computador.' : 'Não consegui ler as partidas de ' + esc(opp) + ' agora.') + '</p>' + (D ? '<p class="muted">Mostrando a última versão salva.</p>' : '');
+      $('#dosBody').innerHTML = '<p>' + (e && e.code === 'no_mcp' ? 'O dossiê lê a API pública do ' + PLAT[plat] + ' e precisa do app para Windows/Android ou do app Claude para computador.' : 'Não consegui ler as partidas de ' + esc(opp) + ' agora.') + '</p>' + (D ? '<p class="muted">Mostrando a última versão salva.</p>' : '');
       if (!D) return;
     }
   }
@@ -933,7 +934,7 @@ async function makeCard(P) {
   const font = (w, s, mono) => (w + ' ' + s + 'px ' + (mono ? '"Geist Mono",ui-monospace,monospace' : '"Geist",system-ui,sans-serif'));
   x.fillStyle = C.acc; x.font = font(700, 26); x.fillText('LANCE A LANCE', 72, 96);
   x.fillStyle = C.mut; x.font = font(500, 26); x.textAlign = 'right'; x.fillText(tcLabel(g) + ' · ' + dateLabel(g.end, true), W - 72, 96); x.textAlign = 'left';
-  const me = S.me + (g.mR ? ' (' + g.mR + ')' : ''), op = g.opp + (g.oR ? ' (' + g.oR + ')' : '');
+  const mr = g.mR || g.pmR, or = g.oR || g.poR, me = contaMeu(g) + (mr ? ' (' + mr + ')' : ''), op = g.opp + (or ? ' (' + or + ')' : '');
   const fit = (t, w0, maxW) => { let s2 = w0; x.font = font(800, s2); while (x.measureText(t).width > maxW && s2 > 26) { s2 -= 2; x.font = font(800, s2); } };
   const wN = g.c === 'w' ? me : op, bN = g.c === 'w' ? op : me;
   x.fillStyle = C.ink; fit(wN, 50, W - 144); x.fillText(wN, 72, 172);

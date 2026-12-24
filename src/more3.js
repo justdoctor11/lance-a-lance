@@ -458,9 +458,10 @@ async function gsMerge(files) {
       let o; try { o = JSON.parse(txt); } catch (e) { continue; } if (o && Array.isArray(o.c)) got.bib += bibMergeCourses(o.c);
     } else if (/^lal-partidas-.+-\d+\.json$/.test(name)) {
       let o; try { o = JSON.parse(txt); } catch (e) { continue; } if (!o || !o.key || !Array.isArray(o.g)) continue;
+      if (store.get('acctX', {})[o.key.slice(6)] && !contaDe(o.key.slice(6)) && o.key !== 'games:' + acctKey()) continue; // conta que a pessoa tirou do app
       const local = MEM.games[o.key] || (MEM.games[o.key] = await kv.get(o.key, [])); const ids = new Set(local.map(g => g.id)); let add = 0;
       for (const g of o.g) if (g && g.id && !ids.has(g.id)) { local.push(g); ids.add(g.id); add++; }
-      if (add) { local.sort((a, b) => b.end - a.end); await kv.set(o.key, local); got.games += o.key === 'games:' + acctKey() ? add : 0; }
+      if (add) { local.sort((a, b) => b.end - a.end); await kv.set(o.key, local); got.games += o.key === 'games:' + acctKey() || contasOn().some(a => 'games:' + acctKeyOf(a) === o.key) ? add : 0; }
     }
   }
   if (got.an) await kv.set('an', MEM.an);
@@ -490,7 +491,7 @@ async function gsSync(manual) {
     const files = gist.files || {}, got = await gsMerge(files);
     if (got.acct) { await switchAccount(got.acct.me, got.acct.plat); store.set('meT', got.acct.t); }
     if (got.bib && S.view === 'biblioteca' && S.bib && S.bib.pg !== 'play') bibRender();
-    if (got.an || got.games || got.prefs) { loadData(); TRAIN = null; for (const P of PREP.values()) if (!P.evs && S.an[P.g.id]) attachAnalysis(P); for (const v in VKEY) delete VKEY[v]; if ($('#sync').hidden && S.view !== 'arena') showView(S.view); }
+    if (got.an || got.games || got.prefs) { await hydrateLinked(); loadData(); TRAIN = null; for (const P of PREP.values()) if (!P.evs && S.an[P.g.id]) attachAnalysis(P); for (const v in VKEY) delete VKEY[v]; if ($('#sync').hidden && S.view !== 'arena') showView(S.view); }
     await gsPush(id, new Set(Object.keys(files)));
     store.set('gsLast', Date.now());
     const parts = []; if (got.games) parts.push(got.games + ' partida' + (got.games > 1 ? 's' : '')); if (got.an) parts.push(got.an + ' análise' + (got.an > 1 ? 's' : ''));

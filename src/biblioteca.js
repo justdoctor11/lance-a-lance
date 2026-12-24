@@ -1153,13 +1153,13 @@ function bibFromPgn(text, o) {
   if (!games.length) throw { code: 'empty' };
   const h0 = games[0].h || {};
   const c = bnewCourse({ title: o.title || h0.StudyName || (games.length === 1 && h0.Event && h0.Event !== '?' ? h0.Event : '') || 'Curso importado', sub: o.sub || '', src: o.src || 'pgn', blurb: o.blurb || '' });
-  const me = String(S.me || '').toLowerCase();
+  const me = String(S.me || '').toLowerCase(), eus = contasOutras().map(a => a.u.toLowerCase()).concat(me);
   let lines = 0, bad = 0;
   games.forEach((g, gi) => {
     if (!PGNLIB.legalize(g, Chess)) bad++;
     const h = g.h, orient = String(h.Orientation || '').toLowerCase();
     let side = o.side;
-    if (side === 'auto' || side == null) side = orient === 'black' ? 'b' : orient === 'white' ? 'w' : String(h.Black || '').toLowerCase() === me && me ? 'b' : 'w';
+    if (side === 'auto' || side == null) side = orient === 'black' ? 'b' : orient === 'white' ? 'w' : h.Black && eus.includes(String(h.Black).toLowerCase()) ? 'b' : 'w';
     const title = (h.ChapterName || (h.White && h.White !== '?' && h.Black && h.Black !== '?' ? h.White + ' × ' + h.Black : '') || (h.Event && h.Event !== '?' && games.length > 1 ? h.Event : '') || (games.length > 1 ? 'Capítulo ' + (gi + 1) : c.title)).slice(0, 140);
     const ch = { id: 'h' + gi, title, it: [] };
     const rc = PGNLIB.shapes(g.root.c);

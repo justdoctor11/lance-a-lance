@@ -720,22 +720,10 @@ function acctNote() {
   const L = store.get('accts', []); if (L.some(a => acctKeyOf(a) === acctKey())) return;
   L.push({ p: S.plat, u: S.me }); store.set('accts', L);
 }
-function linkedAccts() { return store.get('accts', []).filter(a => acctKeyOf(a) !== acctKey()); }
 async function hydrateLinked() {
   let changed = false;
-  for (const a of linkedAccts()) { const k = 'games:' + acctKeyOf(a); if (!MEM.games[k]) { MEM.games[k] = await kv.get(k, []); changed = true; } }
+  for (const a of contasOutras()) { const k = 'games:' + acctKeyOf(a); if (!MEM.games[k]) { MEM.games[k] = await kv.get(k, []); changed = true; } }
   return changed;
-}
-function acctsHtml() {
-  const L = store.get('accts', []), comb = store.get('combine', false);
-  if (!L.length) return '<p class="muted">Sincronize uma conta para começar.</p>';
-  let h = '<div class="stack" style="gap:6px">' + L.map((a, i) => {
-    const main = acctKeyOf(a) === acctKey(), arr = MEM.games['games:' + acctKeyOf(a)], cnt = main ? S.games.filter(g => !g.pf).length : arr ? arr.length : null;
-    return '<div class="ac-acct' + (main ? ' on' : '') + '"><span class="stack" style="gap:1px;min-width:0"><b>' + esc(a.u) + '</b><span class="muted">' + PLAT[a.p] + (cnt != null ? ' · ' + cnt.toLocaleString('pt-BR') + ' partidas' : '') + '</span></span>' + (main ? '<span class="tag plain">principal</span>' : '<button class="btn small" type="button" data-acacct="main:' + i + '">Tornar principal</button><button class="ac-x" type="button" data-acacct="del:' + i + '" aria-label="Tirar ' + esc(a.u) + ' da lista">×</button>') + '</div>';
-  }).join('') + '</div>';
-  h += L.length > 1 ? '<label class="ac-sw"><input type="checkbox" data-accomb' + (comb ? ' checked' : '') + '><span>Juntar as partidas de todas as contas nas estatísticas, treinos e conquistas</span></label><p class="muted" style="font-size:12.5px">Os gráficos de rating continuam só com a conta principal: ratings de sites diferentes não se comparam. A sincronização automática segue a conta principal.</p>' : '<p class="muted" style="font-size:13px">Joga também no ' + (S.plat === 'lichess' ? 'Chess.com' : 'Lichess') + '? Sincronize essa conta e depois volte para a principal: o app junta as duas aqui.</p>';
-  h += '<div class="vxacts"><button class="btn small" type="button" data-acacct="add">Adicionar conta</button></div>';
-  return h;
 }
 
 /* ---------- a aba ---------- */
@@ -768,7 +756,7 @@ function acToolsHtml() {
       (busy ? '<p class="muted" style="font-size:13px">Analisando em segundo plano' + (ANALYZING.size ? '…' : ': momentos críticos…') + ' Pode continuar usando o app.</p>' : '') +
       '<div class="vxacts">' + (left > 0 ? '<button class="btn small" type="button" data-acq="20"' + (busy ? ' disabled' : '') + '>Analisar mais ' + Math.min(20, left) + '</button>' + (left > 20 ? '<button class="btn small" type="button" data-acq="60"' + (busy ? ' disabled' : '') + '>Mais ' + Math.min(60, left) + '</button>' : '') : '') + '<button class="btn small" type="button" data-crit-bulk' + (busy ? ' disabled' : '') + '>Momentos críticos (30)</button></div>' +
       (left > 0 ? '<p class="muted" style="font-size:12.5px">Cada partida leva uns 15 a 20 segundos neste aparelho.</p>' : '') + '</section>' +
-    '<section class="card pad stack ac-tool"><span class="label">Contas</span>' + acctsHtml() + '</section></div>';
+    '<section class="card pad stack ac-tool"><span class="label">Contas</span>' + contasHtml() + '</section></div>';
 }
 let ACPOLL = 0;
 function renderAcademia() {
@@ -786,8 +774,6 @@ function renderAcademia() {
     '<section class="stack" style="gap:10px"><h2 class="st-group">Aulas</h2>' + acAulasHtml() + '</section>' +
     '<section class="stack" style="gap:10px"><h2 class="st-group">Você e o seu nível</h2><div class="card pad stack" style="gap:12px">' + levelHtml() + '</div></section>' +
     '<section class="stack" style="gap:10px"><h2 class="st-group">Ferramentas</h2>' + acToolsHtml() + '</section>';
-  if (store.get('combine', false)) hydrateLinked().then(ch => { if (ch && S.view === 'academia' && !S.acPane) { loadData(); renderAcademia(); } });
-  else if (linkedAccts().some(a => !MEM.games['games:' + acctKeyOf(a)])) hydrateLinked().then(ch => { if (ch && S.view === 'academia' && !S.acPane) renderAcademia(); });
   acPoll();
 }
 function acPoll() {
@@ -810,15 +796,4 @@ document.addEventListener('click', e => {
     if (k === 'share') return saveText(name, txt, true);
   }
   const q = t.closest('[data-acq]'); if (q) { analyzeLatest(+q.dataset.acq); setTimeout(() => { if (S.view === 'academia') renderAcademia(); }, 300); return; }
-  const ac = t.closest('[data-acacct]'); if (ac) {
-    const [k, i] = ac.dataset.acacct.split(':'), L = store.get('accts', []);
-    if (k === 'add') { openSync(); return; }
-    if (k === 'del') { L.splice(+i, 1); store.set('accts', L); if (store.get('combine', false)) loadData(); renderAcademia(); return; }
-    if (k === 'main') { const a = L[+i]; if (!a) return; ac.disabled = true; switchAccount(a.u, a.p).then(() => { toast('Conta principal: ' + a.u + ' · ' + PLAT[a.p]); if (S.view === 'academia') renderAcademia(); }); return; }
-  }
-});
-document.addEventListener('change', e => {
-  if (!e.target.matches('[data-accomb]')) return;
-  store.set('combine', e.target.checked);
-  hydrateLinked().then(() => { loadData(); TRAIN = null; badgeSoon(); renderAcademia(); toast(e.target.checked ? 'Partidas das contas juntadas' : 'Só a conta principal'); });
 });
