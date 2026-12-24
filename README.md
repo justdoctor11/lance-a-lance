@@ -131,6 +131,7 @@ Um caminho para cada ritmo, lido só das partidas daquele ritmo (com menos de 8 
 
 ## Várias contas e seta de voltar (versão 1.6)
 
+- **Barra do celular:** Repertório e Exercícios ganharam botão próprio na barra de baixo, com os mesmos ícones do computador. São sete botões do mesmo tamanho.
 - **Várias contas:** Ajustes → Conta reúne uma conta principal e quantas outras quiser, do Chess.com e do Lichess, em qualquer mistura. O app lê só as partidas públicas pelo nome de usuário e nunca pede senha.
 - As partidas das contas ligadas entram juntas em treinos, erros, aberturas, hábitos e estatísticas. O rating segue a conta principal, porque cada site calcula o seu de um jeito. Cada conta pode ser desligada, removida ou promovida a principal.
 - A primeira leitura traz o histórico inteiro, continua de onde parou se a internet cair, e depois busca só as partidas novas. A lista de contas acompanha a sincronização entre aparelhos.

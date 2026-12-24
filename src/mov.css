@@ -52,9 +52,9 @@
 @media (min-width:700px){.msheet{animation:dentra .16s var(--ez-out);border-radius:20px}.menu.out .msheet{animation:dsai .12s ease-in forwards}.menu.out{animation-duration:.12s}@keyframes dentra{from{opacity:0;transform:scale(.96) translateY(6px)}}@keyframes dsai{to{opacity:0;transform:scale(.97)}}}
 
 /* barra de baixo: o destaque acende em 100 ms; o conteúdo troca na hora */
-.bnav{width:min(371px,calc(100vw - 40px));box-shadow:0 10px 26px rgba(0,0,0,.28);backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--barra)}
+.bnav{width:min(392px,calc(100vw - 20px));box-shadow:0 10px 26px rgba(0,0,0,.28);backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--barra)}
 :root{--barra:#fafafc}:root[data-theme="dark"]{--barra:#242429}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--barra:#242429}}:root[data-oled]{--barra:#17171b}
-.bnav a{transition:background-color .1s,transform .1s}.bnav a:active{transform:scale(.94)}
+.bnav a{min-width:0;transition:background-color .1s,transform .1s}.bnav a svg{width:24px;height:24px}.bnav a:active{transform:scale(.94)}
 :root:not([data-glass="off"]) .bnav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--barra)}
 
 /* avisos */
