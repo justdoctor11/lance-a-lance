@@ -16,8 +16,10 @@ function repAdota(c, on) {
   store.set('repAb', o); cloudPrefsPush(); return repBuild();
 }
 /* posição -> lance adotado. A abertura adotada por último e a primeira linha dela mandam; onde duas linhas discordam, a segunda para */
+let RAM = null, RAMK = '';
 function repAbMapa() {
-  const M = new Map(); for (const [id, x] of repAbOn()) for (const L of x.L) {
+  const K = repAbK(); if (RAM && RAMK === K) return RAM; RAMK = K;
+  const M = RAM = new Map(); for (const [id, x] of repAbOn()) for (const L of x.L) {
     const g = new Chess(), path = []; let prev = null; for (let i = 0; i < L.length; i++) {
       const fen = g.fen(), meu = g.turn() === x.c, k = x.c + '|' + posKey(fen); let m = null; if (meu && M.has(k) && M.get(k).san !== L[i]) break; try { m = g.move(L[i]); } catch (e) { m = null; } if (!m) break;
       if (meu && i && !M.has(k)) M.set(k, { key: k, c: x.c, fen, ply: i, path: path.slice(), last: prev, san: m.san, uci: m.from + m.to + (m.promotion || ''), id, nome: x.n }); path.push(m.san); prev = [m.from, m.to];

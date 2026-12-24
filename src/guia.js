@@ -165,7 +165,7 @@ const guiaPor = k => { const D = guiaData(); return k === 'furo' ? (D && D.furo 
 /* ---------- os passos de cada área ---------- */
 function guiaDia() { const k = dayKey(new Date()), d = store.get('guiaD', {}); return d.k === k ? d : { k, c: {} }; }
 function guiaMark(a, st) {
-  const d = guiaDia(), c = d.c[a] = d.c[a] || {}; c[st] = (c[st] || 0) + 1; store.set('guiaD', d);
+  const d = guiaDia(), c = d.c[a] = d.c[a] || {}; c[st] = (c[st] || 0) + 1; store.set('guiaD', d); act('guia'); badgeSoon();
   if (st === 'mine' && c.mine === 3) { const x = guiaPasso(a); setTimeout(() => toast('Passo feito em ' + GUIA[a].t + (x ? '. O próximo está no Guia: ' + x.t.toLowerCase() : '')), 900); }
 }
 function guiaTemas(k) { const x = guiaArea(k), th = [...new Set(x.th.concat(GUIA[k].th))].slice(0, 4), n = [4, 3, 2, 1]; return th.map((t, i) => [t, th.length === 2 ? 5 : th.length === 3 ? [4, 3, 3][i] : n[i]]); }

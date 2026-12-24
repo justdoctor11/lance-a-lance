@@ -22,3 +22,5 @@ carteirinha (carteira/pontos-*.svg) foram geradas a partir das peças da pasta c
 Os tabuleiros vivos: efeitos/motores.js e efeitos/boardFx.css são o código dos efeitos (com pequenos ajustes de desempenho e de
 endereço); efeitos/lista.json diz o tamanho e a conferência de cada textura e som. Esses arquivos ficam em vendor/whitepawn-efeitos
 e o aplicativo baixa só os do tabuleiro em uso.
+
+A pasta resultado traz o rei animado do fim de partida; sons/resultado e sons/relogio trazem os sons do resultado e do relógio.

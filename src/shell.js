@@ -32,7 +32,7 @@ function shellNav(v, nv) {
 function shellShow(v) {
   if (v !== 'arena') S.jr = null;
   shellNav(v, v === 'arena' ? (S.arena && ARX[S.arena.kind] ? (ARX[S.arena.kind].nav ? ARX[S.arena.kind].nav() : 'academia') : S.arena && S.arena.kind === 'rep' ? 'repertorio' : S.jr || (S.arena && S.arena.kind === 'bot') ? 'inicio' : 'treino') : v);
-  if (v === 'arena' && S.arena) $('#topT').textContent = S.jr || S.arena.jr != null ? 'Jornada' : S.arena.kind === 'bot' ? 'Partida' : 'Treino';
+  if (v === 'arena' && S.arena) $('#topT').textContent = S.jr || S.arena.jr != null ? 'Jornada' : S.arena.kind === 'bot' ? 'Partida' : S.arena.kind === 'online' ? 'Partida online' : 'Treino';
   shellRender(v);
 }
 function shellRender(v) {
@@ -59,8 +59,31 @@ const SHELLV = { rota: 1, guia: 1, ficha: 1, todos: 1, inicio: 1, descobrir: 1, 
 function paintMe() { $$('[data-me]').forEach(el => { const h = meAv(+el.dataset.me || 28); if (el.__h !== h) { el.innerHTML = h; el.__h = h; } }); }
 
 /* ---------- folha de opções (menus, seletores) ---------- */
-function sheet(html, cls) { const m = $('#menu'); $('#menuIn').className = 'msheet ' + (cls || ''); $('#menuIn').innerHTML = '<span class="mgrab" aria-hidden="true"></span>' + html; m.hidden = false; const f = $('#menuIn').querySelector('button,input,a'); if (f && matchMedia('(pointer:fine)').matches) f.focus({ preventScroll: true }); }
-function closeSheet() { $('#menu').hidden = true; $('#menuIn').innerHTML = ''; }
+let SHTM = 0;
+function sheet(html, cls) { const m = $('#menu'); clearTimeout(SHTM); m.classList.remove('out'); $('#menuIn').style.transform = ''; $('#menuIn').className = 'msheet ' + (cls || ''); $('#menuIn').innerHTML = '<span class="mgrab" aria-hidden="true"></span>' + html; m.hidden = false; const f = $('#menuIn').querySelector('button,input,a'); if (f && matchMedia('(pointer:fine)').matches) f.focus({ preventScroll: true }); }
+/* a folha desce antes de sumir; quem abrir outra no meio do caminho aproveita a mesma */
+function closeSheet() {
+  const m = $('#menu'); if (m.hidden || m.classList.contains('out')) return;
+  const fim = () => { m.hidden = true; m.classList.remove('out'); $('#menuIn').innerHTML = ''; $('#menuIn').style.transform = ''; };
+  clearTimeout(SHTM); if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { fim(); return; }
+  m.classList.add('out'); SHTM = setTimeout(fim, 200);
+}
+/* puxar a folha para baixo com o dedo fecha */
+{
+  const el = $('#menuIn'); let d = null;
+  el.addEventListener('touchstart', e => { d = e.touches.length === 1 && innerWidth < 700 && el.scrollTop <= 0 && !e.target.closest('input,select,textarea,[data-noswipe]') ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: performance.now(), on: 0, dy: 0 } : null; }, { passive: true });
+  el.addEventListener('touchmove', e => {
+    if (!d) return; const dy = e.touches[0].clientY - d.y, dx = e.touches[0].clientX - d.x;
+    if (!d.on) { if (dy < 6) { if (dy < -4) d = null; return; } if (Math.abs(dx) > dy) { d = null; return; } d.on = 1; el.style.animation = 'none'; el.style.transition = 'none'; }
+    if (e.cancelable) e.preventDefault(); d.dy = Math.max(0, dy); el.style.transform = 'translateY(' + d.dy + 'px)';
+  }, { passive: false });
+  const solta = () => {
+    if (!d || !d.on) { d = null; return; } const v = d.dy / Math.max(1, performance.now() - d.t), go = d.dy > el.offsetHeight * .35 || (d.dy > 40 && v > .5); d = null;
+    el.style.transition = 'transform .2s cubic-bezier(0,0,.2,1)'; el.style.transform = go ? 'translateY(100%)' : ''; setTimeout(() => { el.style.transition = ''; }, 210);
+    if (go) { const m = $('#menu'); m.classList.add('out'); clearTimeout(SHTM); SHTM = setTimeout(() => { m.hidden = true; m.classList.remove('out'); el.innerHTML = ''; el.style.transform = ''; el.style.animation = ''; }, 200); } else setTimeout(() => { if ($('#menu').hidden) el.style.animation = ''; }, 260);
+  };
+  el.addEventListener('touchend', solta, { passive: true }); el.addEventListener('touchcancel', solta, { passive: true });
+}
 const optRow = (attr, t, d, on, ic) => '<button type="button" class="mopt" ' + attr + (on ? ' aria-pressed="true"' : '') + '>' + (ic ? '<span class="mopt-i">' + ic + '</span>' : '') + '<span class="mopt-t"><b>' + t + '</b>' + (d ? '<span>' + d + '</span>' : '') + '</span>' + (on ? li('check', 20, 2) : '') + '</button>';
 
 /* ---------- moedas, pacotes e itens ---------- */
@@ -317,7 +340,7 @@ function renderInicio() {
   const el = $('#inMain'), jr = jrState(), st = streakDays(), T = badgeTotals(store.get('bdg', {}));
   const B = RDL[jr.b], left = 6 - jr.s, upd = UPD.kind === 'app' || UPD.kind === 'shell', g = S.games[0], J = dpzInfo();
   el.innerHTML = casaBar(st) + (upd && !S.updHide ? '<div class="updcard">' + LOGO(34) + '<span><b>Versão nova</b><span>' + (UPD.kind === 'app' ? 'Já baixada, pronta para abrir' : 'Instalador ' + esc(UPD.ver) + ' baixado') + '</span></span><button type="button" class="wbtn" data-upd="' + (UPD.kind === 'app' ? 'reload' : 'shell') + '">Atualizar</button><button type="button" class="xbtn" data-updhide aria-label="Agora não">' + li('x', 20) + '</button></div>' : '') +
-    casaHero(rankName(T.rank)) + '<div class="incols two"><div class="inA2"><div class="in4"><div class="jcard"><a class="jmap" href="#jornada" aria-label="Abrir a jornada">' + rdCard(jr.b, B.steps, jr.s) + '</a><span class="jchip">' + jchip() + '</span><span class="jhearts">' + hearts(jr.h) + '</span><a class="b3d white" href="#jornada"><b>' + (jr.n ? 'Seguir caminho' : 'Começar a jornada') + '</b><span>' + (jr.n >= RDEND ? 'Todas as terras conquistadas' : esc(B.t) + ', ' + (left === 1 ? 'falta 1 passo' : 'faltam ' + left + ' passos')) + '</span></a></div></div><div class="in5"><section class="pcard daily"><button type="button" class="dl-h" data-daily>' + ic3('pergaminho', 56) + '<span><b>Exercício do dia</b><span>' + esc(J.t) + '</span></span>' + (J.done ? '<em class="okk">' + li('check', 20, 2.200) + '</em>' : li('seta', 24)) + '</button><div class="dl-l">' + J.days.map((d, i) => (i ? '<i class="dl-w' + (J.days[i - 1].ok ? ' on' : '') + '"></i>' : '') + '<span class="dl-d' + (d.ok ? ' ok' : '') + (d.today ? ' now' : '') + '"><span>' + (i === 2 ? ic3('pacote', 46) : d.ok || d.today ? ic3('fogo', 26) : '') + '</span>' + d.t + '</span>').join('') + '</div></section></div></div><div class="inB2"><div class="in3">' + rotaCard() + '</div><div class="in7">' + casaRating() + '</div><div class="in6 plist card2">' + [g && ['data-open="' + g.id + '"', '<span class="res ' + resultOf(g).k + '">' + resultOf(g).short + '</span>', 'Revisar a última partida', 'vs ' + esc(g.opp) + ' · ' + dateLabel(g.end)], ['href="#todos"', li('grade', 24), 'Todos os treinos', 'Jogar, academia, análise e mais']].filter(Boolean).map(x => '<' + (x[0][0] === 'h' ? 'a' : 'button type="button"') + ' class="prow" ' + x[0] + '><span class="pic">' + x[1] + '</span><span class="prow-t"><b>' + x[2] + '</b><span>' + x[3] + '</span></span>' + li('seta', 22) + '</' + (x[0][0] === 'h' ? 'a' : 'button') + '>').join('') + '</div></div></div>' + casaSemana();
+    casaHero(rankName(T.rank)) + '<div class="incols two"><div class="inA2"><div class="in4"><div class="jcard"><a class="jmap" href="#jornada" aria-label="Abrir a jornada">' + rdCard(jr.b, B.steps, jr.s) + '</a><span class="jchip">' + jchip() + '</span><span class="jhearts">' + hearts(jr.h) + '</span><a class="b3d white" href="#jornada"><b>' + (jr.n ? 'Seguir caminho' : 'Começar a jornada') + '</b><span>' + (jr.n >= RDEND ? 'Todas as terras conquistadas' : esc(B.t) + ', ' + (left === 1 ? 'falta 1 passo' : 'faltam ' + left + ' passos')) + '</span></a></div></div><div class="in8">' + casaAtalhos() + '</div><div class="in9" id="onCard">' + onCard() + '</div><div class="in5"><section class="pcard daily"><button type="button" class="dl-h" data-daily>' + ic3('pergaminho', 56) + '<span><b>Exercício do dia</b><span>' + esc(J.t) + '</span></span>' + (J.done ? '<em class="okk">' + li('check', 20, 2.200) + '</em>' : li('seta', 24)) + '</button><div class="dl-l">' + J.days.map((d, i) => (i ? '<i class="dl-w' + (J.days[i - 1].ok ? ' on' : '') + '"></i>' : '') + '<span class="dl-d' + (d.ok ? ' ok' : '') + (d.today ? ' now' : '') + '"><span>' + (i === 2 ? ic3('pacote', 46) : d.ok || d.today ? ic3('fogo', 26) : '') + '</span>' + d.t + '</span>').join('') + '</div></section></div></div><div class="inB2"><div class="in3">' + rotaCard() + '</div><div class="in7">' + casaRating() + '</div><div class="in6 plist card2">' + [g && ['data-open="' + g.id + '"', '<span class="res ' + resultOf(g).k + '">' + resultOf(g).short + '</span>', 'Revisar a última partida', 'vs ' + esc(g.opp) + ' · ' + dateLabel(g.end)], ['href="#todos"', li('grade', 24), 'Todos os treinos', 'Jogar, academia, análise e mais']].filter(Boolean).map(x => '<' + (x[0][0] === 'h' ? 'a' : 'button type="button"') + ' class="prow" ' + x[0] + '><span class="pic">' + x[1] + '</span><span class="prow-t"><b>' + x[2] + '</b><span>' + x[3] + '</span></span>' + li('seta', 22) + '</' + (x[0][0] === 'h' ? 'a' : 'button') + '>').join('') + '</div></div></div>' + casaSemana();
 }
 const LOGO = s => '<img class="logo" src="@ICONE@" width="' + s + '" height="' + s + '" alt="">';
 const hearts = n => [0, 1, 2].map(i => '<svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.500C5 15 1.500 11.500 1.500 7.200A5.200 5.200 0 0 1 12 5a5.200 5.200 0 0 1 10.500 2.200c0 4.300-3.500 7.800-10.500 13.300z" fill="' + (i < n ? '#f0625f' : 'rgba(255,255,255,.16)') + '"/>' + (i < n ? '<path d="M5 7a3 3 0 0 1 2.500-2.600" stroke="#fff" stroke-width="1.800" stroke-linecap="round" opacity=".6" fill="none"/>' : '') + '</svg>').join('');
@@ -399,7 +422,7 @@ function dbList() {
   if (q) { const L = S.games.filter(g => norm(g.opp + ' ' + opName(g)).includes(q)); return '<p class="dbn">' + plN(L.length, 'partida encontrada', 'partidas encontradas') + '</p><div class="plist">' + L.slice(0, 60).map(g => { const R = resultOf(g); return row('data-open="' + g.id + '"', '<span class="res ' + R.k + '">' + R.short + '</span>', 'vs ' + esc(g.opp), esc(opName(g)) + ' · ' + dateLabel(g.end, true)); }).join('') + '</div>'; }
   if (DBTAB === 'opp') { const L = topOpp(80); return L.length ? '<div class="plist">' + L.map(oppRow).join('') + '</div>' : emptyHtml('pawn', 'Nenhum adversário ainda', 'Sincronize as suas partidas.'); }
   const n = k => k === 'all' ? S.games.length : k === 'todo' ? S.games.filter(g => !S.an[g.id]).length : k === 'blitz' || k === 'rapid' ? S.games.filter(g => g.tc === k).length : S.games.filter(g => resultOf(g).k === k).length;
-  return '<div class="plist">' + DBC.map(c => row('href="#partidas/' + c[0] + '"', li(c[2], 25), c[1], plN(n(c[0]), 'partida', 'partidas'), S.filter === c[0])).join('') + row('data-botgames', li('cerebro', 25), 'Contra o computador', plN(BOTG.length, 'partida', 'partidas')) + row('href="#stats"', li('grafico', 25), 'Números', 'Aberturas, fases, relógio e recordes') + row('href="#mesa/gravador"', li('mais', 25), 'Gravar uma partida', 'Anote lance a lance ou cole um PGN') + '</div>';
+  return '<div class="plist">' + DBC.map(c => row('href="#partidas/' + c[0] + '"', li(c[2], 25), c[1], plN(n(c[0]), 'partida', 'partidas'), S.filter === c[0])).join('') + row('data-botgames', li('cerebro', 25), 'Jogadas no app', plN(BOTG.length, 'partida', 'partidas')) + row('href="#stats"', li('grafico', 25), 'Números', 'Aberturas, fases, relógio e recordes') + row('href="#mesa/gravador"', li('mais', 25), 'Gravar uma partida', 'Anote lance a lance ou cole um PGN') + '</div>';
 }
 
 /* ============================================================
@@ -439,9 +462,10 @@ function idCard(png) {
 }
 let PFB = null;
 /* um quadradinho por dia, mais verde quanto mais exercícios */
+const HFD = new Intl.DateTimeFormat('pt-BR'), HFM = new Intl.DateTimeFormat('pt-BR', { month: 'short' });
 function heat(d) {
   const t = new Date(), st = new Date(t); st.setDate(st.getDate() - 7 * 52 - (st.getDay() + 6) % 7); let h = '', n = 0, dias = 0, ms = '', last = -1;
-  for (let i = 0, x = new Date(st); x <= t; i++, x.setDate(x.getDate() + 1)) { const v = d[dayKey(x)] || 0; n += v; if (v) dias++; h += '<i class="q' + (v ? Math.min(4, 1 + Math.floor(v / 5)) : 0) + '" title="' + x.toLocaleDateString('pt-BR') + ': ' + plN(v, 'exercício', 'exercícios') + '"></i>'; if (i % 7 === 0 && x.getMonth() !== last && x.getDate() <= 7) { last = x.getMonth(); ms += '<span style="grid-column:' + (i / 7 + 1) + '">' + x.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '') + '</span>'; } }
+  for (let i = 0, x = new Date(st); x <= t; i++, x.setDate(x.getDate() + 1)) { const v = d[dayKey(x)] || 0; n += v; if (v) dias++; h += '<i class="q' + (v ? Math.min(4, 1 + Math.floor(v / 5)) : 0) + '" title="' + HFD.format(x) + ': ' + plN(v, 'exercício', 'exercícios') + '"></i>'; if (i % 7 === 0 && x.getMonth() !== last && x.getDate() <= 7) { last = x.getMonth(); ms += '<span style="grid-column:' + (i / 7 + 1) + '">' + HFM.format(x).replace('.', '') + '</span>'; } }
   return '<div class="heat"><div class="heat-in" data-noswipe><div class="heat-m">' + ms + '</div><div class="heat-g">' + h + '</div></div><p><b>' + n.toLocaleString('pt-BR') + '</b> exercícios em <b>' + dias + '</b> dias · <b>' + streakDays() + '</b> seguidos agora</p></div>';
 }
 function renderPerfil() {
@@ -456,7 +480,8 @@ function renderPerfil() {
     '<a class="rowpill" href="#conquistas">' + ic3('coroa', 50) + '<span><b>Conquistas</b><span>' + got.length + ' de ' + BADGES.length + ' insígnias</span></span>' + li('seta', 24) + '</a></div></div>' +
     '<h2 class="capt">Seu ano</h2>' + heat(xs) +
     '<h2 class="capt" id="invH">Inventário <span>' + plN(own.length + got.length + (packs ? 1 : 0), 'item', 'itens') + '</span></h2><div class="invg">' + (packs ? cell('data-pack', ic3('pacote', 76), 'Pacote', packs > 1 ? packs + ' para abrir' : 'Pronto para abrir') : '') + own.map(x => cell('data-equip="' + x.id + '"', itemArt(x, 76), esc(x.t), isEq(x) ? 'Em uso' : isWp(x) ? '<i style="color:' + RC[x.r] + '">' + x.r + '</i>' : 'Tocar para usar')).join('') + got.map(b => cell('href="#conquistas"', badgeSvg(b.id, B[b.id].l, 74), esc(b.t), bTierName(b, B[b.id].l))).join('') + miss.slice(0, Math.max(3, 12 - own.length)).map(b => cell('href="#conquistas"', badgeSvg(b.id, 0, 74), esc(b.t), 'Ainda não', 1)).join('') + '</div>';
-  const bx = $('#pfBoard'); PFB = new Board(bx); PFB.setPosition(START, false); const ht = $('.heat-in'); if (ht) ht.scrollLeft = 9999;
+  // tabuleiro e calendário entram no quadro seguinte: a tela aparece antes
+  requestAnimationFrame(() => { const bx = $('#pfBoard'); if (!bx) return; PFB = new Board(bx); PFB.setPosition(START, false); const ht = $('.heat-in'); if (ht) ht.scrollLeft = 9999; });
 }
 async function shareId() {
   const svg = idCard(true); let bl = null;
@@ -596,7 +621,7 @@ document.addEventListener('change', e => { if (e.target.id === 'colNote') { cons
 /* atalhos: G e depois E, D, J, M, P, R ou X */
 let GKEY = 0;
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !$('#menu').hidden) { closeSheet(); return; }
+  if (e.key === 'Escape' && !$('#menu').hidden && !$('#menu').classList.contains('out')) { closeSheet(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey || (e.target.closest && e.target.closest('input,textarea,select'))) return;
   if (S.view === 'mesa' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { mesaStep(e.key === 'ArrowLeft' ? -1 : 1); return; }
   if (S.view === 'relogio' && e.key === ' ') { e.preventDefault(); clkTap(CK.run || 'w'); return; }

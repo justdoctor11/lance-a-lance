@@ -129,6 +129,14 @@ Um caminho para cada ritmo, lido só das partidas daquele ritmo (com menos de 8 
 - **Colocar no repertório**: em cada curso de abertura. As linhas entram no treino de repetição espaçada e as posições da abertura substituída saem (`src/adota.js`). Sincroniza entre aparelhos.
 - **Cursos completos**: Índia do Rei, Najdorf, Escocesa (com o Gambito Escocês e o Göring) e Blumenfeld, divididos pelo sistema do adversário (`data/completos/`). Todas as linhas foram conferidas no Stockfish 19.
 
+## Jogar online, visual novo e mais insígnias
+
+- **Jogar online**: partidas de verdade pela API pública de tabuleiro do Lichess, com a conta da pessoa. Procurar adversário (a partir de 5+5, regra do Lichess), desafiar um amigo em qualquer ritmo, jogar com o robô do Lichess, receber desafios, pré-lances, escolha da peça na promoção, empate, pedir para voltar o lance, desistir, pedir a vitória quando o adversário some, religar sozinho e revanche. A chave fica só no aparelho, fora da sincronização. O motor do app para durante a partida.
+- O Chess.com não oferece jogo por outros aplicativos, então essa opção abre a página do site.
+- **Visual e movimento** refeitos pelas medidas do WhitePawn 2.17: botões com altura, folhas que se puxam para baixo, quadrados de ação, cartões e barra.
+- **Insígnias** de cursos, fundamentos e padrões (`src/insignias.js`). As de padrões mostram a posição real do mate.
+- **Desempenho**: a troca de tela não força mais o navegador a redesenhar a tela antiga.
+
 ## Novidades da versão 1.5
 
 Chegam pela atualização automática, sem reinstalar.

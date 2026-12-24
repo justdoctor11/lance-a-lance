@@ -298,7 +298,9 @@ function arArm() {
 function arPush(A, m, fen) { A.moves.push(m); A.fens.push(fen); }
 async function arUserMove(from, to) {
   const A = S.arena; if (!A || A.status !== 'play' || A.thinking) return;
-  const c = new Chess(curFen(A)); let m; try { m = c.move({ from, to, promotion: 'q' }); } catch (e) { arArm(); return; }
+  const c = new Chess(curFen(A)), auto = AR.auto, pz = c.get(from); let m, pr = 'q';
+  if (pz && pz.type === 'p' && (to[1] === '8' || to[1] === '1') && !auto) { AR.setLive(null); pr = await promoEscolhe(AR, to, A.user); if (S.arena !== A || A.status !== 'play') return; if (!pr) { AR.setPosition(curFen(A), false); arArm(); return; } }
+  try { m = c.move({ from, to, promotion: pr }); } catch (e) { arArm(); return; }
   if (A.kind === 'clock' && !clockMove(A, A.user)) return;
   if (A.kind === 'end' && A.tb && !A.tbOff) { const gr = tbGrade(A, m.from + m.to + (m.promotion || '')); if (gr) (A.grades = A.grades || []).push(gr); }
   A.hint = null; arPush(A, m, c.fen()); A.userMoves++; haptic(m.captured ? 'cap' : 'move');
@@ -517,7 +519,11 @@ function arClocks() {
   const A = S.arena;
   if (!A || A.lobby || A.kind !== 'clock') { $('#arClkTop').innerHTML = ''; $('#arClkBot').innerHTML = ''; return; }
   const row = side => { const ms = clockNow(A, side), on = A.status === 'play' && A.clock.side === side; return '<div class="clk' + (on ? ' on' : '') + (ms < A.clock.base * 150 ? ' low' : '') + '"><span>' + (side === A.user ? 'Você' : 'Stockfish' + (A.elo ? ' ~' + A.elo : '')) + '</span><b class="mono">' + fmtClock(ms) + '</b></div>'; };
-  $('#arClkTop').innerHTML = row(other(A.user)); $('#arClkBot').innerHTML = row(A.user);
+  // chamado dez vezes por segundo: só mexe na tela quando o texto ou a cor mudam
+  for (const [id, side] of [['#arClkTop', other(A.user)], ['#arClkBot', A.user]]) {
+    const el = $(id), k = side + A.elo, b = el.querySelector('.clk b'); if (!b || el.__k !== k) { el.innerHTML = row(side); el.__k = k; continue; }
+    const ms = clockNow(A, side), x = fmtClock(ms), c = 'clk' + (A.status === 'play' && A.clock.side === side ? ' on' : '') + (ms < A.clock.base * 150 ? ' low' : ''); if (b.textContent !== x) b.textContent = x; if (b.parentNode.className !== c) b.parentNode.className = c;
+  }
 }
 function paceHtml(A) {
   const used = (1 - clockNow(A, A.user) / 1000 / A.clock.base) * 100, n = A.moves.filter(m => m.color === A.user).length;

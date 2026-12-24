@@ -165,7 +165,7 @@ function bprog() {
 }
 function bsave() {
   clearTimeout(BIB.saveT);
-  BIB.saveT = setTimeout(() => { store.set('bib', bprog()); bibCloudPushProg(); gsSchedule(); }, 300);
+  BIB.saveT = setTimeout(() => { store.set('bib', bprog()); bibCloudPushProg(); gsSchedule(); badgeSoon(); }, 300);
 }
 function bdayAdd(n) { const p = bprog(), k = bday(); p.day[k] = (p.day[k] || 0) + (n || 1); bsave(); try { act('bib', n || 1); } catch (e) { /* sem atividade */ } }
 function bstreak() {

@@ -64,7 +64,7 @@ function treinarAgora() {
 }
 function fichaMark(A) {
   const k = A.p.tema, d = fichaDia(); if (!A.fo && !A.ga) { d.c[k] = (d.c[k] || 0) + 1; if (!A.fail) d.ok[k] = (d.ok[k] || 0) + 1; store.set('fichaD', d); }
-  const s = store.get('temaSc', {}), v = s[k] = s[k] || [0, 0]; v[1]++; if (!A.fail) v[0]++; store.set('temaSc', s);
+  const s = store.get('temaSc', {}), v = s[k] = s[k] || [0, 0]; v[1]++; if (!A.fail) v[0]++; store.set('temaSc', s); badgeSoon();
   A.tf[k] = (A.tf[k] || 0) + 1; if (!A.fail) A.tp[k] = (A.tp[k] || 0) + 1;
   if (!A.fail) bumpDaily(); if (A.fo) focoMark(); if (A.ga) guiaMark(A.ga, 'th');
 }

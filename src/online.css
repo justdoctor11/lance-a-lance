@@ -1,0 +1,87 @@
+/* ============================================================
+   Jogar online: cartão do Início, folhas, partida e resultado
+   ============================================================ */
+#onCard{display:flex;flex-direction:column;gap:12px}
+.onc{padding:16px}.onc .pc-h{margin:-8px -10px 6px 0;min-height:44px}.onc .pc-h b{font-size:16px;font-weight:500}
+.onc .b3d svg,.onc .b3d .ic3{flex:none}.onc .b3d{gap:10px}
+.onc .pc-s{display:flex;justify-content:space-between;margin:14px -4px 0}.onc .pc-s .li{color:var(--muted)}
+.onc .pc-n{margin-top:2px;min-height:18px}.onc .pc-n.er,.on-er{color:var(--loss)}
+.on-go{width:100%;text-align:left}
+/* procurando: três ondas saindo do cavalo */
+.on-bs{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 18px;text-align:center}.on-bs small{margin-top:14px;font-size:13px;color:var(--muted)}.on-bs>b{font-size:20px;font-weight:600}.on-bs .mono{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.on-rd{position:relative;display:grid;place-items:center;width:96px;height:96px}.on-rd .ic3{position:relative}
+.on-rd i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:onda 2.4s cubic-bezier(.2,.6,.4,1) infinite}.on-rd i:nth-child(2){animation-delay:.8s}.on-rd i:nth-child(3){animation-delay:1.6s}
+@keyframes onda{0%{transform:scale(.5);opacity:0}20%{opacity:.7}100%{transform:scale(1.35);opacity:0}}
+.achou .on-rd .ic3{animation:onpula .5s var(--mola)}@keyframes onpula{0%{transform:scale(.7)}}
+/* desafio recebido */
+.on-ch{padding:16px;border-radius:20px;background:var(--surface);border:1px solid var(--accent);animation:onentra .3s var(--ez-out)}@keyframes onentra{from{opacity:0;transform:translateY(-10px)}}
+.on-chh{display:flex;align-items:center;gap:12px}.on-chh>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13.500px;color:var(--muted)}.on-chh b{font-size:16px;font-weight:600;color:var(--ink)}.on-chh em{font-style:normal;font-weight:400;color:var(--muted)}
+.on-cha{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.on-cha .bigbtn{margin:0;min-height:48px;border-radius:16px;font-size:15px}
+
+/* folhas */
+.ons h3{margin:18px 0 8px;font-size:14px;font-weight:500;color:var(--muted)}.ons .b3d{width:100%;margin-top:20px}
+.on-ft,.on-nt{margin-top:16px;font-size:13px;line-height:1.45;color:var(--muted);text-align:center}.on-nt{margin-top:12px}
+.on-tg{margin-top:16px}.on-tt{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.on-tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.on-tb{height:50px;border:0;border-radius:15px;background:var(--surface-2);color:var(--ink);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;transition:background-color .14s,transform .1s}.on-tb:active{transform:scale(.96)}.on-tb[aria-pressed="true"]{background:var(--accent);color:#fff}
+.on-wl{border-radius:18px;background:var(--surface-2);overflow:hidden}.on-w{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:10px 14px;border:0;background:none;color:var(--ink);text-align:left;font-size:15px;cursor:pointer}
+.on-w+.on-w{border-top:1px solid var(--line)}.on-w>span{flex:1;min-width:0;display:flex;flex-direction:column}.on-w b{font-weight:500}.on-w em{font-style:normal;font-size:12.500px;color:var(--muted)}.on-w>.li{flex:none;color:var(--muted)}.on-w>.li:last-child{color:var(--accent-ink)}
+.on-w.solo{margin-top:12px;border-radius:16px;background:var(--surface-2)}.on-w .wbtn{min-height:36px;padding:0 16px;font-size:13px}.wbtn.sec{background:var(--surface);color:var(--ink)}
+.on-lg{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.on-lg h2{margin-top:8px}.on-lg p{font-size:14.500px;line-height:1.45;max-width:320px}
+.on-ps{list-style:none;margin:20px 0 0;padding:0;counter-reset:p;display:flex;flex-direction:column;gap:18px}.on-ps li{counter-increment:p;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-left:42px;position:relative;font-size:14.500px;line-height:1.45}
+.on-ps li::before{content:counter(p);position:absolute;left:0;top:-3px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);font-size:14px;font-weight:600}.on-ps .field{width:100%}.on-ps .wbtn{display:inline-flex;align-items:center;gap:7px}
+.on-er{min-height:20px;margin-top:10px;font-size:13.500px;text-align:center}.on-er:empty{min-height:0}
+.ons .seg{width:100%}.ons .seg button{flex:1;padding-inline:4px}
+
+/* linha de cada jogador */
+.gpr{display:flex;align-items:center;gap:11px;width:100%;min-height:52px}.gpr-a{flex:none;display:flex}.gpr-n{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.gpr-n b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gpr-n em{display:flex;align-items:center;gap:7px;min-height:18px;font-style:normal;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.gpr-n u{text-decoration:none;color:var(--ink);opacity:.75}
+.gtit{font-style:normal;font-weight:700;color:#e0913c}.gdf{font-style:normal;font-weight:600}.gdf.up,.on-df.up{color:#3fb950}.gdf.dn,.on-df.dn{color:#f2787e}
+:root[data-theme="light"] :is(.gdf,.on-df).up{color:#1c7a37}:root[data-theme="light"] :is(.gdf,.on-df).dn{color:#c03640}
+.gpr-c{flex:none;min-width:98px;padding:8px 12px;border-radius:12px;background:var(--surface);color:var(--muted);font-size:23px;font-weight:600;line-height:1.1;text-align:center;font-variant-numeric:tabular-nums;transition:background-color .1s,color .1s}
+.gpr-c.on{background:var(--btn);color:var(--btn-ink)}.gpr-c.on.low{background:#d8434c;color:#fff}.gpr-c.low:not(.on){color:#f2787e}
+
+/* painel da partida */
+.on-pn{display:flex;flex-direction:column;gap:12px}
+.on-av{padding:13px 14px;border-radius:16px;background:var(--surface-2);animation:onentra .2s var(--ez-out)}.on-av p{font-size:14.500px;font-weight:500;text-align:center;line-height:1.4}.on-av>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.on-av .bigbtn{margin:0;min-height:46px;border-radius:14px;font-size:14.500px;background:var(--surface)}.on-av .bigbtn.rose{background:var(--accent)}.on-av.er{background:color-mix(in srgb,#d8434c 22%,var(--surface))}
+.on-mv{display:flex;align-items:center;gap:4px}.on-mv .ibtn{flex:none}.on-mv .ibtn[disabled]{opacity:.35}.on-ml{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;font-size:14.500px;white-space:nowrap}.on-ml::-webkit-scrollbar{display:none}
+.on-ml>.muted{margin:auto}.on-ml i{font-style:normal;color:var(--muted);font-size:13px;margin-left:6px}.on-ml button{padding:7px 8px;border:0;border-radius:9px;background:none;color:var(--ink);font-weight:500}.on-ml button[aria-current]{background:var(--accent);color:#fff}
+.on-as{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.on-ac{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;padding:6px 2px;border:1px solid var(--card-b);border-radius:16px;background:var(--surface-2);color:var(--ink);font-size:12px;transition:transform .1s,background-color .14s}.on-ac:active{transform:scale(.95)}.on-ac[disabled]{opacity:.4;pointer-events:none}
+.on-lp,.on-rs{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.500px;color:var(--muted)}.on-rs{font-size:14px}
+#arHead:empty,#onAv:empty{display:none}#v-arena:has(.on-pn) .ctrls{display:none}#v-arena:has(.on-pn) .an-main{gap:10px}
+.onc,.on-ch,.ons,.on-pn{--accent:#bc6470;--accent-ink:color-mix(in srgb,#bc6470 72%,var(--ink))}
+@media (min-width:900px){#v-arena:has(.on-pn) .clkrow{max-width:100%}}
+
+/* escolher a peça da promoção */
+.promo{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.38);border-radius:inherit;animation:mfade .1s linear}.promo>div{position:absolute;width:12.500%;display:flex;flex-direction:column;background:#fbfbfd;border-radius:10px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.4);animation:promo .16s var(--ez-out)}
+.promo button{position:relative;aspect-ratio:1;border:0;padding:0;background:none}.promo button:hover,.promo button:focus-visible{background:#e2dfe6}.promo button .pc{position:absolute;inset:4%;width:auto;height:auto;transform:none}
+@keyframes promo{from{transform:scale(.8);opacity:0}}
+
+/* resultado, com o rei animado */
+.onr{text-align:center}.on-rei{display:flex;align-items:center;justify-content:center;min-height:180px;margin:-6px 0 4px}.on-rei img{width:min(300px,82%);height:auto;-webkit-mask-image:radial-gradient(62% 66% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(62% 66% at 50% 52%,#000 62%,transparent 100%)}
+.on-rt{display:flex;flex-direction:column;gap:3px;animation:onsobe .35s var(--ez-out) .12s both}.on-rt>b{font-size:26px;font-weight:650;letter-spacing:-.01em}.on-rt .muted{font-size:15px}.on-df{font-size:15px;font-weight:600}#onDf{min-height:22px}
+.on-rb{margin-top:16px;animation:onsobe .35s var(--ez-out) .2s both}.on-rb .b3d{width:100%}.on-rb>div{display:flex;gap:10px;margin-top:16px}.on-rb .bigbtn{flex:1;margin:0;min-height:50px;border-radius:16px;font-size:15px}
+@keyframes onsobe{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){.on-rd i{animation:none;opacity:.35}.on-rt,.on-rb,.on-ch,.promo>div{animation:none}}
+
+/* ordem do Início: painel, mapa, quadrados, jogar online, exercício do dia */
+.in8{order:2}.in9{order:2}
+@media (max-width:899px){#v-inicio .in4{order:0}#v-inicio .in8,#v-inicio .in9{order:0}#v-inicio .in3{order:1}}
+
+/* ---------- conquistas no desenho do WhitePawn: cartão liso, figura no centro, barra fina ---------- */
+#v-conquistas::before{content:none}
+.cq-hero,#cqFilter,.cq-n,.cq{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--surface)!important;border:1px solid var(--card-b)!important;box-shadow:none!important}
+.cq-hero,.cq{border-radius:20px}.cq-emb .bd,.cq-emb::before{animation:none}
+.cq{align-items:stretch;gap:3px;padding:16px 15px 15px;text-align:left}.cq-b{align-self:center;margin:4px 0 10px}.cq b{font-size:15.500px;font-weight:500}.cq-d{font-size:13px}.cq-t{font-size:12px;font-weight:500;letter-spacing:.01em;text-transform:none}
+.cq .bbar{order:9;height:4px;margin-top:9px;width:100%}.cq .bbar i,.cq-n .bbar i{background:var(--ink)}.cq .cq-more{order:10}
+.cq:not(.got) .cq-b{opacity:.85}.cq-grid>.cq{height:100%}
+.cq-stats div{background:none;padding:4px 2px}.cq-stats b{font-size:26px;font-weight:600}.cq-stats span{order:-1;font-size:13px}
+#cqFilter{position:relative;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;justify-content:flex-start}#cqFilter::-webkit-scrollbar{display:none}#cqFilter button{flex:none;white-space:nowrap}
+.bfx{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,8,12,.72)}.bfx-card{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface);border:1px solid var(--card-b)}
+/* molduras e quadros de mate */
+.bd path.disk{stroke:none}
+.mqd .mqc{fill:color-mix(in srgb,var(--bd-seg) 34%,#f3ead9)}.mqd .mqe{fill:color-mix(in srgb,var(--bd-seg) 62%,#5b4a42)}.mqd .mqx{fill:#e5484d;opacity:.62}
+.mqd .mqw{fill:#fff;stroke:#2a2320;stroke-width:1.300;paint-order:stroke}.mqd .mqb{fill:#26211f;stroke:#f2ece2;stroke-width:.900;paint-order:stroke}
+.mqd.bt0 .mqc{fill:color-mix(in srgb,var(--muted) 34%,var(--surface-2))}.mqd.bt0 .mqe{fill:color-mix(in srgb,var(--muted) 14%,var(--surface-2))}.mqd.bt0 .mqx{opacity:.18}.mqd.bt0 .mqw{fill:#d5d5da;stroke:none}.mqd.bt0 .mqb{fill:#17171b;stroke:none}
+:root[data-theme="light"] .on-rei:has(img){background:#211f27;border-radius:20px;overflow:hidden;min-height:0;margin-bottom:14px}:root[data-theme="light"] .on-rei img{-webkit-mask-image:none;mask-image:none}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .on-rei:has(img){background:#211f27;border-radius:20px;overflow:hidden;min-height:0;margin-bottom:14px}:root:not([data-theme="dark"]) .on-rei img{-webkit-mask-image:none;mask-image:none}}

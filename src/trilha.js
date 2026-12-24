@@ -312,11 +312,12 @@ function shellPlay(t, q) {
 document.addEventListener('keydown', e => { const n = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-jn]'); if (n) { e.preventDefault(); jrPickStep(+n.dataset.jn); } });
 
 /* ---------- progresso novo na sincronização entre aparelhos ---------- */
-const SHELL_KEYS = ['colMine', 'colRate', 'jr', 'road', 'coins', 'inv', 'packs', 'eq', 'dpzOk', 'colOk', 'pouch', 'cols', 'ficha', 'foco', 'rota', 'repAb'];
+const SHELL_KEYS = ['colMine', 'colRate', 'jr', 'road', 'coins', 'inv', 'packs', 'eq', 'dpzOk', 'colOk', 'pouch', 'cols', 'ficha', 'foco', 'rota', 'repAb', 'temaSc'];
 function shellSnap() { const o = {}; for (const k of SHELL_KEYS) { const v = store.get(k, null); if (v != null) o[k] = v; } return o; }
 function shellMerge(p) {
   if (!p) return; const u = k => { if (Array.isArray(p[k])) { const L = store.get(k, []); for (const x of p[k]) if (!L.includes(x)) L.push(x); store.set(k, L); } };
   u('colMine'); u('inv'); mcMerge(p.cols); for (const k of ['ficha', 'foco']) if (p[k] && (p[k].t || 0) > (store.get(k, {}).t || 0)) store.set(k, p[k]); if (p.colOk) store.set('colOk', Object.assign({}, p.colOk, store.get('colOk', {}))); if (p.dpzOk) store.set('dpzOk', Object.assign({}, p.dpzOk, store.get('dpzOk', {})));
+  if (p.temaSc) { const a = store.get('temaSc', {}); for (const k in p.temaSc) { const x = p.temaSc[k], y = a[k]; if (Array.isArray(x) && (!y || x[1] > y[1])) a[k] = x; } store.set('temaSc', a); }
   if (p.repAb) { const a = store.get('repAb', {}); for (const k in p.repAb) if (!a[k] || p.repAb[k].t > a[k].t) a[k] = p.repAb[k]; store.set('repAb', a); }
   if (p.rota) { const a = store.get('rota', {}), b = p.rota, n = (b.t || 0) > (a.t || 0) ? b : a, v = new Map((a.prova || []).concat(b.prova || []).map(x => [x.t, x])); store.set('rota', Object.assign({}, n, { prova: [...v.values()].sort((x, y) => x.t - y.t).slice(-40) })); }
   if (p.colRate) { const R = store.get('colRate', {}); for (const k in p.colRate) if (!R[k] || (p.colRate[k].t || 0) > (R[k].t || 0)) R[k] = p.colRate[k]; store.set('colRate', R); }

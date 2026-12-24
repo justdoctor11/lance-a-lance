@@ -609,8 +609,8 @@ class Board {
     this.pmT = setTimeout(() => {
       this.pmT = 0; const L = this.live; if (!L || L.pre || !this.queue.length) return;
       const m = this.queue[0]; if (!(this.realDests()[m.from] || []).includes(m.to)) { this.unselect(); this.clearPre(); return; }
-      this.queue.shift(); this.drawPre(); L.onMove(m.from, m.to);
-    }, PRE_DELAY);
+      this.queue.shift(); this.drawPre(); this.auto = true; try { L.onMove(m.from, m.to); } finally { this.auto = false; }
+    }, S.arena && S.arena.kind === 'online' && this === AR ? 20 : PRE_DELAY);
   }
   /* cfg: { color, dests, marks, onMove, pm: aceita pré-lances, pre: é a vez do adversário } */
   setLive(cfg) {
@@ -760,7 +760,7 @@ const mkEngine = () => ({
       if (this.elo !== elo) { if (elo) { this.w.postMessage('setoption name UCI_LimitStrength value true'); this.w.postMessage('setoption name UCI_Elo value ' + elo); } else this.w.postMessage('setoption name UCI_LimitStrength value false'); this.elo = elo; }
       this.w.postMessage('position fen ' + fen); this.w.postMessage('go movetime ' + ms);
     });
-    const p = this.busy.then(run); this.busy = p.catch(() => {}); return p;
+    const p = this.busy.then(async () => { while (onJogando()) await sleep(700); return run(); }); this.busy = p.catch(() => {}); return p;
   },
   quit() { if (this.w) this.w.terminate(); this.w = null; this.ready = null; this.h = null; }
 });
@@ -785,7 +785,7 @@ async function epoolRun(n, ms, job, done) {
     const L = await epoolGet(), volta = []; let next = 0;
     const um = async (e, k) => {
       for (;;) {
-        while (k && S.view === 'arena') await sleep(400); // jogando: só um motor trabalha por trás
+        while (onJogando() || (k && S.view === 'arena')) await sleep(400); // jogando: só um motor trabalha por trás
         const j = volta.length ? volta.pop() : next < n ? next++ : -1; if (j < 0) return;
         const fen = job(j); if (!fen) { done(j, null); continue; }
         const r = await Promise.race([e.go(fen, ms), sleep(ms * 6 + 10000)]);
@@ -925,8 +925,6 @@ function renderView(v) {
 }
 function showView(v) {
   const first = !S.view, prev = S.view;
-  // transição com direção também nos toques da barra (como no gesto de deslizar)
-  if (!S.swipeDir && prev && prev !== v && typeof SWIPE_ORDER !== 'undefined') { const a = SWIPE_ORDER.indexOf(prev), b = SWIPE_ORDER.indexOf(v); if (a >= 0 && b >= 0) S.swipeDir = b > a ? 1 : -1; }
   S.view = v;
   const swap = () => { for (const x of VIEWS) $('#v-' + x).classList.toggle('on', x === v); swipeMark($('#v-' + v)); window.scrollTo(0, 0); shellShow(v); };
   if (v !== 'analise' && S.guess) S.guess = null;

@@ -342,9 +342,10 @@ function swipeInit() {
 }
 function swipeMark(el) {
   if (!el) { S.swipeDir = 0; return; }
-  const cls = S.swipeDir > 0 ? 'swr' : S.swipeDir < 0 ? 'swl' : 'vin'; S.swipeDir = 0;
-  clearTimeout(el._swT); el.classList.remove('swr', 'swl', 'vin'); void el.offsetWidth; el.classList.add(cls);
-  el._swT = setTimeout(() => el.classList.remove(cls), 320);
+  // nos toques a tela troca na hora, como no WhitePawn. Só o gesto de deslizar tem movimento, e sem forçar
+  // o navegador a redesenhar a tela antiga (isso custava até 1 segundo num celular mais fraco)
+  const d = S.swipeDir; S.swipeDir = 0; if (!d || !el.animate || document.documentElement.dataset.anim === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  el.animate([{ transform: 'translate3d(' + (d > 0 ? 28 : -28) + 'px,0,0)', opacity: .6 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'cubic-bezier(.16,1,.3,1)' });
 }
 
 /* ---------- progresso: o que vai para a nuvem e como juntar dois aparelhos ---------- */

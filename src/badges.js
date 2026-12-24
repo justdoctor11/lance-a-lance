@@ -221,10 +221,10 @@ function ring(n, k, r) {
 const tierCls = (b, l) => !l ? 'bt0' : b.rare ? 'btr' : 'bt' + l;
 function badgeSvg(id, lvl, size, extra) {
   const b = BADGES.find(x => x.id === id), cls = tierCls(b, lvl);
-  const body = b.rare
+  const body = b.fm ? moldura(b, lvl, size > 100) : b.rare
     ? '<path class="seg' + (lvl ? ' on' : '') + '" d="M32 3.6 60.4 32 32 60.4 3.6 32z" stroke-linejoin="round"/><path class="disk" d="M32 10.2 53.8 32 32 53.8 10.2 32z"/>' + glyph(b.ic, 19.5, 19.5, 25, size > 100)
     : ring(bMax(b), lvl, 29) + '<circle class="disk" cx="32" cy="32" r="24.2"/>' + '<path class="gls" d="M11.6 22.5A22.5 22.5 0 0 1 52.4 22.5 34 26 0 0 0 11.6 22.5z"/><circle class="edge" cx="32" cy="32" r="23.4"/>' + glyph(b.ic, 17, 17, 30, size > 100);
-  return '<svg class="bd ' + cls + (extra ? ' ' + extra : '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 64 64" aria-hidden="true">' + body + '</svg>';
+  return '<svg class="bd ' + cls + (b.mq ? ' mqd' : '') + (extra ? ' ' + extra : '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 64 64" aria-hidden="true">' + body + '</svg>';
 }
 const RANK_T = ['bt1', 'bt2', 'bt3', 'bt4', 'bt5', 'btr'];
 function rankSvg(r, size, dim) {
@@ -319,7 +319,7 @@ function badgeStats() {
   X.srsLong = Object.values(store.get('srs', {})).filter(e => e.b >= 4).length;
   const days = new Set(Object.keys(daily).filter(k => daily[k] > 0)); for (const k in act) if (Object.values(act[k]).some(v => v > 0)) days.add(k);
   X.daysActive = days.size; X.goalDays = Object.keys(daily).filter(k => daily[k] >= GOAL).length;
-  X.streak = maxStreak();
+  X.streak = maxStreak(); cursoStats(X); padraoStats(X);
   return X;
 }
 function badgeTotals(B) {
@@ -422,11 +422,12 @@ function pnBadgesHtml() {
 let CQF = 'all', CQKEY = '', CQSEEN = false;
 function renderConquistas(force) {
   store.set('bdgNew', false);
-  const key = dataKey() + ':' + JSON.stringify(store.get('bdg', {})) + ':' + CQF + ':' + (GP.ready ? 1 : 0);
+  const key = dataKey() + ':' + JSON.stringify(store.get('bdg', {})) + ':' + CQF + ':' + (GP.ready ? 1 : 0) + ':' + JSON.stringify(store.get('temaSc', 0)).length + ':' + JSON.stringify(store.get('bib', 0)).length;
   if (!force && key === CQKEY && $('#cqGrid').childElementCount) return;
   CQKEY = key;
   const grid = $('#cqGrid'); if (!CQSEEN) { CQSEEN = true; grid.classList.add('anim'); setTimeout(() => grid.classList.remove('anim'), 1800); }
   const dot = document.querySelector('[data-v="conquistas"] .nb-dot'); if (dot) dot.hidden = true;
+  if (!$('#cqFilter [data-cqf="cursos"]')) $('#cqFilter').insertAdjacentHTML('beforeend', BCATS.map(c => '<button type="button" data-cqf="' + c.id + '" aria-pressed="false">' + (c.id === 'partidas' ? 'Partidas' : c.n) + '</button>').join(''));
   const X = BSTAT = badgeStats(), B = store.get('bdg', {}), T = badgeTotals(B), R = RANKS[T.rank.i];
   const P = BADGES.map(b => ({ b, p: badgeProgress(b, X), got: Math.min(B[b.id] ? B[b.id].l : 0, bMax(b)) }));
   // prestígio
@@ -440,7 +441,7 @@ function renderConquistas(force) {
   $('#cqNext').innerHTML = near.length ? '<h2 class="h-card">Quase lá</h2><div class="cq-near">' + near.map(x => '<button type="button" class="cq-n" data-cqgo="' + x.b.id + '">' + badgeSvg(x.b.id, x.p.l + 1, 52, 'ghost') + '<div class="stack" style="gap:3px;min-width:0;flex:1;text-align:left"><b>' + esc(x.b.t) + ' · ' + TIERS[x.p.l].n + '</b><div class="bbar sm"><i style="transform:scaleX(' + x.p.f.toFixed(3) + ')"></i></div><span class="muted mono" style="font-size:12px">' + fmtXp(Math.round(x.p.v)) + ' / ' + fmtXp(x.p.next) + ' · +' + TIERS[x.p.l].xp + ' XP</span></div></button>').join('') + '</div>' : '';
   // filtro e grade
   $$('#cqFilter button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cqf === CQF)));
-  const keep = x => CQF === 'all' || (CQF === 'got' ? x.got > 0 : x.got < bMax(x.b));
+  const keep = x => CQF === 'all' || CQF === x.b.cat || (CQF === 'got' ? x.got > 0 : CQF === 'todo' && x.got < bMax(x.b));
   $('#cqGrid').innerHTML = BCATS.map(cat => {
     const items = P.filter(x => x.b.cat === cat.id && keep(x)); if (!items.length) return '';
     const n = P.filter(x => x.b.cat === cat.id && x.got).length, all = P.filter(x => x.b.cat === cat.id).length;
@@ -453,13 +454,13 @@ function cqCard(x, B, i) {
     : lv.map((t, i) => '<span class="' + (got > i ? 'ok' : '') + '"><b>' + TIERS[i].n + '</b> ' + esc(b.d(t)) + ' · +' + TIERS[i].xp + ' XP</span>').join('');
   return '<button type="button" class="cq' + (got ? ' got' : '') + (b.rare ? ' rare' : '') + (got >= max ? ' max' : '') + '" data-cq="' + b.id + '" id="cq-' + b.id + '" aria-expanded="false" style="--i:' + (i || 0) + '"' + ((i || 0) < 10 ? ' data-a' : '') + '><span class="cq-b ' + tierCls(b, got) + '">' + badgeSvg(b.id, got, 88) + '</span>' +
     '<b>' + esc(b.t) + '</b><span class="cq-t">' + (got ? bTierName(b, got) + (b.rare ? '' : ' · ' + ROMAN[got - 1]) : 'Bloqueada') + '</span>' +
-    (got < max ? '<div class="bbar sm"><i style="transform:scaleX(' + p.f.toFixed(3) + ')"></i></div><span class="muted cq-d">' + esc(b.rare ? b.d() : b.d(p.next)) + (b.rare ? '' : ' · <span class="mono">' + fmtXp(Math.min(Math.round(p.v), p.next)) + '/' + fmtXp(p.next) + '</span>') + '</span>' : '<span class="muted cq-d">' + (b.rare ? esc(b.d()) : 'Todos os níveis conquistados') + '</span>') +
+    (got < max ? '<div class="bbar sm"><i style="transform:scaleX(' + Math.min(1, (p.v || 0) / Math.max(1, p.next)).toFixed(3) + ')"></i></div><span class="muted cq-d">' + esc(b.rare ? b.d() : b.d(p.next)) + (b.rare ? '' : ' · <span class="mono">' + fmtXp(Math.min(Math.round(p.v), p.next)) + '/' + fmtXp(p.next) + '</span>') + '</span>' : '<span class="muted cq-d">' + (b.rare ? esc(b.d()) : 'Todos os níveis conquistados') + '</span>') +
     '<span class="cq-more"><span class="cq-in">' + tiers + '</span></span><i class="cq-sh" aria-hidden="true"></i></button>';
 }
 document.addEventListener('click', e => {
   if (!e.target.closest) return;
   if (e.target.closest('[data-go-cq]')) { location.hash = 'conquistas'; return; }
-  const f = e.target.closest('[data-cqf]'); if (f) { CQF = f.dataset.cqf; renderConquistas(); return; }
+  const f = e.target.closest('[data-cqf]'); if (f) { CQF = f.dataset.cqf; renderConquistas(); const w = $('#cqFilter'); w.scrollTo({ left: f.offsetLeft - w.clientWidth / 2 + f.offsetWidth / 2, behavior: 'smooth' }); return; }
   const g = e.target.closest('[data-cqgo]'); if (g) {
     if (CQF !== 'all') { CQF = 'all'; renderConquistas(); }
     const c = $('#cq-' + g.dataset.cqgo); if (!c) return;
